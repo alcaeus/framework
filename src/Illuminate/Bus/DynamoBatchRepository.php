@@ -175,7 +175,7 @@ class DynamoBatchRepository implements BatchRepository
             'finished_at' => null,
         ];
 
-        if (! is_null($this->ttl)) {
+        if (! \is_null($this->ttl)) {
             $batch[$this->ttlAttribute] = time() + $this->ttl;
         }
 
@@ -440,7 +440,7 @@ class DynamoBatchRepository implements BatchRepository
 
         $this->dynamoDbClient->createTable($definition);
 
-        if (! is_null($this->ttl)) {
+        if (! \is_null($this->ttl)) {
             $this->dynamoDbClient->updateTimeToLive([
                 'TableName' => $this->table,
                 'TimeToLiveSpecification' => [
@@ -466,7 +466,7 @@ class DynamoBatchRepository implements BatchRepository
      */
     protected function getExpiryTime(): ?string
     {
-        return is_null($this->ttl) ? null : (string) (time() + $this->ttl);
+        return \is_null($this->ttl) ? null : (string) (time() + $this->ttl);
     }
 
     /**
@@ -474,7 +474,7 @@ class DynamoBatchRepository implements BatchRepository
      */
     protected function ttlExpressionAttributeName(): array
     {
-        return is_null($this->ttl) ? [] : ["#{$this->ttlAttribute}" => $this->ttlAttribute];
+        return \is_null($this->ttl) ? [] : ["#{$this->ttlAttribute}" => $this->ttlAttribute];
     }
 
     /**

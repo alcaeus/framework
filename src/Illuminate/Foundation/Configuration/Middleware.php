@@ -576,8 +576,8 @@ class Middleware
      */
     public function redirectTo(callable|string|null $guests = null, callable|string|null $users = null)
     {
-        $guests = is_string($guests) ? fn () => $guests : $guests;
-        $users = is_string($users) ? fn () => $users : $users;
+        $guests = \is_string($guests) ? fn () => $guests : $guests;
+        $users = \is_string($users) ? fn () => $users : $users;
 
         if ($guests) {
             Authenticate::redirectUsing($guests);
@@ -699,11 +699,11 @@ class Middleware
      */
     public function trustProxies(array|string|null $at = null, ?int $headers = null)
     {
-        if (! is_null($at)) {
+        if (! \is_null($at)) {
             TrustProxies::at($at);
         }
 
-        if (! is_null($headers)) {
+        if (! \is_null($headers)) {
             TrustProxies::withHeaders($headers);
         }
 

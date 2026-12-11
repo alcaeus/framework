@@ -50,7 +50,7 @@ class UpCommand extends Command
         } catch (Exception $e) {
             report($e);
 
-            $this->components->error(sprintf(
+            $this->components->error(\sprintf(
                 'Failed to disable maintenance mode: %s.',
                 $e->getMessage(),
             ));

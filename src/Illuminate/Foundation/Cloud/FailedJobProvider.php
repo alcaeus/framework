@@ -58,7 +58,7 @@ class FailedJobProvider implements FailedJobProviderInterface, CountableFailedJo
     public function log($connection, $queue, $payload, $exception)
     {
         if ($connection !== 'cloud') {
-            return $this->failer->log(...func_get_args());
+            return $this->failer->log(...\func_get_args());
         }
 
         if ($this->queue === null) {
@@ -103,7 +103,7 @@ class FailedJobProvider implements FailedJobProviderInterface, CountableFailedJo
      */
     public function ids($queue = null)
     {
-        return $this->failer->ids(...func_get_args());
+        return $this->failer->ids(...\func_get_args());
     }
 
     /**
@@ -113,7 +113,7 @@ class FailedJobProvider implements FailedJobProviderInterface, CountableFailedJo
      */
     public function all()
     {
-        return $this->failer->all(...func_get_args());
+        return $this->failer->all(...\func_get_args());
     }
 
     /**
@@ -215,7 +215,7 @@ class FailedJobProvider implements FailedJobProviderInterface, CountableFailedJo
             return $this->failer->forget($id);
         }
 
-        if (is_null($job = $this->loadedFailedJobs[$id] ?? null)) {
+        if (\is_null($job = $this->loadedFailedJobs[$id] ?? null)) {
             return false;
         }
 
@@ -238,7 +238,7 @@ class FailedJobProvider implements FailedJobProviderInterface, CountableFailedJo
      */
     public function flush($hours = null, $queue = null)
     {
-        $this->failer->flush(...func_get_args());
+        $this->failer->flush(...\func_get_args());
     }
 
     /**
@@ -254,7 +254,7 @@ class FailedJobProvider implements FailedJobProviderInterface, CountableFailedJo
             return 0;
         }
 
-        return $this->failer->count(...func_get_args());
+        return $this->failer->count(...\func_get_args());
     }
 
     /**
@@ -268,7 +268,7 @@ class FailedJobProvider implements FailedJobProviderInterface, CountableFailedJo
             return 0;
         }
 
-        return $this->failer->prune(...func_get_args());
+        return $this->failer->prune(...\func_get_args());
     }
 
     /**

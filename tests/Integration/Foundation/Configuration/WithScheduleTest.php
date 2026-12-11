@@ -57,7 +57,7 @@ class WithScheduleTest extends TestCase
     public function testScheduleIsRegisteredOnceInEachClonedApplication()
     {
         $this->app->make(ConsoleKernel::class)->all();
-        $expected = count($this->app->make(Schedule::class)->events());
+        $expected = \count($this->app->make(Schedule::class)->events());
 
         // Long-running servers such as Octane boot the application once and clone it for each request...
         $this->app->forgetInstance(ConsoleKernel::class);
@@ -67,7 +67,7 @@ class WithScheduleTest extends TestCase
             $events = $this->inClonedApplication(function ($app) {
                 $app->make(ConsoleKernel::class)->all();
 
-                return count($app->make(Schedule::class)->events());
+                return \count($app->make(Schedule::class)->events());
             });
 
             $this->assertSame($expected, $events, "Request #{$request} should see the schedule exactly once.");
@@ -79,7 +79,7 @@ class WithScheduleTest extends TestCase
         $this->app->forgetInstance(ConsoleKernel::class);
 
         $bootedCallbacks = new ReflectionProperty(Application::class, 'bootedCallbacks');
-        $before = count($bootedCallbacks->getValue($this->app));
+        $before = \count($bootedCallbacks->getValue($this->app));
 
         foreach (range(1, 3) as $request) {
             $commands = $this->inClonedApplication(fn ($app) => $app->make(ConsoleKernel::class)->all());

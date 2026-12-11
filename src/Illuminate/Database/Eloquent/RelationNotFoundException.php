@@ -33,7 +33,7 @@ class RelationNotFoundException extends RuntimeException
         $class = $model::class;
 
         $instance = new static(
-            is_null($type)
+            \is_null($type)
                 ? "Call to undefined relationship [{$relation}] on model [{$class}]."
                 : "Call to undefined relationship [{$relation}] on model [{$class}] of type [{$type}].",
         );

@@ -391,7 +391,7 @@ class DatabaseCacheStoreTest extends DatabaseTestCase
         try {
             $callback();
 
-            return count($connection->getQueryLog());
+            return \count($connection->getQueryLog());
         } finally {
             $connection->disableQueryLog();
         }

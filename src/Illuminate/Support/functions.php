@@ -9,7 +9,7 @@ use Illuminate\Support\Defer\DeferredCallbackCollection;
 use Illuminate\Support\Facades\Date;
 use Symfony\Component\Process\PhpExecutableFinder;
 
-if (! function_exists('Illuminate\Support\defer')) {
+if (! \function_exists('Illuminate\Support\defer')) {
     /**
      * Defer execution of the given callback.
      *
@@ -28,7 +28,7 @@ if (! function_exists('Illuminate\Support\defer')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\php_binary')) {
+if (! \function_exists('Illuminate\Support\php_binary')) {
     /**
      * Determine the PHP Binary.
      */
@@ -38,19 +38,19 @@ if (! function_exists('Illuminate\Support\php_binary')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\artisan_binary')) {
+if (! \function_exists('Illuminate\Support\artisan_binary')) {
     /**
      * Determine the proper Artisan executable.
      */
     function artisan_binary(): string
     {
-        return defined('ARTISAN_BINARY') ? ARTISAN_BINARY : 'artisan';
+        return \defined('ARTISAN_BINARY') ? ARTISAN_BINARY : 'artisan';
     }
 }
 
 // Time functions...
 
-if (! function_exists('Illuminate\Support\now')) {
+if (! \function_exists('Illuminate\Support\now')) {
     /**
      * Create a new Carbon instance for the current time.
      *
@@ -63,7 +63,7 @@ if (! function_exists('Illuminate\Support\now')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\microseconds')) {
+if (! \function_exists('Illuminate\Support\microseconds')) {
     /**
      * Get the current date / time plus the given number of microseconds.
      */
@@ -73,7 +73,7 @@ if (! function_exists('Illuminate\Support\microseconds')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\milliseconds')) {
+if (! \function_exists('Illuminate\Support\milliseconds')) {
     /**
      * Get the current date / time plus the given number of milliseconds.
      */
@@ -83,7 +83,7 @@ if (! function_exists('Illuminate\Support\milliseconds')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\seconds')) {
+if (! \function_exists('Illuminate\Support\seconds')) {
     /**
      * Get the current date / time plus the given number of seconds.
      */
@@ -93,7 +93,7 @@ if (! function_exists('Illuminate\Support\seconds')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\minutes')) {
+if (! \function_exists('Illuminate\Support\minutes')) {
     /**
      * Get the current date / time plus the given number of minutes.
      */
@@ -103,7 +103,7 @@ if (! function_exists('Illuminate\Support\minutes')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\hours')) {
+if (! \function_exists('Illuminate\Support\hours')) {
     /**
      * Get the current date / time plus the given number of hours.
      */
@@ -113,7 +113,7 @@ if (! function_exists('Illuminate\Support\hours')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\days')) {
+if (! \function_exists('Illuminate\Support\days')) {
     /**
      * Get the current date / time plus the given number of days.
      */
@@ -123,7 +123,7 @@ if (! function_exists('Illuminate\Support\days')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\weeks')) {
+if (! \function_exists('Illuminate\Support\weeks')) {
     /**
      * Get the current date / time plus the given number of weeks.
      */
@@ -133,7 +133,7 @@ if (! function_exists('Illuminate\Support\weeks')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\months')) {
+if (! \function_exists('Illuminate\Support\months')) {
     /**
      * Get the current date / time plus the given number of months.
      */
@@ -143,7 +143,7 @@ if (! function_exists('Illuminate\Support\months')) {
     }
 }
 
-if (! function_exists('Illuminate\Support\years')) {
+if (! \function_exists('Illuminate\Support\years')) {
     /**
      * Get the current date / time plus the given number of years.
      */

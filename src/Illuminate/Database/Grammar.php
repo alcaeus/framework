@@ -141,7 +141,7 @@ abstract class Grammar
     protected function wrapSegments($segments)
     {
         return (new Collection($segments))->map(function ($segment, $key) use ($segments) {
-            return $key === 0 && count($segments) > 1
+            return $key === 0 && \count($segments) > 1
                 ? $this->wrapTable($segment)
                 : $this->wrapValue($segment);
         })->implode('.');
@@ -227,7 +227,7 @@ abstract class Grammar
      */
     public function quoteString($value)
     {
-        if (is_array($value)) {
+        if (\is_array($value)) {
             return implode(', ', array_map([$this, __FUNCTION__], $value));
         }
 

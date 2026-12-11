@@ -81,7 +81,7 @@ abstract class InterventionDriver implements Driver
     {
         $mimeType = (new finfo(FILEINFO_MIME_TYPE))->buffer($contents);
 
-        if (! in_array($mimeType, ['image/jpeg', 'image/png', 'image/bmp', 'image/gif', 'image/webp', 'image/avif', 'image/x-avif', 'image/heic', 'image/x-heic', 'image/heif', 'image/jxl', 'image/x-jxl'])) {
+        if (! \in_array($mimeType, ['image/jpeg', 'image/png', 'image/bmp', 'image/gif', 'image/webp', 'image/avif', 'image/x-avif', 'image/heic', 'image/x-heic', 'image/heif', 'image/jxl', 'image/x-jxl'])) {
             throw new ImageException("The image format [{$mimeType}] is not supported.");
         }
 

@@ -38,7 +38,7 @@ class ConfigPublishCommand extends Command
     {
         $config = $this->getBaseConfigurationFiles();
 
-        if (is_null($this->argument('name')) && $this->option('all')) {
+        if (\is_null($this->argument('name')) && $this->option('all')) {
             foreach ($config as $key => $file) {
                 $this->publish($key, $file, $this->laravel->configPath().'/'.$key.'.php');
             }
@@ -51,7 +51,7 @@ class ConfigPublishCommand extends Command
             options: (new Collection($config))->map(fn (string $path) => basename($path, '.php')),
         ));
 
-        if (! is_null($name) && ! isset($config[$name])) {
+        if (! \is_null($name) && ! isset($config[$name])) {
             $this->components->error('Unrecognized configuration file.');
 
             return self::FAILURE;
@@ -73,7 +73,7 @@ class ConfigPublishCommand extends Command
             return;
         }
 
-        $this->laravel->make('files')->ensureDirectoryExists(dirname($destination));
+        $this->laravel->make('files')->ensureDirectoryExists(\dirname($destination));
 
         copy($file, $destination);
 

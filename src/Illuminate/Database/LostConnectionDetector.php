@@ -20,7 +20,7 @@ class LostConnectionDetector implements LostConnectionDetectorContract
      */
     public function causedByLostConnection(Throwable $e): bool
     {
-        if (static::$detectUsingCallback && call_user_func(static::$detectUsingCallback, $e)) {
+        if (static::$detectUsingCallback && \call_user_func(static::$detectUsingCallback, $e)) {
             return true;
         }
 

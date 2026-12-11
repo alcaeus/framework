@@ -87,7 +87,7 @@ class ExceptionReportingTest extends TestCase
             $this->serverSettingsToRestore[$key] = $_SERVER[$key] ?? '__undefined__';
         }
 
-        $this->app->setBasePath(dirname($this->app->basePath(), levels: 4));
+        $this->app->setBasePath(\dirname($this->app->basePath(), levels: 4));
     }
 
     protected function tearDown(): void
@@ -496,7 +496,7 @@ class ExceptionReportingTest extends TestCase
         $content = json_encode($value);
 
         $this->call('POST', '/test', server: $this->transformHeadersToServerVars([
-            'CONTENT_LENGTH' => strlen($content),
+            'CONTENT_LENGTH' => \strlen($content),
             'CONTENT_TYPE' => 'application/json',
         ]), content: $content)->assertOk();
 
@@ -3584,7 +3584,7 @@ class ExceptionReportingTest extends TestCase
         $streams[0]->assertWritten(function (string $stream): bool {
             [$failure, $next] = array_map(
                 fn ($write) => json_decode($write, associative: true, flags: JSON_THROW_ON_ERROR),
-                array_slice(explode("\n", $stream), 0, 2),
+                \array_slice(explode("\n", $stream), 0, 2),
             );
 
             $this->assertSame('scheduled_task', $failure['execution_type']);
@@ -3708,7 +3708,7 @@ class ExceptionReportingTest extends TestCase
     {
         $this->setupExceptionReporting();
 
-        $this->assertSame(32768, strlen($this->reservedMemory($this->exceptionReporter())));
+        $this->assertSame(32768, \strlen($this->reservedMemory($this->exceptionReporter())));
     }
 
     public function testItKeepsTheReservedMemoryWhenReportingOtherExceptions(): void
@@ -3720,7 +3720,7 @@ class ExceptionReportingTest extends TestCase
         HandleExceptions::$reservedMemory = null;
         $reporter(new RuntimeException('Whoops!'));
 
-        $this->assertSame(32768, strlen($this->reservedMemory($reporter)));
+        $this->assertSame(32768, \strlen($this->reservedMemory($reporter)));
     }
 
     public function testItReleasesTheReservedMemoryWhenReportingFatalErrors(): void
@@ -4145,7 +4145,7 @@ class ExceptionReportingTest extends TestCase
         try {
             stream_wrapper_register('unix', FakeStream::class);
         } catch (Throwable $e) {
-            if (! in_array('unix', stream_get_wrappers())) {
+            if (! \in_array('unix', stream_get_wrappers())) {
                 throw $e;
             }
         }
@@ -4280,7 +4280,7 @@ class ExceptionReportingTest extends TestCase
      */
     protected function captureErrorLog(): string
     {
-        $this->iniSettingsToRestore['error_log'] ??= ini_get('error_log');
+        $this->iniSettingsToRestore['error_log'] ??= \ini_get('error_log');
 
         ini_set('error_log', $this->errorLog = tempnam(sys_get_temp_dir(), 'cloud-error-log'));
 
@@ -4295,7 +4295,7 @@ class ExceptionReportingTest extends TestCase
      */
     protected function captureTraceArguments(bool $capture = true): void
     {
-        $this->iniSettingsToRestore['zend.exception_ignore_args'] ??= ini_get('zend.exception_ignore_args');
+        $this->iniSettingsToRestore['zend.exception_ignore_args'] ??= \ini_get('zend.exception_ignore_args');
 
         ini_set('zend.exception_ignore_args', $capture ? '0' : '1');
     }
@@ -4371,7 +4371,7 @@ class FakeStream
             'stream_write' => function (string $chunk): int {
                 $this->stream .= $chunk;
 
-                return strlen($chunk);
+                return \strlen($chunk);
             },
             'stream_read' => fn (int $length): string|false => '2:OK',
             'stream_eof' => fn (): bool => false,
@@ -4384,7 +4384,7 @@ class FakeStream
             default => throw new RuntimeException("FakeTcpStream method not implemented [{$name}]"),
         };
 
-        return call_user_func_array($handler, $arguments);
+        return \call_user_func_array($handler, $arguments);
     }
 
     public function assertWrittenJsonContains(array $expected, $write = 0): self
@@ -4408,7 +4408,7 @@ class FakeStream
 
         $json = json_decode($this->stream, associative: true, flags: JSON_THROW_ON_ERROR);
 
-        if (is_array($stream)) {
+        if (\is_array($stream)) {
             Assert::assertSame($json, $stream);
         } else {
             Assert::assertTrue($stream($json));
@@ -4419,7 +4419,7 @@ class FakeStream
 
     public function assertWritten(string|callable $stream): self
     {
-        if (is_string($stream)) {
+        if (\is_string($stream)) {
             Assert::assertSame($stream, $this->stream);
         } else {
             Assert::assertTrue($stream($this->stream));
@@ -4706,7 +4706,7 @@ class ExceptionReportingJobThatReportsException implements ShouldQueue
 
     public function handle()
     {
-        call_user_func($this->callback);
+        \call_user_func($this->callback);
 
         report(new RuntimeException('Whoops!'));
     }

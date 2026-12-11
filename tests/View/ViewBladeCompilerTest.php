@@ -282,7 +282,7 @@ class ViewBladeCompilerTest extends TestCase
         $compiler = new BladeCompiler($this->getFiles(), __DIR__);
         $strictTypeDecl = "<?php\ndeclare(strict_types = 1);";
         $this->assertSame(substr($compiler->compileString("<?php\ndeclare(strict_types = 1);\nHello World"),
-            0, strlen($strictTypeDecl)), $strictTypeDecl);
+            0, \strlen($strictTypeDecl)), $strictTypeDecl);
     }
 
     public function testComponentAliasesCanBeConventionallyDetermined()

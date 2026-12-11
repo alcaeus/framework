@@ -163,7 +163,7 @@ class ScheduleRunCommand extends Command
         } else {
             $this->dispatcher->dispatch(new ScheduledTaskSkipped($event, ScheduledTaskSkipReason::RanOnAnotherServer));
 
-            $this->components->info(sprintf(
+            $this->components->info(\sprintf(
                 'Skipping [%s] because the command already ran on another server.', $event->getSummaryForDisplay()
             ));
         }
@@ -183,7 +183,7 @@ class ScheduleRunCommand extends Command
             ? $summary
             : trim(str_replace($this->phpBinary, '', $event->command));
 
-        $description = sprintf(
+        $description = \sprintf(
             '<fg=gray>%s</> Running [%s]%s',
             Carbon::now()->format('Y-m-d H:i:s'),
             $command,

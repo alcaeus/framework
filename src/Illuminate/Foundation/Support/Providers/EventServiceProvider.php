@@ -179,7 +179,7 @@ class EventServiceProvider extends ServiceProvider
     public static function addEventDiscoveryPaths(iterable|string $paths)
     {
         static::$eventDiscoveryPaths = (new LazyCollection(static::$eventDiscoveryPaths))
-            ->merge(is_string($paths) ? [$paths] : $paths)
+            ->merge(\is_string($paths) ? [$paths] : $paths)
             ->unique()
             ->values();
     }
@@ -223,7 +223,7 @@ class EventServiceProvider extends ServiceProvider
     protected function configureEmailVerification()
     {
         if (! isset($this->listen[Registered::class]) ||
-            ! in_array(SendEmailVerificationNotification::class, Arr::wrap($this->listen[Registered::class]))) {
+            ! \in_array(SendEmailVerificationNotification::class, Arr::wrap($this->listen[Registered::class]))) {
             Event::listen(Registered::class, SendEmailVerificationNotification::class);
         }
     }

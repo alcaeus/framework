@@ -24,6 +24,6 @@ class Authenticated implements ContextualAttribute
      */
     public static function resolve(self $attribute, Container $container)
     {
-        return call_user_func($container->make('auth')->userResolver(), $attribute->guard);
+        return \call_user_func($container->make('auth')->userResolver(), $attribute->guard);
     }
 }

@@ -19,7 +19,7 @@ trait InteractsWithTime
     {
         $result = $this->travelTo($now = Carbon::now(), $callback);
 
-        return is_null($callback) ? $now : $result;
+        return \is_null($callback) ? $now : $result;
     }
 
     /**
@@ -34,7 +34,7 @@ trait InteractsWithTime
     {
         $result = $this->travelTo($now = Carbon::now()->startOfSecond(), $callback);
 
-        return is_null($callback) ? $now : $result;
+        return \is_null($callback) ? $now : $result;
     }
 
     /**

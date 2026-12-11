@@ -64,12 +64,12 @@ class ExceptionHandlerFake implements ExceptionHandler, Fake
      */
     public function assertReported(Closure|string $exception)
     {
-        $message = sprintf(
+        $message = \sprintf(
             'The expected [%s] exception was not reported.',
-            is_string($exception) ? $exception : $this->firstClosureParameterType($exception)
+            \is_string($exception) ? $exception : $this->firstClosureParameterType($exception)
         );
 
-        if (is_string($exception)) {
+        if (\is_string($exception)) {
             Assert::assertContains(
                 $exception,
                 array_map(get_class(...), $this->reported),
@@ -118,9 +118,9 @@ class ExceptionHandlerFake implements ExceptionHandler, Fake
             return;
         }
 
-        throw new ExpectationFailedException(sprintf(
+        throw new ExpectationFailedException(\sprintf(
             'The expected [%s] exception was reported.',
-            is_string($exception) ? $exception : $this->firstClosureParameterType($exception)
+            \is_string($exception) ? $exception : $this->firstClosureParameterType($exception)
         ));
     }
 
@@ -133,7 +133,7 @@ class ExceptionHandlerFake implements ExceptionHandler, Fake
     {
         Assert::assertEmpty(
             $this->reported,
-            sprintf(
+            \sprintf(
                 'The following exceptions were reported: %s.',
                 implode(', ', array_map(get_class(...), $this->reported)),
             ),
@@ -174,7 +174,7 @@ class ExceptionHandlerFake implements ExceptionHandler, Fake
      */
     protected function isFakedException(Throwable $e)
     {
-        return $this->exceptions === [] || in_array($e::class, $this->exceptions, true);
+        return $this->exceptions === [] || \in_array($e::class, $this->exceptions, true);
     }
 
     /**

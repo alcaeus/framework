@@ -25,8 +25,8 @@ trait Matching
 
         if ($expected instanceof Closure) {
             PHPUnit::assertTrue(
-                $expected(is_array($actual) ? new Collection($actual) : $actual),
-                sprintf('Property [%s] was marked as invalid using a closure.', $this->dotPath($key))
+                $expected(\is_array($actual) ? new Collection($actual) : $actual),
+                \sprintf('Property [%s] was marked as invalid using a closure.', $this->dotPath($key))
             );
 
             return $this;
@@ -42,7 +42,7 @@ trait Matching
         PHPUnit::assertSame(
             $expected,
             $actual,
-            sprintf('Property [%s] does not match the expected value.', $this->dotPath($key))
+            \sprintf('Property [%s] does not match the expected value.', $this->dotPath($key))
         );
 
         return $this;
@@ -62,8 +62,8 @@ trait Matching
 
         if ($expected instanceof Closure) {
             PHPUnit::assertFalse(
-                $expected(is_array($actual) ? new Collection($actual) : $actual),
-                sprintf('Property [%s] was marked as invalid using a closure.', $this->dotPath($key))
+                $expected(\is_array($actual) ? new Collection($actual) : $actual),
+                \sprintf('Property [%s] was marked as invalid using a closure.', $this->dotPath($key))
             );
 
             return $this;
@@ -79,7 +79,7 @@ trait Matching
         PHPUnit::assertNotSame(
             $expected,
             $actual,
-            sprintf(
+            \sprintf(
                 'Property [%s] contains a value that should be missing: [%s, %s]',
                 $this->dotPath($key),
                 $key,
@@ -103,7 +103,7 @@ trait Matching
 
         PHPUnit::assertNull(
             $actual,
-            sprintf(
+            \sprintf(
                 'Property [%s] should be null.',
                 $this->dotPath($key),
             )
@@ -125,7 +125,7 @@ trait Matching
 
         PHPUnit::assertNotNull(
             $actual,
-            sprintf(
+            \sprintf(
                 'Property [%s] should not be null.',
                 $this->dotPath($key),
             )
@@ -160,14 +160,14 @@ trait Matching
 
         $actual = $this->prop($key);
 
-        if (! is_array($expected)) {
+        if (! \is_array($expected)) {
             $expected = explode('|', $expected);
         }
 
         PHPUnit::assertContains(
-            strtolower(gettype($actual)),
+            strtolower(\gettype($actual)),
             $expected,
-            sprintf('Property [%s] is not of expected type [%s].', $this->dotPath($key), implode('|', $expected))
+            \sprintf('Property [%s] is not of expected type [%s].', $this->dotPath($key), implode('|', $expected))
         );
 
         return $this;
@@ -212,7 +212,7 @@ trait Matching
         if ($missing->contains(fn ($search): bool => $search instanceof Closure)) {
             PHPUnit::assertEmpty(
                 $missing->toArray(),
-                sprintf(
+                \sprintf(
                     'Property [%s] does not contain a value that passes the truth test within the given closure.',
                     $key,
                 )
@@ -220,7 +220,7 @@ trait Matching
         } else {
             PHPUnit::assertEmpty(
                 $missing->toArray(),
-                sprintf(
+                \sprintf(
                     'Property [%s] does not contain [%s].',
                     $key,
                     implode(', ', array_values($missing->toArray()))
@@ -238,7 +238,7 @@ trait Matching
      */
     protected function ensureSorted(&$value): void
     {
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             return;
         }
 

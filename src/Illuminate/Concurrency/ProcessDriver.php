@@ -52,7 +52,7 @@ class ProcessDriver implements Driver
                     ),
                 ])->command($command);
 
-                if (! is_null($timeout)) {
+                if (! \is_null($timeout)) {
                     $process->timeout($timeout);
                 }
             }
@@ -67,7 +67,7 @@ class ProcessDriver implements Driver
 
             if (! $result['successful']) {
                 throw new $result['exception'](
-                    ...(! empty(array_filter($result['parameters'], fn ($parameter): bool => ! is_null($parameter)))
+                    ...(! empty(array_filter($result['parameters'], fn ($parameter): bool => ! \is_null($parameter)))
                         ? $result['parameters']
                         : [$result['message']])
                 );
@@ -85,17 +85,17 @@ class ProcessDriver implements Driver
     protected function parseEnvelope(string $output, string $key): array
     {
         $marker = '@@LARAVEL-CONCURRENCY-V1@@';
-        $length = strlen($output);
+        $length = \strlen($output);
         $position = strrpos($output, $marker);
 
         while ($position !== false) {
-            if (preg_match('/\G([A-Za-z0-9+\/=]+)@@([0-9a-f]{64})@@/', $output, $matches, 0, $position + strlen($marker)) &&
+            if (preg_match('/\G([A-Za-z0-9+\/=]+)@@([0-9a-f]{64})@@/', $output, $matches, 0, $position + \strlen($marker)) &&
                 hash_equals(hash_hmac('sha256', $matches[1], $key), $matches[2])) {
                 $payload = base64_decode($matches[1], true);
 
-                $result = is_string($payload) ? json_decode($payload, true) : null;
+                $result = \is_string($payload) ? json_decode($payload, true) : null;
 
-                if (is_array($result) && array_key_exists('successful', $result)) {
+                if (\is_array($result) && \array_key_exists('successful', $result)) {
                     return $result;
                 }
             }

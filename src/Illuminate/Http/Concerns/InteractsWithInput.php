@@ -35,7 +35,7 @@ trait InteractsWithInput
      */
     public function hasHeader($key)
     {
-        return ! is_null($this->header($key));
+        return ! \is_null($this->header($key));
     }
 
     /**
@@ -96,7 +96,7 @@ trait InteractsWithInput
 
         $results = [];
 
-        foreach (is_array($keys) ? $keys : func_get_args() as $key) {
+        foreach (\is_array($keys) ? $keys : \func_get_args() as $key) {
             Arr::set($results, $key, Arr::get($input, $key));
         }
 
@@ -120,7 +120,7 @@ trait InteractsWithInput
                 // let the file win. Otherwise keep the input value.
                 if (blank($inputValue)) {
                     $input[$key] = $value;
-                } elseif (is_array($inputValue) && is_array($value)) {
+                } elseif (\is_array($inputValue) && \is_array($value)) {
                     // Recursively merge nested arrays
                     $input[$key] = $this->mergeFilesWithInput($inputValue, $value);
                 }
@@ -154,7 +154,7 @@ trait InteractsWithInput
      */
     public function fluent($key = null, array $default = [])
     {
-        $value = is_array($key) ? $this->only($key) : $this->input($key);
+        $value = \is_array($key) ? $this->only($key) : $this->input($key);
 
         return new Fluent($value ?? $default);
     }
@@ -191,7 +191,7 @@ trait InteractsWithInput
      */
     public function hasCookie($key)
     {
-        return ! is_null($this->cookie($key));
+        return ! \is_null($this->cookie($key));
     }
 
     /**
@@ -227,11 +227,11 @@ trait InteractsWithInput
     protected function convertUploadedFiles(array $files)
     {
         return array_map(function ($file) {
-            if (is_null($file) || (is_array($file) && empty(array_filter($file)))) {
+            if (\is_null($file) || (\is_array($file) && empty(array_filter($file)))) {
                 return $file;
             }
 
-            return is_array($file)
+            return \is_array($file)
                 ? $this->convertUploadedFiles($file)
                 : UploadedFile::createFromBase($file);
         }, $files);
@@ -245,7 +245,7 @@ trait InteractsWithInput
      */
     public function hasFile($key)
     {
-        if (! is_array($files = $this->file($key))) {
+        if (! \is_array($files = $this->file($key))) {
             $files = [$files];
         }
 
@@ -311,7 +311,7 @@ trait InteractsWithInput
      */
     protected function retrieveItem($source, $key, $default)
     {
-        if (is_null($key)) {
+        if (\is_null($key)) {
             return $this->$source->all();
         }
 
@@ -330,7 +330,7 @@ trait InteractsWithInput
      */
     public function dump($keys = [])
     {
-        $keys = is_array($keys) ? $keys : func_get_args();
+        $keys = \is_array($keys) ? $keys : \func_get_args();
 
         dump($keys !== [] ? $this->only($keys) : $this->all());
 

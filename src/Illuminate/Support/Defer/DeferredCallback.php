@@ -45,6 +45,6 @@ class DeferredCallback
      */
     public function __invoke(): void
     {
-        call_user_func($this->callback);
+        \call_user_func($this->callback);
     }
 }

@@ -225,13 +225,13 @@ class ServeCommand extends Command
     {
         $processGroup = $this->runsInProcessGroup() ? $process->getPid() : null;
 
-        if (! is_null($processGroup)) {
+        if (! \is_null($processGroup)) {
             @posix_kill(-$processGroup, $signal ?? SIGTERM);
         }
 
         $process->stop($timeout, $signal);
 
-        if (! is_null($processGroup)) {
+        if (! \is_null($processGroup)) {
             @posix_kill(-$processGroup, SIGKILL);
         }
     }
@@ -244,8 +244,8 @@ class ServeCommand extends Command
     protected function canManageServerWorkers()
     {
         return ! windows_os()
-            && extension_loaded('pcntl')
-            && extension_loaded('posix');
+            && \extension_loaded('pcntl')
+            && \extension_loaded('posix');
     }
 
     /**
@@ -255,7 +255,7 @@ class ServeCommand extends Command
      */
     protected function runsInProcessGroup()
     {
-        return is_int($this->phpServerWorkers) && $this->canManageServerWorkers();
+        return \is_int($this->phpServerWorkers) && $this->canManageServerWorkers();
     }
 
     /**
@@ -310,7 +310,7 @@ class ServeCommand extends Command
     {
         $port = $this->input->getOption('port');
 
-        if (is_null($port)) {
+        if (\is_null($port)) {
             [, $port] = $this->getHostAndPort();
         }
 
@@ -348,7 +348,7 @@ class ServeCommand extends Command
      */
     protected function canTryAnotherPort()
     {
-        return is_null($this->input->getOption('port')) &&
+        return \is_null($this->input->getOption('port')) &&
             ($this->input->getOption('tries') > $this->portOffset);
     }
 
@@ -361,10 +361,10 @@ class ServeCommand extends Command
     protected function shouldPassThroughEnvironmentVariable($key)
     {
         if (PHP_OS_FAMILY === 'Windows') {
-            return in_array(strtoupper($key), array_map(strtoupper(...), static::$passthroughVariables), true);
+            return \in_array(strtoupper($key), array_map(strtoupper(...), static::$passthroughVariables), true);
         }
 
-        return in_array($key, static::$passthroughVariables, true);
+        return \in_array($key, static::$passthroughVariables, true);
     }
 
     /**
@@ -428,7 +428,7 @@ class ServeCommand extends Command
                 } elseif ((new Stringable($line))->contains(' Closing')) {
                     $requestPort = static::getRequestPortFromLine($line);
 
-                    if (empty($this->requestsPool[$requestPort]) || count($this->requestsPool[$requestPort] ?? []) !== 3) {
+                    if (empty($this->requestsPool[$requestPort]) || \count($this->requestsPool[$requestPort] ?? []) !== 3) {
                         $this->requestsPool[$requestPort] = [
                             $this->getDateFromLine($line),
                             false,
@@ -476,7 +476,7 @@ class ServeCommand extends Command
      */
     protected function getDateFromLine($line)
     {
-        $regex = ! windows_os() && is_int($this->phpServerWorkers)
+        $regex = ! windows_os() && \is_int($this->phpServerWorkers)
             ? '/^\[\d+]\s\[([a-zA-Z0-9: ]+)\]/'
             : '/^\[([^\]]+)\]/';
 

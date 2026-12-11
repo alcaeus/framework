@@ -80,14 +80,14 @@ class SeeInHtml extends Constraint
     public function failureDescription($values): string
     {
         if ($this->negate) {
-            return sprintf(
+            return \sprintf(
                 '\'%s\' does not contain "%s".',
                 $this->content,
                 $this->failedValue
             );
         }
 
-        return sprintf(
+        return \sprintf(
             '\'%s\' contains "%s"%s',
             $this->content,
             $this->failedValue,

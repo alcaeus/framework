@@ -241,7 +241,7 @@ trait AsPivot
     public function hasTimestampAttributes($attributes = null)
     {
         return ($createdAt = $this->getCreatedAtColumn()) !== null
-            && array_key_exists($createdAt, $attributes ?? $this->attributes);
+            && \array_key_exists($createdAt, $attributes ?? $this->attributes);
     }
 
     /**
@@ -279,7 +279,7 @@ trait AsPivot
             return $this->getKey();
         }
 
-        return sprintf(
+        return \sprintf(
             '%s:%s:%s:%s',
             $this->foreignKey, $this->getAttribute($this->foreignKey),
             $this->relatedKey, $this->getAttribute($this->relatedKey)
@@ -294,7 +294,7 @@ trait AsPivot
      */
     public function newQueryForRestoration($ids)
     {
-        if (is_array($ids)) {
+        if (\is_array($ids)) {
             return $this->newQueryForCollectionRestoration($ids);
         }
 

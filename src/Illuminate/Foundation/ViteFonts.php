@@ -21,7 +21,7 @@ class ViteFonts
     public function manifest(bool $isHot, string $buildDirectory, string $manifestFilename, string $hotFile)
     {
         $path = $isHot
-            ? dirname($hotFile).'/fonts-manifest.dev.json'
+            ? \dirname($hotFile).'/fonts-manifest.dev.json'
             : public_path($buildDirectory.'/'.$manifestFilename);
 
         return $this->readManifest($path);
@@ -91,13 +91,13 @@ class ViteFonts
         $familyStyles = $style['familyStyles'] ?? [];
         $variables = $style['variables'] ?? [];
 
-        if (! is_array($familyStyles)) {
+        if (! \is_array($familyStyles)) {
             throw new ViteException(
                 'The font manifest [style.familyStyles] must be an object keyed by alias; the manifest was likely produced by an incompatible plugin version.'
             );
         }
 
-        if (! is_array($variables)) {
+        if (! \is_array($variables)) {
             throw new ViteException(
                 'The font manifest [style.variables] must be an object keyed by alias; the manifest was likely produced by an incompatible plugin version.'
             );
@@ -178,7 +178,7 @@ class ViteFonts
             throw new ViteException("Unsupported font manifest version [{$manifest['version']}]. Supported versions: 1.");
         }
 
-        if (! isset($manifest['families']) || ! is_array($manifest['families'])) {
+        if (! isset($manifest['families']) || ! \is_array($manifest['families'])) {
             throw new ViteException('The font manifest is missing the [families] key.');
         }
     }
@@ -197,7 +197,7 @@ class ViteFonts
         $available = array_keys($manifest['families'] ?? []);
 
         foreach ($aliases as $alias) {
-            if (! in_array($alias, $available, true)) {
+            if (! \in_array($alias, $available, true)) {
                 throw new ViteException(
                     "Font alias [{$alias}] is not defined in the font manifest. Available aliases: ".implode(', ', $available).'.'
                 );

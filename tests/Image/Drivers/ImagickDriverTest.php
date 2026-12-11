@@ -113,7 +113,7 @@ class ImagickDriverTest extends TestCase
 
         $result = $driver->process($contents, $this->pipeline(new Cover(50, 25), format: 'jpg'));
 
-        $this->assertSame([50, 25], array_slice(getimagesizefromstring($result), 0, 2));
+        $this->assertSame([50, 25], \array_slice(getimagesizefromstring($result), 0, 2));
     }
 
     public function test_processes_optimize_to_heic()
@@ -142,7 +142,7 @@ class ImagickDriverTest extends TestCase
 
         $result = $driver->process($result, $this->pipeline(format: 'jpg'));
 
-        $this->assertSame([50, 25], array_slice(getimagesizefromstring($result), 0, 2));
+        $this->assertSame([50, 25], \array_slice(getimagesizefromstring($result), 0, 2));
     }
 
     public function test_processes_optimize_to_jxl()
@@ -179,7 +179,7 @@ class ImagickDriverTest extends TestCase
 
         $result = $driver->process($result, $this->pipeline(format: 'jpg'));
 
-        $this->assertSame([50, 25], array_slice(getimagesizefromstring($result), 0, 2));
+        $this->assertSame([50, 25], \array_slice(getimagesizefromstring($result), 0, 2));
     }
 
     public function test_dimensions_returns_the_decoded_size()
@@ -548,7 +548,7 @@ class ImagickDriverTest extends TestCase
         $lowResult = $driver->process($contents, $lowQuality);
         $highResult = $driver->process($contents, $highQuality);
 
-        $this->assertLessThan(strlen($highResult), strlen($lowResult));
+        $this->assertLessThan(\strlen($highResult), \strlen($lowResult));
     }
 
     public function test_ensure_requirements_passes()
@@ -592,7 +592,7 @@ class ImagickDriverTest extends TestCase
     protected function solidColorImageContents(int $red, int $green, int $blue, int $width = 100, int $height = 100): string
     {
         $imagick = new \Imagick;
-        $imagick->newImage($width, $height, new \ImagickPixel(sprintf('rgb(%d,%d,%d)', $red, $green, $blue)));
+        $imagick->newImage($width, $height, new \ImagickPixel(\sprintf('rgb(%d,%d,%d)', $red, $green, $blue)));
         $imagick->setImageAlphaChannel(\Imagick::ALPHACHANNEL_OPAQUE);
         $imagick->setImageFormat('png');
 
@@ -606,7 +606,7 @@ class ImagickDriverTest extends TestCase
     protected function semiTransparentColorImageContents(int $red, int $green, int $blue, int $alpha, int $width = 100, int $height = 100): string
     {
         $imagick = new \Imagick;
-        $imagick->newImage($width, $height, new \ImagickPixel(sprintf('rgba(%d,%d,%d,%.2f)', $red, $green, $blue, $alpha / 255)));
+        $imagick->newImage($width, $height, new \ImagickPixel(\sprintf('rgba(%d,%d,%d,%.2f)', $red, $green, $blue, $alpha / 255)));
         $imagick->setImageFormat('png');
 
         $contents = $imagick->getImageBlob();

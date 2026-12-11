@@ -52,7 +52,7 @@ class ValidationExcludeIfTest extends TestCase
     {
         try {
             new ExcludeIf($condition);
-            $this->fail('The ExcludeIf constructor must not accept '.gettype($condition));
+            $this->fail('The ExcludeIf constructor must not accept '.\gettype($condition));
         } catch (InvalidArgumentException $exception) {
             $this->assertSame('The provided condition must be a callable or boolean.', $exception->getMessage());
         }

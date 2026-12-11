@@ -250,7 +250,7 @@ class SchemaBuilderTest extends DatabaseTestCase
 
     public function testModifyingColumnToAutoIncrementColumn()
     {
-        if (in_array($this->driver, ['pgsql', 'sqlsrv'])) {
+        if (\in_array($this->driver, ['pgsql', 'sqlsrv'])) {
             $this->markTestSkipped('Changing a column to auto increment is not supported on PostgreSQL and SQL Server.');
         }
 
@@ -306,7 +306,7 @@ class SchemaBuilderTest extends DatabaseTestCase
 
         $this->assertEmpty(array_diff(['foo', 'bar', 'baz'], array_column($tables, 'name')));
 
-        if (in_array($this->driver, ['mysql', 'mariadb', 'pgsql'])) {
+        if (\in_array($this->driver, ['mysql', 'mariadb', 'pgsql'])) {
             $this->assertNotEmpty(array_filter($tables, function ($table): bool {
                 return $table['name'] === 'foo' && $table['comment'] === 'This is a comment';
             }));
@@ -748,7 +748,7 @@ class SchemaBuilderTest extends DatabaseTestCase
         $columns = Schema::getColumns('test');
 
         $this->assertTrue(collect($columns)->contains(
-            fn ($column): bool => $column['name'] === 'price' && is_null($column['generation'])
+            fn ($column): bool => $column['name'] === 'price' && \is_null($column['generation'])
         ));
         $this->assertTrue(collect($columns)->contains(
             fn ($column): bool => $column['name'] === 'virtual_price'

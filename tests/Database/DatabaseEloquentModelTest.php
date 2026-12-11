@@ -1227,7 +1227,7 @@ class DatabaseEloquentModelTest extends TestCase
     {
         $model = new EloquentModelHiddenStub;
 
-        $hiddenCount = count($model->getHidden());
+        $hiddenCount = \count($model->getHidden());
         $this->assertContains('foo', $model->getHidden());
 
         $model->mergeHidden(['bar']);
@@ -1248,7 +1248,7 @@ class DatabaseEloquentModelTest extends TestCase
     {
         $model = new EloquentModelVisibleStub;
 
-        $visibleCount = count($model->getVisible());
+        $visibleCount = \count($model->getVisible());
         $this->assertContains('foo', $model->getVisible());
 
         $model->mergeVisible(['bar']);
@@ -1324,7 +1324,7 @@ class DatabaseEloquentModelTest extends TestCase
 
         $model->setHidden(['age', 'id']);
         $model->makeVisibleIf(function ($model): bool {
-            return ! is_null($model->name);
+            return ! \is_null($model->name);
         }, 'age');
         $array = $model->toArray();
         $this->assertArrayHasKey('name', $array);
@@ -1356,7 +1356,7 @@ class DatabaseEloquentModelTest extends TestCase
         $this->assertArrayHasKey('id', $array);
 
         $array = $model->makeHiddenIf(function ($model): bool {
-            return ! is_null($model->id);
+            return ! \is_null($model->id);
         }, ['name', 'age'])->toArray();
         $this->assertArrayHasKey('address', $array);
         $this->assertArrayNotHasKey('name', $array);
@@ -2265,7 +2265,7 @@ class DatabaseEloquentModelTest extends TestCase
     {
         $model = new EloquentModelAppendsStub;
 
-        $appendsCount = count($model->getAppends());
+        $appendsCount = \count($model->getAppends());
         $this->assertEquals(['is_admin', 'camelCased', 'StudlyCased'], $model->getAppends());
 
         $model->mergeAppends(['bar']);
@@ -2618,7 +2618,7 @@ class DatabaseEloquentModelTest extends TestCase
     {
         $model = new EloquentModelCastingStub;
 
-        $castCount = count($model->getCasts());
+        $castCount = \count($model->getCasts());
         $this->assertArrayNotHasKey('foo', $model->getCasts());
 
         $model->mergeCasts(['foo' => 'date']);
@@ -2630,7 +2630,7 @@ class DatabaseEloquentModelTest extends TestCase
     {
         $model = new EloquentModelCastingStub;
 
-        $castCount = count($model->getCasts());
+        $castCount = \count($model->getCasts());
         $this->assertArrayNotHasKey('foo', $model->getCasts());
 
         $model->mergeCasts([
@@ -2857,7 +2857,7 @@ class DatabaseEloquentModelTest extends TestCase
             $this->assertSame('ok', $model->this_is_also_fine);
 
             // Primitive castables, enum castable
-            $expectedExceptionCount = count($primitiveCasts) + 1;
+            $expectedExceptionCount = \count($primitiveCasts) + 1;
             $this->assertEquals($expectedExceptionCount, $exceptionCount);
         } finally {
             Model::preventAccessingMissingAttributes($originalMode);
@@ -3505,7 +3505,7 @@ class DatabaseEloquentModelTest extends TestCase
         $events->listen('eloquent.*', function ($event) use ($log): void {
             $name = strstr($event, ':', true);
 
-            if (! in_array($name, ['eloquent.booting', 'eloquent.booted'])) {
+            if (! \in_array($name, ['eloquent.booting', 'eloquent.booted'])) {
                 $log[] = $name;
             }
         });
@@ -3791,7 +3791,7 @@ class EloquentModelBootingTestStub extends Model
 
     public static function isBooted()
     {
-        return array_key_exists(static::class, static::$booted);
+        return \array_key_exists(static::class, static::$booted);
     }
 }
 
@@ -4118,7 +4118,7 @@ class Uppercase implements CastsInboundAttributes
 {
     public function set($model, string $key, $value, array $attributes)
     {
-        return is_string($value) ? strtoupper($value) : $value;
+        return \is_string($value) ? strtoupper($value) : $value;
     }
 }
 
@@ -4175,7 +4175,7 @@ class EloquentModelWithPrimitiveCasts extends Model
             function () {
                 $value = $this->getAttributes()['address_line_one'] ?? null;
 
-                return is_string($value) ? strtoupper($value) : $value;
+                return \is_string($value) ? strtoupper($value) : $value;
             }
         )->shouldCache();
     }

@@ -102,7 +102,7 @@ class ApcStore extends TaggableStore
     {
         $value = $this->apc->get($key = $this->getPrefix().$key);
 
-        if (is_null($value)) {
+        if (\is_null($value)) {
             return false;
         }
 

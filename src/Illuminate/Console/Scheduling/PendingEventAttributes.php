@@ -139,7 +139,7 @@ class PendingEventAttributes
      */
     public function __call(string $method, array $parameters): mixed
     {
-        if (Event::hasMacro($method) || in_array($method, static::DEFERRED_EVENT_METHODS, true)) {
+        if (Event::hasMacro($method) || \in_array($method, static::DEFERRED_EVENT_METHODS, true)) {
             $this->macros[] = [$method, $parameters];
 
             return $this;

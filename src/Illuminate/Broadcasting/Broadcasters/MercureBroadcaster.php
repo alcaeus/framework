@@ -85,7 +85,7 @@ class MercureBroadcaster extends Broadcaster
         $channelNames = (array) $request->input('channel_names', []);
 
         if ($channelNames === [] ||
-            count($channelNames) > 100 ||
+            \count($channelNames) > 100 ||
             $channelNames !== array_filter($channelNames, 'is_string')) {
             throw new AccessDeniedHttpException;
         }
@@ -127,7 +127,7 @@ class MercureBroadcaster extends Broadcaster
 
             if (str_starts_with($channelName, 'private-encrypted-')) {
                 if ($this->encrypter === null) {
-                    throw new BroadcastException(sprintf('Mercure broadcasting requires an "encryption_key" configuration value to authorize the end-to-end encrypted channel [%s].', $channelName));
+                    throw new BroadcastException(\sprintf('Mercure broadcasting requires an "encryption_key" configuration value to authorize the end-to-end encrypted channel [%s].', $channelName));
                 }
 
                 $responseChannel['jwk'] = $this->encrypter->channelJwk($channelName);
@@ -205,7 +205,7 @@ class MercureBroadcaster extends Broadcaster
             return;
         }
 
-        if ($this->hub instanceof FrankenPhpHub && ! function_exists('mercure_publish')) {
+        if ($this->hub instanceof FrankenPhpHub && ! \function_exists('mercure_publish')) {
             throw new BroadcastException('Mercure broadcasting through FrankenPHP\'s built-in hub is only available to requests served by FrankenPHP. Configure a "url" to broadcast from other processes, such as the CLI or queue workers.');
         }
 
@@ -218,7 +218,7 @@ class MercureBroadcaster extends Broadcaster
         foreach ($channels as $channel) {
             if (str_starts_with($channel, 'private-encrypted-')) {
                 if ($this->encrypter === null) {
-                    throw new BroadcastException(sprintf('Mercure broadcasting requires an "encryption_key" configuration value to broadcast on the end-to-end encrypted channel [%s].', $channel));
+                    throw new BroadcastException(\sprintf('Mercure broadcasting requires an "encryption_key" configuration value to broadcast on the end-to-end encrypted channel [%s].', $channel));
                 }
 
                 $encryptedChannels[] = $channel;
@@ -259,12 +259,12 @@ class MercureBroadcaster extends Broadcaster
                 ));
             }
         } catch (JsonException $e) {
-            throw new BroadcastException(sprintf('Mercure error: %s.', $e->getMessage()), 0, $e);
+            throw new BroadcastException(\sprintf('Mercure error: %s.', $e->getMessage()), 0, $e);
         } catch (MercureExceptionInterface $e) {
-            throw new BroadcastException(sprintf('Mercure error: %s.', $e->getPrevious()?->getMessage() ?? $e->getMessage()), 0, $e);
+            throw new BroadcastException(\sprintf('Mercure error: %s.', $e->getPrevious()?->getMessage() ?? $e->getMessage()), 0, $e);
         } catch (RuntimeException $e) {
             // FrankenPHP's built-in hub throws bare RuntimeExceptions.
-            throw new BroadcastException(sprintf('Mercure error: %s.', $e->getMessage()), 0, $e);
+            throw new BroadcastException(\sprintf('Mercure error: %s.', $e->getMessage()), 0, $e);
         }
     }
 
@@ -354,7 +354,7 @@ class MercureBroadcaster extends Broadcaster
             return (new Authorization(new HubRegistry($this->hub), $this->expiration))
                 ->createCookie($request, $grants, null, $claims);
         } catch (RuntimeException $e) {
-            throw new BroadcastException(sprintf('Mercure error: %s. Adjust the Mercure "public_url" configuration value so the hub [%s] shares a registrable domain with the application host [%s].', rtrim($e->getMessage(), '.'), $this->hub->getPublicUrl(), $request->getHost()), 0, $e);
+            throw new BroadcastException(\sprintf('Mercure error: %s. Adjust the Mercure "public_url" configuration value so the hub [%s] shares a registrable domain with the application host [%s].', rtrim($e->getMessage(), '.'), $this->hub->getPublicUrl(), $request->getHost()), 0, $e);
         }
     }
 
@@ -414,7 +414,7 @@ class MercureBroadcaster extends Broadcaster
      */
     protected function subscriptionPattern($channelName)
     {
-        return sprintf(
+        return \sprintf(
             '%s/subscriptions/:match_type/%s{/:subscriber}?',
             parse_url($this->hub->getPublicUrl(), PHP_URL_PATH) ?: '/.well-known/mercure',
             rawurlencode($this->channelTopic($channelName))

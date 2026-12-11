@@ -21,6 +21,6 @@ class Backoff
      */
     public function __construct(array|int ...$backoff)
     {
-        $this->backoff = count($backoff) === 1 ? $backoff[0] : $backoff;
+        $this->backoff = \count($backoff) === 1 ? $backoff[0] : $backoff;
     }
 }

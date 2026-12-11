@@ -102,7 +102,7 @@ abstract class Facade
             ? static::$resolvedInstance[$name]
             : static::createFreshMockInstance();
 
-        return $mock->shouldReceive(...func_get_args());
+        return $mock->shouldReceive(...\func_get_args());
     }
 
     /**
@@ -118,7 +118,7 @@ abstract class Facade
             ? static::$resolvedInstance[$name]
             : static::createFreshMockInstance();
 
-        return $mock->expects(...func_get_args());
+        return $mock->expects(...\func_get_args());
     }
 
     /**

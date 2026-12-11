@@ -32,7 +32,7 @@ class NestedRules implements CompilableRules
      */
     public function compile($attribute, $value, $data = null, $context = null)
     {
-        $rules = call_user_func($this->callback, $value, $attribute, $data, $context);
+        $rules = \call_user_func($this->callback, $value, $attribute, $data, $context);
 
         return Rule::compile($attribute, $rules, $data);
     }

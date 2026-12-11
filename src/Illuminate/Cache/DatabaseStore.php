@@ -140,7 +140,7 @@ class DatabaseStore implements CanFlushLocks, LockProvider, Store
             }, $keys))
             ->get()
             ->map(function ($value) {
-                return is_array($value) ? (object) $value : $value;
+                return \is_array($value) ? (object) $value : $value;
             });
 
         $currentTime = $this->currentTime();
@@ -211,7 +211,7 @@ class DatabaseStore implements CanFlushLocks, LockProvider, Store
      */
     public function add($key, $value, $seconds)
     {
-        if (! is_null($this->get($key))) {
+        if (! \is_null($this->get($key))) {
             return false;
         }
 
@@ -278,11 +278,11 @@ class DatabaseStore implements CanFlushLocks, LockProvider, Store
             // If there is no value in the cache, we will return false here. Otherwise the
             // value will be decrypted and we will proceed with this function to either
             // increment or decrement this value based on the given action callbacks.
-            if (is_null($cache)) {
+            if (\is_null($cache)) {
                 return false;
             }
 
-            $cache = is_array($cache) ? (object) $cache : $cache;
+            $cache = \is_array($cache) ? (object) $cache : $cache;
 
             $current = $this->unserialize($cache->value);
 
@@ -419,7 +419,7 @@ class DatabaseStore implements CanFlushLocks, LockProvider, Store
             $this->forgetMany($chunk);
         }
 
-        return array_fill(0, count($keys), true);
+        return array_fill(0, \count($keys), true);
     }
 
     /**

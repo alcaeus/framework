@@ -65,7 +65,7 @@ class Unique implements Stringable
      */
     public function __toString()
     {
-        return rtrim(sprintf('unique:%s,%s,%s,%s,%s',
+        return rtrim(\sprintf('unique:%s,%s,%s,%s,%s',
             $this->table,
             $this->column,
             $this->ignore ? '"'.addslashes($this->ignore).'"' : 'NULL',

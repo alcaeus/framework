@@ -110,7 +110,7 @@ class Rule
      */
     public static function array($keys = null)
     {
-        return new ArrayRule(...func_get_args());
+        return new ArrayRule(...\func_get_args());
     }
 
     /**
@@ -121,7 +121,7 @@ class Rule
      */
     public static function arrayKeys($keys)
     {
-        return new ArrayKeys(...func_get_args());
+        return new ArrayKeys(...\func_get_args());
     }
 
     /**
@@ -167,7 +167,7 @@ class Rule
      */
     public static function in($values)
     {
-        return new In(...func_get_args());
+        return new In(...\func_get_args());
     }
 
     /**
@@ -178,7 +178,7 @@ class Rule
      */
     public static function notIn($values)
     {
-        return new NotIn(...func_get_args());
+        return new NotIn(...\func_get_args());
     }
 
     /**
@@ -381,7 +381,7 @@ class Rule
      */
     public static function acceptedIf($anotherField, $value)
     {
-        return new AcceptedIf(...func_get_args());
+        return new AcceptedIf(...\func_get_args());
     }
 
     /**
@@ -393,7 +393,7 @@ class Rule
      */
     public static function declinedIf($anotherField, $value)
     {
-        return new DeclinedIf(...func_get_args());
+        return new DeclinedIf(...\func_get_args());
     }
 
     /**
@@ -405,7 +405,7 @@ class Rule
      */
     public static function missingIf($anotherField, $value)
     {
-        return new MissingIf(...func_get_args());
+        return new MissingIf(...\func_get_args());
     }
 
     /**
@@ -417,7 +417,7 @@ class Rule
      */
     public static function missingUnless($anotherField, $value)
     {
-        return new MissingUnless(...func_get_args());
+        return new MissingUnless(...\func_get_args());
     }
 
     /**
@@ -429,7 +429,7 @@ class Rule
      */
     public static function presentIf($anotherField, $value)
     {
-        return new PresentIf(...func_get_args());
+        return new PresentIf(...\func_get_args());
     }
 
     /**
@@ -441,7 +441,7 @@ class Rule
      */
     public static function presentUnless($anotherField, $value)
     {
-        return new PresentUnless(...func_get_args());
+        return new PresentUnless(...\func_get_args());
     }
 
     /**
@@ -493,7 +493,7 @@ class Rule
      */
     public static function excludeWithout($anotherField)
     {
-        return new ExcludeWithout(...func_get_args());
+        return new ExcludeWithout(...\func_get_args());
     }
 
     /**
@@ -515,7 +515,7 @@ class Rule
      */
     public static function inArrayKeys($keys)
     {
-        return new InArrayKeys(...func_get_args());
+        return new InArrayKeys(...\func_get_args());
     }
 
     /**
@@ -536,7 +536,7 @@ class Rule
      */
     public static function missingWith($fields)
     {
-        return new MissingWith(...func_get_args());
+        return new MissingWith(...\func_get_args());
     }
 
     /**
@@ -547,7 +547,7 @@ class Rule
      */
     public static function missingWithAll($fields)
     {
-        return new MissingWithAll(...func_get_args());
+        return new MissingWithAll(...\func_get_args());
     }
 
     /**
@@ -558,7 +558,7 @@ class Rule
      */
     public static function presentWith($fields)
     {
-        return new PresentWith(...func_get_args());
+        return new PresentWith(...\func_get_args());
     }
 
     /**
@@ -569,7 +569,7 @@ class Rule
      */
     public static function presentWithAll($fields)
     {
-        return new PresentWithAll(...func_get_args());
+        return new PresentWithAll(...\func_get_args());
     }
 
     /**
@@ -602,7 +602,7 @@ class Rule
      */
     public static function prohibits($fields)
     {
-        return new Prohibits(...func_get_args());
+        return new Prohibits(...\func_get_args());
     }
 
     /**
@@ -635,7 +635,7 @@ class Rule
      */
     public static function requiredArrayKeys($keys)
     {
-        return new RequiredArrayKeys(...func_get_args());
+        return new RequiredArrayKeys(...\func_get_args());
     }
 
     /**
@@ -668,7 +668,7 @@ class Rule
      */
     public static function requiredWith($fields)
     {
-        return new RequiredWith(...func_get_args());
+        return new RequiredWith(...\func_get_args());
     }
 
     /**
@@ -679,7 +679,7 @@ class Rule
      */
     public static function requiredWithAll($fields)
     {
-        return new RequiredWithAll(...func_get_args());
+        return new RequiredWithAll(...\func_get_args());
     }
 
     /**
@@ -690,7 +690,7 @@ class Rule
      */
     public static function requiredWithout($fields)
     {
-        return new RequiredWithout(...func_get_args());
+        return new RequiredWithout(...\func_get_args());
     }
 
     /**
@@ -701,7 +701,7 @@ class Rule
      */
     public static function requiredWithoutAll($fields)
     {
-        return new RequiredWithoutAll(...func_get_args());
+        return new RequiredWithoutAll(...\func_get_args());
     }
 
     /**
@@ -912,7 +912,7 @@ class Rule
      */
     public static function contains($values)
     {
-        return new Rules\Contains(...func_get_args());
+        return new Rules\Contains(...\func_get_args());
     }
 
     /**
@@ -923,7 +923,7 @@ class Rule
      */
     public static function doesntContain($values)
     {
-        return new Rules\DoesntContain(...func_get_args());
+        return new Rules\DoesntContain(...\func_get_args());
     }
 
     /**
@@ -940,7 +940,7 @@ class Rule
             Arr::undot(Arr::wrap($data))
         );
 
-        if (is_array($rules) && ! array_is_list($rules)) {
+        if (\is_array($rules) && ! array_is_list($rules)) {
             $nested = [];
 
             foreach ($rules as $key => $rule) {

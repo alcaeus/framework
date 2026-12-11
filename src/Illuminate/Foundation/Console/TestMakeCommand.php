@@ -138,7 +138,7 @@ class TestMakeCommand extends GeneratorCommand
         }
 
         return $this->option('pest') ||
-            (function_exists('\Pest\\version') &&
+            (\function_exists('\Pest\\version') &&
              file_exists(base_path('tests').'/Pest.php'));
     }
 }

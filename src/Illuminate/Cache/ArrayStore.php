@@ -114,7 +114,7 @@ class ArrayStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function increment($key, $value = 1)
     {
-        if (! is_null($existing = $this->get($key))) {
+        if (! \is_null($existing = $this->get($key))) {
             return tap(((int) $existing) + $value, function ($incremented) use ($key): void {
                 $value = $this->serializesValues ? serialize($incremented) : $incremented;
 
@@ -162,7 +162,7 @@ class ArrayStore extends TaggableStore implements CanFlushLocks, LockProvider
     {
         $item = $this->storage[$key = $this->getPrefix().$key] ?? null;
 
-        if (is_null($item)) {
+        if (\is_null($item)) {
             return false;
         }
 
@@ -189,7 +189,7 @@ class ArrayStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function forget($key)
     {
-        if (array_key_exists($key, $this->storage)) {
+        if (\array_key_exists($key, $this->storage)) {
             unset($this->storage[$key]);
 
             return true;

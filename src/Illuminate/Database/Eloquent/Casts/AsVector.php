@@ -56,9 +56,9 @@ class AsVector implements Castable
                     $value = $value->toArray();
                 }
 
-                if (! is_array($value)) {
+                if (! \is_array($value)) {
                     throw new InvalidArgumentException(
-                        sprintf('The [%s] attribute must be an array of floats or an Arrayable instance.', $key)
+                        \sprintf('The [%s] attribute must be an array of floats or an Arrayable instance.', $key)
                     );
                 }
 

@@ -67,7 +67,7 @@ class PhpRedisConnection extends Connection implements ConnectionContract
         $result = $this->command('mget', [$keys]);
 
         if ($result === false) {
-            return array_fill(0, count($keys), null);
+            return array_fill(0, \count($keys), null);
         }
 
         return array_map(function ($value) {
@@ -115,14 +115,14 @@ class PhpRedisConnection extends Connection implements ConnectionContract
      */
     public function hmget($key, ...$dictionary)
     {
-        if (count($dictionary) === 1) {
+        if (\count($dictionary) === 1) {
             $dictionary = $dictionary[0];
         }
 
         $result = $this->command('hmget', [$key, $dictionary]);
 
         if ($result === false) {
-            return array_fill(0, count((array) $dictionary), null);
+            return array_fill(0, \count((array) $dictionary), null);
         }
 
         return array_values($result);
@@ -137,7 +137,7 @@ class PhpRedisConnection extends Connection implements ConnectionContract
      */
     public function hmset($key, ...$dictionary)
     {
-        if (count($dictionary) === 1) {
+        if (\count($dictionary) === 1) {
             $dictionary = $dictionary[0];
         } else {
             $input = new Collection($dictionary);
@@ -209,7 +209,7 @@ class PhpRedisConnection extends Connection implements ConnectionContract
      */
     public function spop($key, $count = 1)
     {
-        return $this->command('spop', func_get_args());
+        return $this->command('spop', \func_get_args());
     }
 
     /**
@@ -221,7 +221,7 @@ class PhpRedisConnection extends Connection implements ConnectionContract
      */
     public function zadd($key, ...$dictionary)
     {
-        if (is_array(end($dictionary))) {
+        if (\is_array(end($dictionary))) {
             foreach (array_pop($dictionary) as $member => $score) {
                 $dictionary[] = $score;
                 $dictionary[] = $member;
@@ -230,8 +230,8 @@ class PhpRedisConnection extends Connection implements ConnectionContract
 
         $options = [];
 
-        foreach (array_slice($dictionary, 0, 3) as $i => $value) {
-            if (in_array($value, ['nx', 'xx', 'ch', 'incr', 'gt', 'lt', 'NX', 'XX', 'CH', 'INCR', 'GT', 'LT'], true)) {
+        foreach (\array_slice($dictionary, 0, 3) as $i => $value) {
+            if (\in_array($value, ['nx', 'xx', 'ch', 'incr', 'gt', 'lt', 'NX', 'XX', 'CH', 'INCR', 'GT', 'LT'], true)) {
                 $options[] = $value;
 
                 unset($dictionary[$i]);
@@ -411,7 +411,7 @@ class PhpRedisConnection extends Connection implements ConnectionContract
     {
         $pipeline = $this->retryOnceOnLostConnection(fn () => $this->client()->pipeline());
 
-        if (is_null($callback)) {
+        if (\is_null($callback)) {
             return $pipeline;
         }
 
@@ -476,7 +476,7 @@ class PhpRedisConnection extends Connection implements ConnectionContract
             }
 
             // Only the EXEC reply holds the results of the commands in a transaction...
-            return $atomic && is_array($results) ? end($results) : $results;
+            return $atomic && \is_array($results) ? end($results) : $results;
         });
     }
 
@@ -509,7 +509,7 @@ class PhpRedisConnection extends Connection implements ConnectionContract
     {
         $transaction = $this->retryOnceOnLostConnection(fn () => $this->client()->multi());
 
-        if (is_null($callback)) {
+        if (\is_null($callback)) {
             return $transaction;
         }
 
@@ -597,7 +597,7 @@ class PhpRedisConnection extends Connection implements ConnectionContract
      */
     public function flushdb()
     {
-        $arguments = func_get_args();
+        $arguments = \func_get_args();
 
         if (strtoupper((string) ($arguments[0] ?? null)) === 'ASYNC') {
             return $this->command('flushdb', [true]);
@@ -734,7 +734,7 @@ class PhpRedisConnection extends Connection implements ConnectionContract
             }
         }
 
-        $this->client = call_user_func($this->connector);
+        $this->client = \call_user_func($this->connector);
     }
 
     /**

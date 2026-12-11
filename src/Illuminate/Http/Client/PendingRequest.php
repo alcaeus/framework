@@ -346,7 +346,7 @@ class PendingRequest
      */
     public function attach($name, $contents = '', $filename = null, array $headers = [])
     {
-        if (is_array($name)) {
+        if (\is_array($name)) {
             foreach ($name as $file) {
                 $this->attach(...$file);
             }
@@ -771,11 +771,11 @@ class PendingRequest
      */
     public function throwIf($condition)
     {
-        if (is_callable($condition)) {
+        if (\is_callable($condition)) {
             $this->throwIfCallback = $condition;
         }
 
-        return $condition ? $this->throw(func_get_args()[1] ?? null) : $this;
+        return $condition ? $this->throw(\func_get_args()[1] ?? null) : $this;
     }
 
     /**
@@ -787,7 +787,7 @@ class PendingRequest
     public function throwUnless($condition)
     {
         return $this->throwIf(
-            is_callable($condition)
+            \is_callable($condition)
                 ? fn ($response): bool => ! $condition($response)
                 : ! $condition
         );
@@ -800,7 +800,7 @@ class PendingRequest
      */
     public function dump()
     {
-        $values = func_get_args();
+        $values = \func_get_args();
 
         return $this->beforeSending(function (Request $request, array $options) use ($values): void {
             foreach (array_merge($values, [$request, $options]) as $value) {
@@ -816,7 +816,7 @@ class PendingRequest
      */
     public function dd()
     {
-        $values = func_get_args();
+        $values = \func_get_args();
 
         return $this->beforeSending(function (Request $request, array $options) use ($values): never {
             foreach (array_merge($values, [$request, $options]) as $value) {
@@ -839,7 +839,7 @@ class PendingRequest
      */
     public function get(string $url, $query = null)
     {
-        return $this->send('GET', $url, func_num_args() === 1 ? [] : [
+        return $this->send('GET', $url, \func_num_args() === 1 ? [] : [
             'query' => $query,
         ]);
     }
@@ -856,7 +856,7 @@ class PendingRequest
      */
     public function head(string $url, $query = null)
     {
-        return $this->send('HEAD', $url, func_num_args() === 1 ? [] : [
+        return $this->send('HEAD', $url, \func_num_args() === 1 ? [] : [
             'query' => $query,
         ]);
     }
@@ -977,7 +977,7 @@ class PendingRequest
             return $results;
         }
 
-        $concurrency = $concurrency === 0 ? count($requests) : $concurrency;
+        $concurrency = $concurrency === 0 ? \count($requests) : $concurrency;
 
         $promiseGenerator = static function () use ($requests) {
             foreach ($requests as $key => $item) {
@@ -1029,7 +1029,7 @@ class PendingRequest
 
         [$this->pendingBody, $this->pendingFiles] = [null, []];
 
-        if (isset($options['multipart']) && is_array($options['multipart'])) {
+        if (isset($options['multipart']) && \is_array($options['multipart'])) {
             $options['multipart'] = $this->wrapMultipartStreams($options['multipart']);
         }
 
@@ -1058,7 +1058,7 @@ class PendingRequest
                     }
 
                     try {
-                        $shouldRetry = $this->retryWhenCallback ? call_user_func($this->retryWhenCallback, $response->toException(), $this, $this->request->toPsrRequest()->getMethod()) : true;
+                        $shouldRetry = $this->retryWhenCallback ? \call_user_func($this->retryWhenCallback, $response->toException(), $this, $this->request->toPsrRequest()->getMethod()) : true;
                     } catch (Exception $exception) {
                         $shouldRetry = false;
 
@@ -1067,12 +1067,12 @@ class PendingRequest
 
                     if ($this->throwCallback &&
                         ($this->throwIfCallback === null ||
-                         call_user_func($this->throwIfCallback, $response))) {
+                         \call_user_func($this->throwIfCallback, $response))) {
                         $response->throw($this->throwCallback);
                     }
 
-                    $potentialTries = is_array($this->tries)
-                        ? count($this->tries) + 1
+                    $potentialTries = \is_array($this->tries)
+                        ? \count($this->tries) + 1
                         : $this->tries;
 
                     if ($attempt < $potentialTries && $shouldRetry) {
@@ -1093,7 +1093,7 @@ class PendingRequest
                 throw $e;
             }
         }, $this->retryDelay ?? 100, function ($exception) use (&$shouldRetry) {
-            $result = $shouldRetry !== null ? $shouldRetry : ($this->retryWhenCallback ? call_user_func($this->retryWhenCallback, $exception, $this, $this->request?->toPsrRequest()->getMethod()) : true);
+            $result = $shouldRetry !== null ? $shouldRetry : ($this->retryWhenCallback ? \call_user_func($this->retryWhenCallback, $exception, $this, $this->request?->toPsrRequest()->getMethod()) : true);
 
             $shouldRetry = null;
 
@@ -1129,7 +1129,7 @@ class PendingRequest
                 $options[$this->bodyFormat] = $this->pendingBody;
             }
 
-            if (is_array($options[$this->bodyFormat])) {
+            if (\is_array($options[$this->bodyFormat])) {
                 $options[$this->bodyFormat] = array_merge(
                     $options[$this->bodyFormat], $this->pendingFiles
                 );
@@ -1159,7 +1159,7 @@ class PendingRequest
         return (new Collection($data))
             ->map(function ($value, $key) {
                 // If the array has 'name' and 'contents' keys, it's already formatted for multipart...
-                if (is_array($value) && isset($value['name'], $value['contents'])) {
+                if (\is_array($value) && isset($value['name'], $value['contents'])) {
                     return $value;
                 }
 
@@ -1177,7 +1177,7 @@ class PendingRequest
     protected function wrapMultipartStreams(array $multipart)
     {
         return array_map(function ($part) {
-            if (is_array($part) && isset($part['contents']) && is_resource($part['contents'])) {
+            if (\is_array($part) && isset($part['contents']) && \is_resource($part['contents'])) {
                 $part['contents'] = Utils::streamFor($part['contents']);
             }
 
@@ -1192,12 +1192,12 @@ class PendingRequest
      */
     protected function rewindMultipartStreams(array $options)
     {
-        if (! is_array($options['multipart'] ?? null)) {
+        if (! \is_array($options['multipart'] ?? null)) {
             return;
         }
 
         foreach ($options['multipart'] as $part) {
-            $contents = is_array($part) ? ($part['contents'] ?? null) : null;
+            $contents = \is_array($part) ? ($part['contents'] ?? null) : null;
 
             if ($contents instanceof StreamInterface && $contents->isSeekable()) {
                 $contents->rewind();
@@ -1273,7 +1273,7 @@ class PendingRequest
         }
 
         try {
-            $shouldRetry = $this->retryWhenCallback ? call_user_func(
+            $shouldRetry = $this->retryWhenCallback ? \call_user_func(
                 $this->retryWhenCallback,
                 $response instanceof Response ? $response->toException() : $response,
                 $this,
@@ -1293,7 +1293,7 @@ class PendingRequest
 
         if ($response instanceof Response &&
             $this->throwCallback &&
-            ($this->throwIfCallback === null || call_user_func($this->throwIfCallback, $response))) {
+            ($this->throwIfCallback === null || \call_user_func($this->throwIfCallback, $response))) {
             try {
                 $response->throw($this->throwCallback);
             } catch (Exception $exception) {
@@ -1315,8 +1315,8 @@ class PendingRequest
      */
     protected function getMaximumAttempts()
     {
-        return is_array($this->tries)
-            ? count($this->tries) + 1
+        return \is_array($this->tries)
+            ? \count($this->tries) + 1
             : ($this->tries ?? 1);
     }
 
@@ -1329,7 +1329,7 @@ class PendingRequest
      */
     protected function retryDelayInMilliseconds($attempt, $exception)
     {
-        return is_array($this->tries)
+        return \is_array($this->tries)
             ? $this->tries[$attempt - 1] ?? 0
             : value($this->retryDelay ?? 100, $attempt, $exception);
     }
@@ -1390,21 +1390,21 @@ class PendingRequest
             $laravelData = (string) $urlString->after('?');
         }
 
-        if (is_string($laravelData)) {
+        if (\is_string($laravelData)) {
             parse_str($laravelData, $parsedData);
 
-            $laravelData = is_array($parsedData) ? $parsedData : [];
+            $laravelData = \is_array($parsedData) ? $parsedData : [];
         }
 
         if ($laravelData instanceof JsonSerializable) {
             $laravelData = $laravelData->jsonSerialize();
         }
 
-        if (is_array($laravelData) && $this->bodyFormat === 'multipart') {
+        if (\is_array($laravelData) && $this->bodyFormat === 'multipart') {
             return $this->normalizeMultipartOption($laravelData);
         }
 
-        return is_array($laravelData) ? $laravelData : [];
+        return \is_array($laravelData) ? $laravelData : [];
     }
 
     /**
@@ -1415,13 +1415,13 @@ class PendingRequest
     protected function normalizeRequestOptions(array $options)
     {
         foreach ($options as $key => $value) {
-            if ($key === 'headers' && is_array($value)) {
+            if ($key === 'headers' && \is_array($value)) {
                 $options[$key] = $this->normalizeHeaderValues($value);
 
                 continue;
             }
 
-            if (($key === 'query' || $key === 'form_params') && is_array($value)) {
+            if (($key === 'query' || $key === 'form_params') && \is_array($value)) {
                 $options[$key] = $this->normalizeNonFiniteFloatValues(
                     $this->normalizeRequestOptionValue($value)
                 );
@@ -1429,7 +1429,7 @@ class PendingRequest
                 continue;
             }
 
-            if ($key === 'multipart' && is_array($value)) {
+            if ($key === 'multipart' && \is_array($value)) {
                 $options[$key] = $this->normalizeMultipartOption($value);
 
                 continue;
@@ -1470,7 +1470,7 @@ class PendingRequest
      */
     protected function normalizeHeaderValue($value): string|array
     {
-        if (is_array($value)) {
+        if (\is_array($value)) {
             if ($value === []) {
                 return '';
             }
@@ -1478,7 +1478,7 @@ class PendingRequest
             foreach ($value as $key => $item) {
                 $value[$key] = match (true) {
                     $item === null => '',
-                    is_scalar($item) => $this->normalizeScalarString($item),
+                    \is_scalar($item) => $this->normalizeScalarString($item),
                     $item instanceof Stringable => $item->toString(),
                     default => throw new InvalidArgumentException('HTTP header values must be scalar, null, Laravel Stringable, or arrays of scalar, null, or Laravel Stringable values.'),
                 };
@@ -1489,7 +1489,7 @@ class PendingRequest
 
         return match (true) {
             $value === null => '',
-            is_scalar($value) => $this->normalizeScalarString($value),
+            \is_scalar($value) => $this->normalizeScalarString($value),
             $value instanceof Stringable => $value->toString(),
             default => throw new InvalidArgumentException('HTTP header values must be scalar, null, Laravel Stringable, or arrays of scalar, null, or Laravel Stringable values.'),
         };
@@ -1501,9 +1501,9 @@ class PendingRequest
     protected function normalizeNonFiniteFloatValues(array $values): array
     {
         foreach ($values as $key => $value) {
-            if (is_array($value)) {
+            if (\is_array($value)) {
                 $values[$key] = $this->normalizeNonFiniteFloatValues($value);
-            } elseif (is_float($value) && ! is_finite($value)) {
+            } elseif (\is_float($value) && ! is_finite($value)) {
                 $values[$key] = $this->normalizeScalarString($value);
             }
         }
@@ -1517,23 +1517,23 @@ class PendingRequest
     protected function normalizeMultipartOption(array $multipart): array
     {
         foreach ($multipart as $index => $part) {
-            if (! is_array($part)) {
+            if (! \is_array($part)) {
                 $multipart[$index] = $this->normalizeRequestOptionValue($part);
 
                 continue;
             }
 
             foreach ($part as $key => $value) {
-                if ($key === 'headers' && is_array($value)) {
+                if ($key === 'headers' && \is_array($value)) {
                     continue;
                 }
 
                 $part[$key] = $this->normalizeRequestOptionValue($value);
 
                 if ($key === 'contents') {
-                    if (is_array($part[$key])) {
+                    if (\is_array($part[$key])) {
                         $part[$key] = $this->normalizeNonFiniteFloatValues($part[$key]);
-                    } elseif (is_float($part[$key]) && ! is_finite($part[$key])) {
+                    } elseif (\is_float($part[$key]) && ! is_finite($part[$key])) {
                         $part[$key] = $this->normalizeScalarString($part[$key]);
                     }
                 }
@@ -1553,12 +1553,12 @@ class PendingRequest
     protected function normalizeMultipartHeaders(array $multipart): array
     {
         foreach ($multipart as $index => $part) {
-            if (is_array($part) && isset($part['headers']) && is_array($part['headers'])) {
+            if (\is_array($part) && isset($part['headers']) && \is_array($part['headers'])) {
                 foreach ($part['headers'] as $name => $value) {
                     $multipart[$index]['headers'][$name] = match (true) {
                         $value === [] => '',
                         $value === null => '',
-                        is_scalar($value) => $this->normalizeScalarString($value),
+                        \is_scalar($value) => $this->normalizeScalarString($value),
                         $value instanceof Stringable => $value->toString(),
                         default => throw new InvalidArgumentException('Multipart header values must be scalar, null, or Laravel Stringable.'),
                     };
@@ -1578,7 +1578,7 @@ class PendingRequest
     protected function normalizeRequestOptionValue($value)
     {
         return match (true) {
-            is_array($value) => array_map(fn ($item) => $this->normalizeRequestOptionValue($item), $value),
+            \is_array($value) => array_map(fn ($item) => $this->normalizeRequestOptionValue($item), $value),
             $value instanceof Stringable => $value->toString(),
             default => $value,
         };
@@ -1591,7 +1591,7 @@ class PendingRequest
      */
     protected function normalizeScalarString($value): string
     {
-        if (is_float($value) && ! is_finite($value)) {
+        if (\is_float($value) && ! is_finite($value)) {
             return match (true) {
                 is_nan($value) => 'NAN',
                 $value > 0 => 'INF',
@@ -1611,7 +1611,7 @@ class PendingRequest
      */
     protected function ensureValidRequestBody($body): void
     {
-        if (! is_string($body) && ! is_null($body) && ! is_resource($body) && ! $body instanceof StreamInterface) {
+        if (! \is_string($body) && ! \is_null($body) && ! \is_resource($body) && ! $body instanceof StreamInterface) {
             throw new InvalidArgumentException('HTTP request body must be a string, resource, Psr\Http\Message\StreamInterface, or null.');
         }
     }
@@ -1647,7 +1647,7 @@ class PendingRequest
      */
     protected function requestsReusableClient()
     {
-        return ! is_null($this->client) || $this->async;
+        return ! \is_null($this->client) || $this->async;
     }
 
     /**
@@ -1764,7 +1764,7 @@ class PendingRequest
                     ->filter()
                     ->first();
 
-                if (is_null($response)) {
+                if (\is_null($response)) {
                     if (! $this->isAllowedRequestUrl((string) $request->getUri())) {
                         throw new StrayRequestException((string) $request->getUri());
                     }
@@ -1772,7 +1772,7 @@ class PendingRequest
                     return $handler($request, $options);
                 }
 
-                $response = is_array($response) ? Factory::response($response) : $response;
+                $response = \is_array($response) ? Factory::response($response) : $response;
 
                 $sink = $options['sink'] ?? null;
 
@@ -1796,7 +1796,7 @@ class PendingRequest
         return function ($response) use ($sink): void {
             $body = $response->getBody()->getContents();
 
-            if (is_string($sink)) {
+            if (\is_string($sink)) {
                 file_put_contents($sink, $body);
 
                 return;
@@ -1817,7 +1817,7 @@ class PendingRequest
     {
         return tap($request, function (&$request) use ($options): void {
             $this->beforeSendingCallbacks->each(function ($callback) use (&$request, $options): void {
-                $callbackResult = call_user_func(
+                $callbackResult = \call_user_func(
                     $callback,
                     (new Request($request))
                         ->withData($options['laravel_data'] ?? [])
@@ -2043,7 +2043,7 @@ class PendingRequest
         }
 
         // Guzzle 7 uses RequestException with hasResponse() true
-        if ($e instanceof RequestException && is_callable([$e, 'hasResponse']) && $e->hasResponse()) {
+        if ($e instanceof RequestException && \is_callable([$e, 'hasResponse']) && $e->hasResponse()) {
             return $e->getResponse();
         }
 

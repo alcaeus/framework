@@ -67,8 +67,8 @@ class NotificationFake implements Fake, NotificationDispatcher, NotificationFact
      */
     public function assertSentTo($notifiable, $notification, $callback = null)
     {
-        if (is_array($notifiable) || $notifiable instanceof Collection) {
-            if (count($notifiable) === 0) {
+        if (\is_array($notifiable) || $notifiable instanceof Collection) {
+            if (\count($notifiable) === 0) {
                 throw new Exception('No notifiable given.');
             }
 
@@ -158,8 +158,8 @@ class NotificationFake implements Fake, NotificationDispatcher, NotificationFact
      */
     public function assertNotSentTo($notifiable, $notification, $callback = null)
     {
-        if (is_array($notifiable) || $notifiable instanceof Collection) {
-            if (count($notifiable) === 0) {
+        if (\is_array($notifiable) || $notifiable instanceof Collection) {
+            if (\count($notifiable) === 0) {
                 throw new Exception('No notifiable given.');
             }
 
@@ -206,8 +206,8 @@ class NotificationFake implements Fake, NotificationDispatcher, NotificationFact
      */
     public function assertNothingSentTo($notifiable)
     {
-        if (is_array($notifiable) || $notifiable instanceof Collection) {
-            if (count($notifiable) === 0) {
+        if (\is_array($notifiable) || $notifiable instanceof Collection) {
+            if (\count($notifiable) === 0) {
                 throw new Exception('No notifiable given.');
             }
 
@@ -235,11 +235,11 @@ class NotificationFake implements Fake, NotificationDispatcher, NotificationFact
     {
         $actualCount = (new Collection($this->notifications))
             ->flatten(1)
-            ->reduce(fn ($count, $sent) => $count + count($sent[$notification] ?? []), 0);
+            ->reduce(fn ($count, $sent) => $count + \count($sent[$notification] ?? []), 0);
 
         PHPUnit::assertSame(
             $expectedCount, $actualCount,
-            sprintf(
+            \sprintf(
                 "Expected [{$notification}] to be sent {$expectedCount} %s, but was sent {$actualCount} %s.",
                 Str::plural('time', $expectedCount),
                 Str::plural('time', $actualCount)
@@ -331,7 +331,7 @@ class NotificationFake implements Fake, NotificationDispatcher, NotificationFact
      */
     public function sendNow($notifiables, $notification, ?array $channels = null)
     {
-        if (! $notifiables instanceof Collection && ! is_array($notifiables)) {
+        if (! $notifiables instanceof Collection && ! \is_array($notifiables)) {
             $notifiables = [$notifiables];
         }
 

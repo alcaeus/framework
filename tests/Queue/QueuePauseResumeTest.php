@@ -204,7 +204,7 @@ class QueuePauseResumeTest extends TestCase
         {
             public function many(array $keys)
             {
-                if (count($keys) > 1 && in_array('illuminate:queues:paused', $keys)) {
+                if (\count($keys) > 1 && \in_array('illuminate:queues:paused', $keys)) {
                     throw new RuntimeException("CROSSSLOT Keys in request don't hash to the same slot");
                 }
 

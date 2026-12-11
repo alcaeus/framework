@@ -269,7 +269,7 @@ class DatabaseConnectionTest extends TestCase
         $pdo->expects($this->exactly(2))->method('exec')->willReturnCallback(function ($sql): int {
             static $calls = [];
             $calls[] = $sql;
-            $this->assertSame(['SAVEPOINT trans2', 'ROLLBACK TO SAVEPOINT trans2'][count($calls) - 1], $sql);
+            $this->assertSame(['SAVEPOINT trans2', 'ROLLBACK TO SAVEPOINT trans2'][\count($calls) - 1], $sql);
 
             return 0;
         });

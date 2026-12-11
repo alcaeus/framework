@@ -46,7 +46,7 @@ class InvokeSerializedClosureCommand extends Command
             $this->output->write($this->frameEnvelope($key, json_encode([
                 'successful' => true,
                 'result' => serialize($this->laravel->call(match (true) {
-                    ! is_null($this->argument('code')) => unserialize($this->argument('code')),
+                    ! \is_null($this->argument('code')) => unserialize($this->argument('code')),
                     isset($_SERVER['LARAVEL_INVOKABLE_CLOSURE']) => unserialize(
                         base64_decode($_SERVER['LARAVEL_INVOKABLE_CLOSURE'])
                     ),
@@ -92,7 +92,7 @@ class InvokeSerializedClosureCommand extends Command
 
         putenv('LARAVEL_CONCURRENCY_HMAC_KEY');
 
-        return is_string($key) && $key !== '' ? $key : bin2hex(random_bytes(32));
+        return \is_string($key) && $key !== '' ? $key : bin2hex(random_bytes(32));
     }
 
     /**

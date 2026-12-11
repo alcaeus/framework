@@ -254,7 +254,7 @@ class FoundationViteTest extends TestCase
         $nonce = ViteFacade::useCspNonce('expected-nonce');
         $result = app(Vite::class)->reactRefresh();
 
-        $this->assertStringContainsString(sprintf('nonce="%s"', $nonce), $result);
+        $this->assertStringContainsString(\sprintf('nonce="%s"', $nonce), $result);
     }
 
     public function testItCanInjectIntegrityWhenPresentInManifest()

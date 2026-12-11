@@ -154,8 +154,8 @@ class Migrator
         $migrationsToSkip = $this->migrationsToSkip();
 
         return (new Collection($files))
-            ->reject(fn ($file): bool => in_array($migrationName = $this->getMigrationName($file), $ran) ||
-                in_array($migrationName, $migrationsToSkip)
+            ->reject(fn ($file): bool => \in_array($migrationName = $this->getMigrationName($file), $ran) ||
+                \in_array($migrationName, $migrationsToSkip)
             )
             ->values()
             ->all();
@@ -275,7 +275,7 @@ class Migrator
         // of them "down" to reverse the last migration "operation" which ran.
         $migrations = $this->getMigrationsForRollback($options);
 
-        if (count($migrations) === 0) {
+        if (\count($migrations) === 0) {
             $this->fireMigrationEvent(new NoPendingMigrations('down'));
 
             $this->write(Info::class, 'Nothing to rollback.');
@@ -560,7 +560,7 @@ class Migrator
 
         $migration = static::$requiredPathCache[$path] ??= $this->files->getRequire($path);
 
-        if (is_object($migration)) {
+        if (\is_object($migration)) {
             return method_exists($migration, '__construct')
                 ? $this->files->getRequire($path)
                 : clone $migration;
@@ -587,7 +587,7 @@ class Migrator
      */
     protected function getMigrationClass(string $migrationName): string
     {
-        return Str::studly(implode('_', array_slice(explode('_', $migrationName), 4)));
+        return Str::studly(implode('_', \array_slice(explode('_', $migrationName), 4)));
     }
 
     /**
@@ -707,7 +707,7 @@ class Migrator
      */
     public function setConnection($name)
     {
-        if (is_null($name)) {
+        if (\is_null($name)) {
             $defaultName = $this->resolver->getDefaultConnection();
             $directName = $this->directConnectionName($defaultName);
 
@@ -739,7 +739,7 @@ class Migrator
     public function resolveConnection($connection)
     {
         if (static::$connectionResolverCallback) {
-            return call_user_func(
+            return \call_user_func(
                 static::$connectionResolverCallback,
                 $this->resolver,
                 $connection ?: $this->connection
@@ -789,7 +789,7 @@ class Migrator
      */
     protected function getSchemaGrammar($connection)
     {
-        if (is_null($grammar = $connection->getSchemaGrammar())) {
+        if (\is_null($grammar = $connection->getSchemaGrammar())) {
             $connection->useDefaultSchemaGrammar();
 
             $grammar = $connection->getSchemaGrammar();
@@ -825,7 +825,7 @@ class Migrator
      */
     public function hasRunAnyMigrations()
     {
-        return $this->repositoryExists() && count($this->repository->getRan()) > 0;
+        return $this->repositoryExists() && \count($this->repository->getRan()) > 0;
     }
 
     /**
@@ -873,7 +873,7 @@ class Migrator
             (new $component($this->output))->render(...$arguments);
         } else {
             foreach ($arguments as $argument) {
-                if (is_callable($argument)) {
+                if (\is_callable($argument)) {
                     $argument();
                 }
             }

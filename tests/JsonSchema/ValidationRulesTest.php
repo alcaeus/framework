@@ -519,7 +519,7 @@ class ValidationRulesTest extends TestCase
      */
     protected function withoutAdditionalProperties(array $schema): array
     {
-        if (in_array('object', (array) ($schema['type'] ?? []), true)) {
+        if (\in_array('object', (array) ($schema['type'] ?? []), true)) {
             $schema['additionalProperties'] = false;
 
             foreach ($schema['properties'] ?? [] as $key => $property) {

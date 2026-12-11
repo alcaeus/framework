@@ -177,7 +177,7 @@ class SQLiteGrammar extends Grammar
             }
         }
 
-        if (count($indexes) > 1 || strtolower($indexes[0]) === 'primary') {
+        if (\count($indexes) > 1 || strtolower($indexes[0]) === 'primary') {
             return '';
         }
 
@@ -409,7 +409,7 @@ class SQLiteGrammar extends Grammar
         $values = (new Collection($values))
             ->reject(fn ($value, $key) => $this->isJsonSelector($key))
             ->merge($groups)
-            ->map(fn ($value) => is_array($value) ? json_encode($value) : $value)
+            ->map(fn ($value) => \is_array($value) ? json_encode($value) : $value)
             ->all();
 
         $cleanBindings = Arr::except($bindings, 'select');

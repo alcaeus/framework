@@ -58,7 +58,7 @@ trait SerializesAndRestoresModelIdentifiers
             return $value;
         }
 
-        return is_array($value->id)
+        return \is_array($value->id)
             ? $this->restoreCollection($value)
             : $this->restoreModel($value);
     }
@@ -73,8 +73,8 @@ trait SerializesAndRestoresModelIdentifiers
     {
         $class = $value->getClass();
 
-        if (! $class || count($value->id) === 0) {
-            return ! is_null($value->collectionClass ?? null)
+        if (! $class || \count($value->id) === 0) {
+            return ! \is_null($value->collectionClass ?? null)
                 ? new $value->collectionClass
                 : new EloquentCollection;
         }
@@ -84,7 +84,7 @@ trait SerializesAndRestoresModelIdentifiers
         )->useWritePdo()->get();
 
         if (is_a($class, Pivot::class, true) ||
-            in_array(AsPivot::class, class_uses($class))) {
+            \in_array(AsPivot::class, class_uses($class))) {
             return $collection;
         }
 

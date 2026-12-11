@@ -111,7 +111,7 @@ class OnceTest extends TestCase
         a:
         $results[] = once(fn (): string => $letter.mt_rand(1, 10000000));
 
-        if (count($results) < 2) {
+        if (\count($results) < 2) {
             goto a;
         }
 

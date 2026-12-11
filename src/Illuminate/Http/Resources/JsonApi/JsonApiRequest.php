@@ -24,7 +24,7 @@ class JsonApiRequest extends Request
     public function sparseFields(string $key): array
     {
         $this->cachedSparseFields ??= (new Collection($this->array('fields')))
-            ->transform(fn ($fieldsets) => ! is_string($fieldsets) || empty($fieldsets) ? [] : explode(',', $fieldsets))
+            ->transform(fn ($fieldsets) => ! \is_string($fieldsets) || empty($fieldsets) ? [] : explode(',', $fieldsets))
             ->all();
 
         return $this->cachedSparseFields[$key] ?? [];
@@ -35,11 +35,11 @@ class JsonApiRequest extends Request
      */
     public function hasSparseFieldset(string $key): bool
     {
-        if (is_null($this->cachedSparseFields)) {
+        if (\is_null($this->cachedSparseFields)) {
             $this->sparseFields($key);
         }
 
-        return array_key_exists($key, $this->cachedSparseFields);
+        return \array_key_exists($key, $this->cachedSparseFields);
     }
 
     /**
@@ -47,8 +47,8 @@ class JsonApiRequest extends Request
      */
     public function sparseIncluded(?string $key = null): ?array
     {
-        if (is_null($this->cachedSparseIncluded)) {
-            $included = is_string($included = $this->input('include')) ? $included : '';
+        if (\is_null($this->cachedSparseIncluded)) {
+            $included = \is_string($included = $this->input('include')) ? $included : '';
 
             $this->cachedSparseIncluded = (new Collection(empty($included) ? [] : explode(',', $included)))
                 ->transform(function ($item): array {
@@ -65,14 +65,14 @@ class JsonApiRequest extends Request
                 ->toArray();
         }
 
-        if (is_null($key)) {
+        if (\is_null($key)) {
             return array_keys($this->cachedSparseIncluded);
         }
 
         return transform($this->cachedSparseIncluded[$key] ?? null, function ($value) {
             return Collection::wrap($value)
                 ->transform(function ($item) {
-                    if (! is_string($item) || $item === '') {
+                    if (! \is_string($item) || $item === '') {
                         return null;
                     }
 

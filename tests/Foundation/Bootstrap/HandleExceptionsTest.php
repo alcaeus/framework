@@ -75,7 +75,7 @@ class HandleExceptionsTest extends TestCase
             17
         );
 
-        $this->assertTrue($handler->hasWarningThatContains(sprintf('%s in %s on line %s',
+        $this->assertTrue($handler->hasWarningThatContains(\sprintf('%s in %s on line %s',
             'str_contains(): Passing null to parameter #2 ($needle) of type string is deprecated',
             '/home/user/laravel/routes/web.php',
             17
@@ -142,7 +142,7 @@ class HandleExceptionsTest extends TestCase
             17
         );
 
-        $this->assertTrue($handler->hasWarningThatContains(sprintf('%s in %s on line %s',
+        $this->assertTrue($handler->hasWarningThatContains(\sprintf('%s in %s on line %s',
             'str_contains(): Passing null to parameter #2 ($needle) of type string is deprecated',
             '/home/user/laravel/routes/web.php',
             17

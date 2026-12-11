@@ -26,7 +26,7 @@ class Ably2BroadcasterTest extends TestCase
     protected function setUp(): void
     {
         if (! class_exists(PubSubHttpClient::class)) {
-            $this->markTestSkipped(sprintf('%s class is not available.', PubSubHttpClient::class));
+            $this->markTestSkipped(\sprintf('%s class is not available.', PubSubHttpClient::class));
         }
 
         $this->ably = Double::for(new PubSubHttpClient('abcd:efgh'));

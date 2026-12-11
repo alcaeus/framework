@@ -90,7 +90,7 @@ class BinaryCodec
      */
     public static function isBinary(mixed $value): bool
     {
-        if (! is_string($value) || $value === '') {
+        if (! \is_string($value) || $value === '') {
             return false;
         }
 

@@ -15,9 +15,9 @@ class UrlGenerationException extends Exception
      */
     public static function forMissingParameters(Route $route, array $parameters = [])
     {
-        $parameterLabel = Str::plural('parameter', count($parameters));
+        $parameterLabel = Str::plural('parameter', \count($parameters));
 
-        $message = sprintf(
+        $message = \sprintf(
             'Missing required %s for [Route: %s] [URI: %s]',
             $parameterLabel,
             $route->getName(),
@@ -25,7 +25,7 @@ class UrlGenerationException extends Exception
         );
 
         if ($parameters !== []) {
-            $message .= sprintf(' [Missing %s: %s]', $parameterLabel, implode(', ', $parameters));
+            $message .= \sprintf(' [Missing %s: %s]', $parameterLabel, implode(', ', $parameters));
         }
 
         $message .= '.';

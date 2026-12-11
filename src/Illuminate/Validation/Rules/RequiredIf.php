@@ -26,7 +26,7 @@ class RequiredIf implements Stringable
     {
         $condition ??= false;
 
-        if ($condition instanceof Closure || is_bool($condition)) {
+        if ($condition instanceof Closure || \is_bool($condition)) {
             $this->condition = $condition;
         } else {
             throw new InvalidArgumentException('The provided condition must be a callable or boolean.');
@@ -40,8 +40,8 @@ class RequiredIf implements Stringable
      */
     public function __toString()
     {
-        if (is_callable($this->condition)) {
-            return call_user_func($this->condition) ? 'required' : '';
+        if (\is_callable($this->condition)) {
+            return \call_user_func($this->condition) ? 'required' : '';
         }
 
         return $this->condition ? 'required' : '';

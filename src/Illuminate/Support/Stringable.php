@@ -274,7 +274,7 @@ class Stringable implements JsonSerializable, ArrayAccess, BaseStringable
      */
     public function dirname($levels = 1)
     {
-        return new static(dirname($this->value, $levels));
+        return new static(\dirname($this->value, $levels));
     }
 
     /**
@@ -1093,7 +1093,7 @@ class Stringable implements JsonSerializable, ArrayAccess, BaseStringable
      */
     public function trim($characters = null)
     {
-        return new static(Str::trim(...array_merge([$this->value], func_get_args())));
+        return new static(Str::trim(...array_merge([$this->value], \func_get_args())));
     }
 
     /**
@@ -1104,7 +1104,7 @@ class Stringable implements JsonSerializable, ArrayAccess, BaseStringable
      */
     public function ltrim($characters = null)
     {
-        return new static(Str::ltrim(...array_merge([$this->value], func_get_args())));
+        return new static(Str::ltrim(...array_merge([$this->value], \func_get_args())));
     }
 
     /**
@@ -1115,7 +1115,7 @@ class Stringable implements JsonSerializable, ArrayAccess, BaseStringable
      */
     public function rtrim($characters = null)
     {
-        return new static(Str::rtrim(...array_merge([$this->value], func_get_args())));
+        return new static(Str::rtrim(...array_merge([$this->value], \func_get_args())));
     }
 
     /**
@@ -1511,7 +1511,7 @@ class Stringable implements JsonSerializable, ArrayAccess, BaseStringable
      */
     public function toInteger($base = 10)
     {
-        return intval($this->value, $base);
+        return \intval($this->value, $base);
     }
 
     /**
@@ -1547,7 +1547,7 @@ class Stringable implements JsonSerializable, ArrayAccess, BaseStringable
      */
     public function toDate($format = null, $tz = null)
     {
-        if (is_null($format)) {
+        if (\is_null($format)) {
             return Date::parse($this->value, $tz);
         }
 

@@ -43,7 +43,7 @@ class ChannelEncrypter
             throw new LogicException('web-token/jwt-library is required to use end-to-end encrypted Mercure channels. You may install it via: composer require web-token/jwt-library');
         }
 
-        if (strlen($key) !== 32) {
+        if (\strlen($key) !== 32) {
             throw new InvalidArgumentException('The Mercure channel encryption key must be exactly 32 bytes.');
         }
     }

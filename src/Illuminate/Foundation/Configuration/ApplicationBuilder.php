@@ -141,10 +141,10 @@ class ApplicationBuilder
         string $apiPrefix = 'api',
         ?callable $then = null)
     {
-        if (is_null($using) && (is_string($web) || is_array($web) || is_string($api) || is_array($api) || is_string($pages) || is_string($health)) || is_callable($then)) {
+        if (\is_null($using) && (\is_string($web) || \is_array($web) || \is_string($api) || \is_array($api) || \is_string($pages) || \is_string($health)) || \is_callable($then)) {
             $using = $this->buildRoutingCallback($web, $api, $pages, $health, $apiPrefix, $then);
 
-            if (is_string($health)) {
+            if (\is_string($health)) {
                 PreventRequestsDuringMaintenance::except($health);
             }
         }
@@ -155,11 +155,11 @@ class ApplicationBuilder
             $this->app->register(AppRouteServiceProvider::class, force: true);
         });
 
-        if (is_string($commands) && realpath($commands) !== false) {
+        if (\is_string($commands) && realpath($commands) !== false) {
             $this->withCommands([$commands]);
         }
 
-        if (is_string($channels) && realpath($channels) !== false) {
+        if (\is_string($channels) && realpath($channels) !== false) {
             $this->withBroadcasting($channels);
         }
 
@@ -181,8 +181,8 @@ class ApplicationBuilder
         ?callable $then)
     {
         return function () use ($web, $api, $pages, $health, $apiPrefix, $then): void {
-            if (is_string($api) || is_array($api)) {
-                if (is_array($api)) {
+            if (\is_string($api) || \is_array($api)) {
+                if (\is_array($api)) {
                     foreach ($api as $apiRoute) {
                         if (realpath($apiRoute) !== false) {
                             Route::middleware('api')->prefix($apiPrefix)->group($apiRoute);
@@ -193,12 +193,12 @@ class ApplicationBuilder
                 }
             }
 
-            if (is_string($health)) {
+            if (\is_string($health)) {
                 Route::get($health, HealthCheck::class);
             }
 
-            if (is_string($web) || is_array($web)) {
-                if (is_array($web)) {
+            if (\is_string($web) || \is_array($web)) {
+                if (\is_array($web)) {
                     foreach ($web as $webRoute) {
                         if (realpath($webRoute) !== false) {
                             Route::middleware('web')->group($webRoute);
@@ -213,13 +213,13 @@ class ApplicationBuilder
                 $callback();
             }
 
-            if (is_string($pages) &&
+            if (\is_string($pages) &&
                 realpath($pages) !== false &&
                 class_exists(Folio::class)) {
                 Folio::route($pages, middleware: $this->pageMiddleware);
             }
 
-            if (is_callable($then)) {
+            if (\is_callable($then)) {
                 $then($this->app);
             }
         };
@@ -236,7 +236,7 @@ class ApplicationBuilder
             $middleware = (new Middleware)
                 ->redirectGuestsTo(fn () => route('login'));
 
-            if (! is_null($callback)) {
+            if (! \is_null($callback)) {
                 $callback($middleware);
             }
 
@@ -263,7 +263,7 @@ class ApplicationBuilder
         });
 
         $this->app->afterResolving(ConsoleKernel::class, function () use ($callback): void {
-            if (! is_null($callback)) {
+            if (! \is_null($callback)) {
                 $callback(new Middleware);
             }
         });
@@ -387,7 +387,7 @@ class ApplicationBuilder
     {
         return $this->registered(function ($app) use ($singletons): void {
             foreach ($singletons as $abstract => $concrete) {
-                if (is_string($abstract)) {
+                if (\is_string($abstract)) {
                     $app->singleton($abstract, $concrete);
                 } else {
                     $app->singleton($concrete);
@@ -405,7 +405,7 @@ class ApplicationBuilder
     {
         return $this->registered(function ($app) use ($scopedSingletons): void {
             foreach ($scopedSingletons as $abstract => $concrete) {
-                if (is_string($abstract)) {
+                if (\is_string($abstract)) {
                     $app->scoped($abstract, $concrete);
                 } else {
                     $app->scoped($concrete);

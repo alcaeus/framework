@@ -27,7 +27,7 @@ class Arr
      */
     public static function accessible($value)
     {
-        return is_array($value) || $value instanceof ArrayAccess;
+        return \is_array($value) || $value instanceof ArrayAccess;
     }
 
     /**
@@ -50,7 +50,7 @@ class Arr
      */
     public static function arrayable($value)
     {
-        return is_array($value)
+        return \is_array($value)
             || $value instanceof Arrayable
             || $value instanceof Traversable
             || $value instanceof Jsonable
@@ -67,7 +67,7 @@ class Arr
      */
     public static function add($array, $key, $value)
     {
-        if (is_null(static::get($array, $key))) {
+        if (\is_null(static::get($array, $key))) {
             static::set($array, $key, $value);
         }
 
@@ -83,9 +83,9 @@ class Arr
     {
         $value = Arr::get($array, $key, $default);
 
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             throw new InvalidArgumentException(
-                sprintf('Array value for key [%s] must be an array, %s found.', $key, gettype($value))
+                \sprintf('Array value for key [%s] must be an array, %s found.', $key, \gettype($value))
             );
         }
 
@@ -101,9 +101,9 @@ class Arr
     {
         $value = Arr::get($array, $key, $default);
 
-        if (! is_bool($value)) {
+        if (! \is_bool($value)) {
             throw new InvalidArgumentException(
-                sprintf('Array value for key [%s] must be a boolean, %s found.', $key, gettype($value))
+                \sprintf('Array value for key [%s] must be a boolean, %s found.', $key, \gettype($value))
             );
         }
 
@@ -123,7 +123,7 @@ class Arr
         foreach ($array as $values) {
             if ($values instanceof Enumerable) {
                 $results[] = $values->all();
-            } elseif (is_array($values)) {
+            } elseif (\is_array($values)) {
                 $results[] = $values;
             }
         }
@@ -190,7 +190,7 @@ class Arr
             foreach ($data as $key => $value) {
                 $newKey = $prefix.$key;
 
-                if (is_array($value) && ! empty($value) && $currentDepth < $depth) {
+                if (\is_array($value) && ! empty($value) && $currentDepth < $depth) {
                     $flatten($value, $newKey.'.', $currentDepth + 1);
                 } else {
                     $results[$newKey] = $value;
@@ -250,7 +250,7 @@ class Arr
         $values = (array) $values;
 
         return array_filter($array, function ($value) use ($values, $strict): bool {
-            return ! in_array($value, $values, $strict);
+            return ! \in_array($value, $values, $strict);
         });
     }
 
@@ -271,11 +271,11 @@ class Arr
             return $array->offsetExists($key);
         }
 
-        if (is_float($key) || is_null($key)) {
+        if (\is_float($key) || \is_null($key)) {
             $key = (string) $key;
         }
 
-        return array_key_exists($key, $array);
+        return \array_key_exists($key, $array);
     }
 
     /**
@@ -292,12 +292,12 @@ class Arr
      */
     public static function first($array, ?callable $callback = null, $default = null)
     {
-        if (is_null($callback)) {
+        if (\is_null($callback)) {
             if (empty($array)) {
                 return value($default);
             }
 
-            if (is_array($array)) {
+            if (\is_array($array)) {
                 return array_first($array);
             }
 
@@ -345,7 +345,7 @@ class Arr
 
         $array = static::from($array);
 
-        if (is_null($callback)) {
+        if (\is_null($callback)) {
             return empty($array) ? value($default) : array_last($array);
         }
 
@@ -362,10 +362,10 @@ class Arr
     public static function take($array, $limit)
     {
         if ($limit < 0) {
-            return array_slice($array, $limit, abs($limit));
+            return \array_slice($array, $limit, abs($limit));
         }
 
-        return array_slice($array, 0, $limit);
+        return \array_slice($array, 0, $limit);
     }
 
     /**
@@ -382,7 +382,7 @@ class Arr
         foreach ($array as $item) {
             $item = $item instanceof Enumerable ? $item->all() : $item;
 
-            if (! is_array($item)) {
+            if (! \is_array($item)) {
                 $result[] = $item;
             } else {
                 $values = $depth === 1
@@ -407,9 +407,9 @@ class Arr
     {
         $value = Arr::get($array, $key, $default);
 
-        if (! is_float($value)) {
+        if (! \is_float($value)) {
             throw new InvalidArgumentException(
-                sprintf('Array value for key [%s] must be a float, %s found.', $key, gettype($value))
+                \sprintf('Array value for key [%s] must be a float, %s found.', $key, \gettype($value))
             );
         }
 
@@ -446,7 +446,7 @@ class Arr
 
             $parts = explode('.', $key);
 
-            while (count($parts) > 1) {
+            while (\count($parts) > 1) {
                 $part = array_shift($parts);
 
                 if (isset($array[$part]) && static::accessible($array[$part])) {
@@ -474,14 +474,14 @@ class Arr
     public static function from($items)
     {
         return match (true) {
-            is_array($items) => $items,
+            \is_array($items) => $items,
             $items instanceof Enumerable => $items->all(),
             $items instanceof Arrayable => $items->toArray(),
             $items instanceof WeakMap => iterator_to_array($items, false),
             $items instanceof Traversable => iterator_to_array($items),
             $items instanceof Jsonable => json_decode($items->toJson(), true),
             $items instanceof JsonSerializable => (array) $items->jsonSerialize(),
-            is_object($items) => (array) $items,
+            \is_object($items) => (array) $items,
             default => throw new InvalidArgumentException('Items cannot be represented by a scalar value.'),
         };
     }
@@ -500,7 +500,7 @@ class Arr
             return value($default);
         }
 
-        if (is_null($key)) {
+        if (\is_null($key)) {
             return $array;
         }
 
@@ -584,7 +584,7 @@ class Arr
      */
     public static function hasAny($array, $keys)
     {
-        if (is_null($keys)) {
+        if (\is_null($keys)) {
             return false;
         }
 
@@ -610,7 +610,7 @@ class Arr
      */
     public static function every($array, callable $callback)
     {
-        if (is_array($array)) {
+        if (\is_array($array)) {
             return array_all($array, $callback);
         }
 
@@ -632,7 +632,7 @@ class Arr
      */
     public static function some($array, callable $callback)
     {
-        if (is_array($array)) {
+        if (\is_array($array)) {
             return array_any($array, $callback);
         }
 
@@ -654,9 +654,9 @@ class Arr
     {
         $value = Arr::get($array, $key, $default);
 
-        if (! is_int($value)) {
+        if (! \is_int($value)) {
             throw new InvalidArgumentException(
-                sprintf('Array value for key [%s] must be an integer, %s found.', $key, gettype($value))
+                \sprintf('Array value for key [%s] must be an integer, %s found.', $key, \gettype($value))
             );
         }
 
@@ -702,11 +702,11 @@ class Arr
             return implode($glue, $array);
         }
 
-        if (count($array) === 0) {
+        if (\count($array) === 0) {
             return '';
         }
 
-        if (count($array) === 1) {
+        if (\count($array) === 1) {
             return array_last($array);
         }
 
@@ -766,7 +766,7 @@ class Arr
         $values = (array) $values;
 
         return array_filter($array, function ($value) use ($values, $strict): bool {
-            return in_array($value, $values, $strict);
+            return \in_array($value, $values, $strict);
         });
     }
 
@@ -787,7 +787,7 @@ class Arr
             foreach ($keys as $key) {
                 if (Arr::accessible($item) && Arr::exists($item, $key)) {
                     $result[$key] = $item[$key];
-                } elseif (is_object($item) && isset($item->{$key})) {
+                } elseif (\is_object($item) && isset($item->{$key})) {
                     $result[$key] = $item->{$key};
                 }
             }
@@ -818,14 +818,14 @@ class Arr
             // If the key is "null", we will just append the value to the array and keep
             // looping. Otherwise we will key the array using the value of the key we
             // received from the developer. Then we'll return the final array form.
-            if (is_null($key)) {
+            if (\is_null($key)) {
                 $results[] = $itemValue;
             } else {
                 $itemKey = $key instanceof Closure
                     ? $key($item)
                     : data_get($item, $key);
 
-                if (is_object($itemKey) && method_exists($itemKey, '__toString')) {
+                if (\is_object($itemKey) && method_exists($itemKey, '__toString')) {
                     $itemKey = (string) $itemKey;
                 }
 
@@ -845,9 +845,9 @@ class Arr
      */
     protected static function explodePluckParameters($value, $key)
     {
-        $value = is_string($value) ? explode('.', $value) : $value;
+        $value = \is_string($value) ? explode('.', $value) : $value;
 
-        $key = is_null($key) || is_array($key) || $key instanceof Closure ? $key : explode('.', $key);
+        $key = \is_null($key) || \is_array($key) || $key instanceof Closure ? $key : explode('.', $key);
 
         return [$value, $key];
     }
@@ -928,7 +928,7 @@ class Arr
      */
     public static function prepend($array, $value, $key = null)
     {
-        if (func_num_args() == 2) {
+        if (\func_num_args() == 2) {
             array_unshift($array, $value);
         } else {
             $array = [$key => $value] + $array;
@@ -979,7 +979,7 @@ class Arr
     {
         $requested = $number ?? 1;
 
-        $count = count($array);
+        $count = \count($array);
 
         if ($requested > $count) {
             throw new InvalidArgumentException(
@@ -987,13 +987,13 @@ class Arr
             );
         }
 
-        if (empty($array) || (! is_null($number) && $number <= 0)) {
-            return is_null($number) ? null : [];
+        if (empty($array) || (! \is_null($number) && $number <= 0)) {
+            return \is_null($number) ? null : [];
         }
 
         $keys = (new Randomizer)->pickArrayKeys($array, $requested);
 
-        if (is_null($number)) {
+        if (\is_null($number)) {
             return $array[$keys[0]];
         }
 
@@ -1024,14 +1024,14 @@ class Arr
      */
     public static function set(&$array, $key, $value)
     {
-        if (is_null($key)) {
+        if (\is_null($key)) {
             return $array = $value;
         }
 
         $keys = explode('.', $key);
 
         foreach ($keys as $i => $key) {
-            if (count($keys) === 1) {
+            if (\count($keys) === 1) {
                 break;
             }
 
@@ -1040,7 +1040,7 @@ class Arr
             // If the key doesn't exist at this depth, we will just create an empty array
             // to hold the next value, allowing us to create the arrays to hold final
             // values at the correct depth. Then we'll keep digging into the array.
-            if (! isset($array[$key]) || ! is_array($array[$key])) {
+            if (! isset($array[$key]) || ! \is_array($array[$key])) {
                 $array[$key] = [];
             }
 
@@ -1092,7 +1092,7 @@ class Arr
             $array = static::where($array, $callback);
         }
 
-        $count = count($array);
+        $count = \count($array);
 
         if ($count === 0) {
             throw new ItemNotFoundException;
@@ -1149,7 +1149,7 @@ class Arr
     public static function sortRecursive($array, $options = SORT_REGULAR, $descending = false)
     {
         foreach ($array as &$value) {
-            if (is_array($value)) {
+            if (\is_array($value)) {
                 $value = static::sortRecursive($value, $options, $descending);
             }
         }
@@ -1193,9 +1193,9 @@ class Arr
     {
         $value = Arr::get($array, $key, $default);
 
-        if (! is_string($value)) {
+        if (! \is_string($value)) {
             throw new InvalidArgumentException(
-                sprintf('Array value for key [%s] must be a string, %s found.', $key, gettype($value))
+                \sprintf('Array value for key [%s] must be a string, %s found.', $key, \gettype($value))
             );
         }
 
@@ -1315,7 +1315,7 @@ class Arr
      */
     public static function whereNotNull($array)
     {
-        return static::where($array, fn ($value): bool => ! is_null($value));
+        return static::where($array, fn ($value): bool => ! \is_null($value));
     }
 
     /**
@@ -1329,10 +1329,10 @@ class Arr
      */
     public static function wrap($value)
     {
-        if (is_null($value)) {
+        if (\is_null($value)) {
             return [];
         }
 
-        return is_array($value) ? $value : [$value];
+        return \is_array($value) ? $value : [$value];
     }
 }

@@ -107,7 +107,7 @@ class MailManager implements FactoryContract
     {
         $config = $this->getConfig($name);
 
-        if (is_null($config)) {
+        if (\is_null($config)) {
             throw new InvalidArgumentException("Mailer [{$name}] is not defined.");
         }
 
@@ -163,7 +163,7 @@ class MailManager implements FactoryContract
         $transport = $config['transport'] ?? $this->app['config']['mail.driver'];
 
         if (isset($this->customCreators[$transport])) {
-            return call_user_func($this->customCreators[$transport], $config);
+            return \call_user_func($this->customCreators[$transport], $config);
         }
 
         if (trim($transport ?? '') === '' ||
@@ -419,7 +419,7 @@ class MailManager implements FactoryContract
         foreach ($config['mailers'] as $name) {
             $mailerConfig = $this->getConfig($name);
 
-            if (is_null($mailerConfig)) {
+            if (\is_null($mailerConfig)) {
                 throw new InvalidArgumentException("Mailer [{$name}] is not defined.");
             }
 
@@ -487,7 +487,7 @@ class MailManager implements FactoryContract
     {
         $address = Arr::get($config, $type, $this->app['config']['mail.'.$type]);
 
-        if (is_array($address) && isset($address['address'])) {
+        if (\is_array($address) && isset($address['address'])) {
             $mailer->{'always'.Str::studly($type)}($address['address'], $address['name'] ?? null);
         }
     }

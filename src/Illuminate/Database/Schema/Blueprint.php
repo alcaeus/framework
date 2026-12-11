@@ -105,7 +105,7 @@ class Blueprint
         $this->grammar = $connection->getSchemaGrammar();
         $this->table = $table;
 
-        if (! is_null($callback)) {
+        if (! \is_null($callback)) {
             $callback($this);
         }
     }
@@ -150,7 +150,7 @@ class Blueprint
                     $this->state->update($command);
                 }
 
-                if (! is_null($sql = $this->grammar->$method($this, $command))) {
+                if (! \is_null($sql = $this->grammar->$method($this, $command))) {
                     $statements = array_merge($statements, (array) $sql);
                 }
             }
@@ -181,7 +181,7 @@ class Blueprint
     protected function commandsNamed(array $names)
     {
         return (new Collection($this->commands))
-            ->filter(fn ($command) => in_array($command->name, $names));
+            ->filter(fn ($command) => \in_array($command->name, $names));
     }
 
     /**
@@ -295,7 +295,7 @@ class Blueprint
         ];
 
         foreach ($this->commands as $command) {
-            if (in_array($command->name, $alterCommands)) {
+            if (\in_array($command->name, $alterCommands)) {
                 $hasAlterCommand = true;
                 $lastCommandWasAlter = true;
             } elseif ($lastCommandWasAlter) {
@@ -419,7 +419,7 @@ class Blueprint
      */
     public function dropColumn($columns)
     {
-        $columns = is_array($columns) ? $columns : func_get_args();
+        $columns = \is_array($columns) ? $columns : \func_get_args();
 
         return $this->addCommand('dropColumn', ['columns' => $columns]);
     }
@@ -535,7 +535,7 @@ class Blueprint
      */
     public function dropForeignIdFor($model, $column = null)
     {
-        if (is_string($model)) {
+        if (\is_string($model)) {
             $model = new $model;
         }
 
@@ -551,7 +551,7 @@ class Blueprint
      */
     public function dropConstrainedForeignIdFor($model, $column = null)
     {
-        if (is_string($model)) {
+        if (\is_string($model)) {
             $model = new $model;
         }
 
@@ -753,7 +753,7 @@ class Blueprint
             $this->indexCommand('foreign', $columns, $name)->getAttributes()
         );
 
-        $this->commands[count($this->commands) - 1] = $command;
+        $this->commands[\count($this->commands) - 1] = $command;
 
         return $command;
     }
@@ -1062,13 +1062,13 @@ class Blueprint
      */
     public function foreignIdFor($model, $column = null)
     {
-        if (is_string($model)) {
+        if (\is_string($model)) {
             $model = new $model;
         }
 
         $column = $column ?: $model->getForeignKey();
 
-        if (in_array($model->getKeyType(), ['int', 'integer'])) {
+        if (\in_array($model->getKeyType(), ['int', 'integer'])) {
             return $this->foreignId($column)
                 ->table($model->getTable())
                 ->referencesModelColumn($model->getKeyName());
@@ -1094,7 +1094,7 @@ class Blueprint
      */
     public function foreignUuidFor($model, $column = null)
     {
-        if (is_string($model)) {
+        if (\is_string($model)) {
             $model = new $model;
         }
 
@@ -1112,7 +1112,7 @@ class Blueprint
      */
     public function foreignUlidFor($model, $column = null)
     {
-        if (is_string($model)) {
+        if (\is_string($model)) {
             $model = new $model;
         }
 
@@ -1627,7 +1627,7 @@ class Blueprint
             ->after($after);
 
         $this->unsignedBigInteger("{$name}_id")
-            ->after(! is_null($after) ? "{$name}_type" : null);
+            ->after(! \is_null($after) ? "{$name}_type" : null);
 
         $this->index(["{$name}_type", "{$name}_id"], $indexName);
     }
@@ -1648,7 +1648,7 @@ class Blueprint
 
         $this->unsignedBigInteger("{$name}_id")
             ->nullable()
-            ->after(! is_null($after) ? "{$name}_type" : null);
+            ->after(! \is_null($after) ? "{$name}_type" : null);
 
         $this->index(["{$name}_type", "{$name}_id"], $indexName);
     }
@@ -1667,7 +1667,7 @@ class Blueprint
             ->after($after);
 
         $this->uuid("{$name}_id")
-            ->after(! is_null($after) ? "{$name}_type" : null);
+            ->after(! \is_null($after) ? "{$name}_type" : null);
 
         $this->index(["{$name}_type", "{$name}_id"], $indexName);
     }
@@ -1688,7 +1688,7 @@ class Blueprint
 
         $this->uuid("{$name}_id")
             ->nullable()
-            ->after(! is_null($after) ? "{$name}_type" : null);
+            ->after(! \is_null($after) ? "{$name}_type" : null);
 
         $this->index(["{$name}_type", "{$name}_id"], $indexName);
     }
@@ -1707,7 +1707,7 @@ class Blueprint
             ->after($after);
 
         $this->ulid("{$name}_id")
-            ->after(! is_null($after) ? "{$name}_type" : null);
+            ->after(! \is_null($after) ? "{$name}_type" : null);
 
         $this->index(["{$name}_type", "{$name}_id"], $indexName);
     }
@@ -1728,7 +1728,7 @@ class Blueprint
 
         $this->ulid("{$name}_id")
             ->nullable()
-            ->after(! is_null($after) ? "{$name}_type" : null);
+            ->after(! \is_null($after) ? "{$name}_type" : null);
 
         $this->index(["{$name}_type", "{$name}_id"], $indexName);
     }
@@ -1805,7 +1805,7 @@ class Blueprint
         // If the given "index" is actually an array of columns, the developer means
         // to drop an index merely by specifying the columns involved without the
         // conventional name, so we will build the index name from the columns.
-        if (is_array($index)) {
+        if (\is_array($index)) {
             $index = $this->createIndexName($type, $columns = $index);
         }
 
@@ -1976,7 +1976,7 @@ class Blueprint
      */
     private function hasState(): bool
     {
-        return ! is_null($this->state);
+        return ! \is_null($this->state);
     }
 
     /**

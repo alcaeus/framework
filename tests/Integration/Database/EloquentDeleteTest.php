@@ -53,7 +53,7 @@ class EloquentDeleteTest extends DatabaseTestCase
     {
         $ignoredDrivers = ['sqlsrv', 'mysql', 'mariadb'];
 
-        if (in_array($this->driver, $ignoredDrivers) && ! $this->supportsDeleteWithLimitAndJoin()) {
+        if (\in_array($this->driver, $ignoredDrivers) && ! $this->supportsDeleteWithLimitAndJoin()) {
             $this->markTestSkipped("{$this->driver} does not support LIMIT on DELETE statements with JOIN clauses.");
         }
 
@@ -87,7 +87,7 @@ class EloquentDeleteTest extends DatabaseTestCase
 
     public function testDeleteWithLimitAndJoinThrowsExceptionOnMySql(): void
     {
-        if (! in_array($this->driver, ['mysql', 'mariadb']) || $this->supportsDeleteWithLimitAndJoin()) {
+        if (! \in_array($this->driver, ['mysql', 'mariadb']) || $this->supportsDeleteWithLimitAndJoin()) {
             $this->markTestSkipped('This test only applies to MySQL and MariaDB < 11.8.1.');
         }
 

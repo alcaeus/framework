@@ -27,7 +27,7 @@ class Carbon extends BaseCarbon
      */
     public static function createFromId(Uuid|Ulid|string $id): static
     {
-        if (is_string($id)) {
+        if (\is_string($id)) {
             $id = Ulid::isValid($id) ? Ulid::fromString($id) : Uuid::fromString($id);
         }
 

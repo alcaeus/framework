@@ -58,7 +58,7 @@ class DebounceLock
      */
     protected function maxWaitExceeded(Cache $cache, string $key, int $ttl, ?int $maxWait): bool
     {
-        if (is_null($maxWait)) {
+        if (\is_null($maxWait)) {
             return false;
         }
 
@@ -66,7 +66,7 @@ class DebounceLock
 
         $firstDispatchedAt = $cache->get($timestampKey);
 
-        if (is_null($firstDispatchedAt)) {
+        if (\is_null($firstDispatchedAt)) {
             $cache->put($timestampKey, Carbon::now()->getTimestamp(), $ttl);
 
             return false;

@@ -143,11 +143,11 @@ class ViewMakeCommand extends GeneratorCommand
             File::get($this->getTestStub()),
         );
 
-        File::ensureDirectoryExists(dirname($this->getTestPath()), 0755, true);
+        File::ensureDirectoryExists(\dirname($this->getTestPath()), 0755, true);
 
         $result = File::put($path = $this->getTestPath(), $contents);
 
-        $this->components->info(sprintf('%s [%s] created successfully.', 'Test', $path));
+        $this->components->info(\sprintf('%s [%s] created successfully.', 'Test', $path));
 
         return $result !== false;
     }
@@ -240,7 +240,7 @@ class ViewMakeCommand extends GeneratorCommand
         }
 
         return $this->option('pest') ||
-            (function_exists('\Pest\\version') &&
+            (\function_exists('\Pest\\version') &&
              file_exists(base_path('tests').'/Pest.php'));
     }
 }

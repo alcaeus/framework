@@ -59,7 +59,7 @@ class TrimStrings extends TransformsRequest
      */
     protected function transform($key, $value)
     {
-        if (! is_string($value)) {
+        if (! \is_string($value)) {
             return $value;
         }
 

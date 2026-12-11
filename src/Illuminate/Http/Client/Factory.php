@@ -201,7 +201,7 @@ class Factory
      */
     public static function psr7Response($body = null, $status = 200, $headers = [])
     {
-        if (is_array($body)) {
+        if (\is_array($body)) {
             try {
                 $body = json_encode($body, JSON_THROW_ON_ERROR);
             } catch (JsonException $e) {
@@ -211,7 +211,7 @@ class Factory
             $headers['Content-Type'] = 'application/json';
         }
 
-        if (! is_string($body) && ! is_null($body) && (! is_resource($body) || get_resource_type($body) !== 'stream') && ! $body instanceof StreamInterface) {
+        if (! \is_string($body) && ! \is_null($body) && (! \is_resource($body) || get_resource_type($body) !== 'stream') && ! $body instanceof StreamInterface) {
             throw new InvalidArgumentException('HTTP fake response body must be a string, array, stream resource, Psr\Http\Message\StreamInterface, or null.');
         }
 
@@ -226,7 +226,7 @@ class Factory
     protected static function normalizeResponseHeaders(array $headers): array
     {
         foreach ($headers as $name => $value) {
-            if (is_array($value)) {
+            if (\is_array($value)) {
                 if ($value === []) {
                     $headers[$name] = '';
 
@@ -236,7 +236,7 @@ class Factory
                 foreach ($value as $key => $item) {
                     $value[$key] = match (true) {
                         $item === null => '',
-                        is_scalar($item) => static::normalizeScalarString($item),
+                        \is_scalar($item) => static::normalizeScalarString($item),
                         $item instanceof Stringable => $item->toString(),
                         default => throw new InvalidArgumentException('HTTP fake response header values must be scalar, null, Laravel Stringable, or arrays of scalar, null, or Laravel Stringable values.'),
                     };
@@ -249,7 +249,7 @@ class Factory
 
             $headers[$name] = match (true) {
                 $value === null => '',
-                is_scalar($value) => static::normalizeScalarString($value),
+                \is_scalar($value) => static::normalizeScalarString($value),
                 $value instanceof Stringable => $value->toString(),
                 default => throw new InvalidArgumentException('HTTP fake response header values must be scalar, null, Laravel Stringable, or arrays of scalar, null, or Laravel Stringable values.'),
             };
@@ -265,7 +265,7 @@ class Factory
      */
     protected static function normalizeScalarString($value): string
     {
-        if (is_float($value) && ! is_finite($value)) {
+        if (\is_float($value) && ! is_finite($value)) {
             return match (true) {
                 is_nan($value) => 'NAN',
                 $value > 0 => 'INF',
@@ -331,7 +331,7 @@ class Factory
             return static::response();
         };
 
-        if (is_array($callback)) {
+        if (\is_array($callback)) {
             foreach ($callback as $url => $callable) {
                 $this->stubUrl($url, $callable);
             }
@@ -390,7 +390,7 @@ class Factory
                 return;
             }
 
-            if (is_int($callback)) {
+            if (\is_int($callback)) {
                 if ($callback >= 100 && $callback < 600) {
                     return static::response(status: $callback);
                 }
@@ -398,7 +398,7 @@ class Factory
                 throw new InvalidArgumentException('HTTP status code must be between 100 and 599.');
             }
 
-            if (is_string($callback)) {
+            if (\is_string($callback)) {
                 return static::response($callback);
             }
 
@@ -441,7 +441,7 @@ class Factory
      */
     public function allowStrayRequests(?array $only = null)
     {
-        if (is_null($only)) {
+        if (\is_null($only)) {
             $this->preventStrayRequests(false);
 
             $this->allowedStrayRequestUrls = [];
@@ -500,10 +500,10 @@ class Factory
      */
     public function assertSentInOrder($callbacks)
     {
-        $this->assertSentCount(count($callbacks));
+        $this->assertSentCount(\count($callbacks));
 
         foreach ($callbacks as $index => $url) {
-            $callback = is_callable($url) ? $url : function ($request) use ($url): bool {
+            $callback = \is_callable($url) ? $url : function ($request) use ($url): bool {
                 return $request->url() == $url;
             };
 

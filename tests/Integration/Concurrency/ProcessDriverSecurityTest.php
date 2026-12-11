@@ -102,7 +102,7 @@ class ProcessDriverSecurityTest extends TestCase
 
         $deferred();
 
-        $factory->assertRan(fn ($process): bool => ! array_key_exists('LARAVEL_CONCURRENCY_HMAC_KEY', $process->environment));
+        $factory->assertRan(fn ($process): bool => ! \array_key_exists('LARAVEL_CONCURRENCY_HMAC_KEY', $process->environment));
     }
 
     /**

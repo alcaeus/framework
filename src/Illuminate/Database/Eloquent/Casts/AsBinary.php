@@ -28,8 +28,8 @@ class AsBinary implements Castable
                 $this->format = $this->arguments[0]
                     ?? throw new InvalidArgumentException('The binary codec format is required.');
 
-                if (! in_array($this->format, BinaryCodec::formats(), true)) {
-                    throw new InvalidArgumentException(sprintf(
+                if (! \in_array($this->format, BinaryCodec::formats(), true)) {
+                    throw new InvalidArgumentException(\sprintf(
                         'Unsupported binary codec format [%s]. Allowed formats are: %s.',
                         $this->format,
                         implode(', ', BinaryCodec::formats()),

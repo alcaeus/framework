@@ -37,7 +37,7 @@ class RelationResolver
             default => fn ($resource) => $resource->getRelation($this->relationName),
         };
 
-        if (is_string($resolver) && class_exists($resolver)) {
+        if (\is_string($resolver) && class_exists($resolver)) {
             $this->relationResourceClass = $resolver;
         }
     }

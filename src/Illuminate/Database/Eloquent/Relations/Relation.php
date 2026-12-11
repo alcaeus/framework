@@ -501,7 +501,7 @@ abstract class Relation implements BuilderContract
     protected function whereInMethod(Model $model, $key)
     {
         return $model->getKeyName() === last(explode('.', $key))
-            && in_array($model->getKeyType(), ['int', 'integer'])
+            && \in_array($model->getKeyType(), ['int', 'integer'])
                 ? 'whereIntegerInRaw'
                 : 'whereIn';
     }
@@ -552,7 +552,7 @@ abstract class Relation implements BuilderContract
     {
         $map = static::buildMorphMapFromModels($map);
 
-        if (is_array($map)) {
+        if (\is_array($map)) {
             static::$morphMap = $merge && static::$morphMap
                 ? $map + static::$morphMap
                 : $map;
@@ -569,7 +569,7 @@ abstract class Relation implements BuilderContract
      */
     protected static function buildMorphMapFromModels(?array $models = null)
     {
-        if (is_null($models) || ! array_is_list($models)) {
+        if (\is_null($models) || ! array_is_list($models)) {
             return $models;
         }
 
@@ -586,7 +586,7 @@ abstract class Relation implements BuilderContract
      */
     public static function getMorphedModel($alias)
     {
-        if (is_null($alias)) {
+        if (\is_null($alias)) {
             return null;
         }
 

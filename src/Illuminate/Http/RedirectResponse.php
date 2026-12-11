@@ -44,7 +44,7 @@ class RedirectResponse extends BaseRedirectResponse implements Responsable
      */
     public function with($key, $value = null)
     {
-        $key = is_array($key) ? $key : [$key => $value];
+        $key = \is_array($key) ? $key : [$key => $value];
 
         foreach ($key as $k => $v) {
             $this->session->flash($k, $v);
@@ -75,7 +75,7 @@ class RedirectResponse extends BaseRedirectResponse implements Responsable
     protected function removeFilesFromInput(array $input)
     {
         foreach ($input as $key => $value) {
-            if (is_array($value)) {
+            if (\is_array($value)) {
                 $input[$key] = $this->removeFilesFromInput($value);
             }
 
@@ -94,7 +94,7 @@ class RedirectResponse extends BaseRedirectResponse implements Responsable
      */
     public function onlyInput()
     {
-        return $this->withInput($this->request->only(func_get_args()));
+        return $this->withInput($this->request->only(\func_get_args()));
     }
 
     /**
@@ -104,7 +104,7 @@ class RedirectResponse extends BaseRedirectResponse implements Responsable
      */
     public function exceptInput()
     {
-        return $this->withInput($this->request->except(func_get_args()));
+        return $this->withInput($this->request->except(\func_get_args()));
     }
 
     /**

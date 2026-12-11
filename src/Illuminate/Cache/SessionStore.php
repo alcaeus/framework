@@ -106,7 +106,7 @@ class SessionStore implements Store
      */
     public function increment($key, $value = 1)
     {
-        if (! is_null($existing = $this->get($key))) {
+        if (! \is_null($existing = $this->get($key))) {
             return tap(((int) $existing) + $value, function ($incremented) use ($key): void {
                 $this->session->put($this->itemKey("{$key}.value"), $incremented);
             });
@@ -152,7 +152,7 @@ class SessionStore implements Store
     {
         $value = $this->get($key);
 
-        if (is_null($value)) {
+        if (\is_null($value)) {
             return false;
         }
 

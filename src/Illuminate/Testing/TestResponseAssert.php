@@ -78,7 +78,7 @@ class TestResponseAssert
         if ($this->response->baseResponse instanceof RedirectResponse) {
             $session = $this->response->baseResponse->getSession();
 
-            if (! is_null($session) && $session->has('errors')) {
+            if (! \is_null($session) && $session->has('errors')) {
                 $errors = $session->get('errors');
 
                 if (! $errors instanceof ViewErrorBag && ! $session->isStarted()) {
@@ -113,7 +113,7 @@ class TestResponseAssert
      */
     protected function appendExceptionToException($exceptionToAppend, $exception)
     {
-        $exceptionMessage = is_string($exceptionToAppend) ? $exceptionToAppend : $exceptionToAppend->getMessage();
+        $exceptionMessage = \is_string($exceptionToAppend) ? $exceptionToAppend : $exceptionToAppend->getMessage();
 
         $exceptionToAppend = (string) $exceptionToAppend;
 

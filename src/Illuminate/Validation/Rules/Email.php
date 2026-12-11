@@ -69,11 +69,11 @@ class Email implements Rule, DataAwareRule, ValidatorAwareRule
      */
     public static function defaults($callback = null)
     {
-        if (is_null($callback)) {
+        if (\is_null($callback)) {
             return static::default();
         }
 
-        if (! is_callable($callback) && ! $callback instanceof static) {
+        if (! \is_callable($callback) && ! $callback instanceof static) {
             throw new InvalidArgumentException('The given callback should be callable or an instance of '.static::class);
         }
 
@@ -87,8 +87,8 @@ class Email implements Rule, DataAwareRule, ValidatorAwareRule
      */
     public static function default()
     {
-        $email = is_callable(static::$defaultCallback)
-            ? call_user_func(static::$defaultCallback)
+        $email = \is_callable(static::$defaultCallback)
+            ? \call_user_func(static::$defaultCallback)
             : static::$defaultCallback;
 
         return $email instanceof static ? $email : new static;

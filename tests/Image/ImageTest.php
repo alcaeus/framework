@@ -299,7 +299,7 @@ class ImageTest extends TestCase
 
         $mimeType = (new \finfo(FILEINFO_MIME_TYPE))->buffer($contents);
 
-        if (! in_array($mimeType, ['image/jxl', 'image/x-jxl'], true)) {
+        if (! \in_array($mimeType, ['image/jxl', 'image/x-jxl'], true)) {
             $this->markTestSkipped('The installed fileinfo database does not recognize JXL.');
         }
 

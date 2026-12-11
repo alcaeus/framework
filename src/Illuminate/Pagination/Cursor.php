@@ -43,7 +43,7 @@ class Cursor implements Arrayable
      */
     public function parameter(string $parameterName)
     {
-        if (! array_key_exists($parameterName, $this->parameters)) {
+        if (! \array_key_exists($parameterName, $this->parameters)) {
             throw new UnexpectedValueException("Unable to find parameter [{$parameterName}] in pagination item.");
         }
 
@@ -112,7 +112,7 @@ class Cursor implements Arrayable
      */
     public static function fromEncoded($encodedString)
     {
-        if (! is_string($encodedString)) {
+        if (! \is_string($encodedString)) {
             return null;
         }
 
@@ -122,7 +122,7 @@ class Cursor implements Arrayable
             return null;
         }
 
-        if (! is_array($parameters) || ! array_key_exists('_pointsToNextItems', $parameters)) {
+        if (! \is_array($parameters) || ! \array_key_exists('_pointsToNextItems', $parameters)) {
             return null;
         }
 

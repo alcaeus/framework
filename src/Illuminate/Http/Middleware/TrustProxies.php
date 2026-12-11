@@ -103,7 +103,7 @@ class TrustProxies
         $isLaravelForge = $request->server->has('FORGE_SERVER_ID') && str_ends_with($request->host(), '.on-forge.com');
         $isLaravelVapor = isset($_ENV['VAPOR_SSM_PATH']) && str_ends_with($request->host(), '.on-vapor.com');
 
-        if (is_null($trustedIps) && (laravel_cloud() || $isLaravelForge || $isLaravelVapor)) {
+        if (\is_null($trustedIps) && (laravel_cloud() || $isLaravelForge || $isLaravelVapor)) {
             $trustedIps = '*';
         }
 
@@ -115,11 +115,11 @@ class TrustProxies
             return $this->setTrustedProxyIpAddressesToTheCallingIp($request);
         }
 
-        $trustedIps = is_string($trustedIps)
+        $trustedIps = \is_string($trustedIps)
             ? array_map(trim(...), explode(',', $trustedIps))
             : $trustedIps;
 
-        if (is_array($trustedIps)) {
+        if (\is_array($trustedIps)) {
             return $this->setTrustedProxyIpAddressesToSpecificIps($request, $trustedIps);
         }
     }
@@ -159,7 +159,7 @@ class TrustProxies
     {
         $headers = $this->headers();
 
-        if (is_int($headers)) {
+        if (\is_int($headers)) {
             return $headers;
         }
 

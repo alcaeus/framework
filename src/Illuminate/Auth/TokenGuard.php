@@ -46,7 +46,7 @@ class TokenGuard implements Guard
         // If we've already retrieved the user for the current request we can just
         // return it back immediately. We do not want to fetch the user data on
         // every call to this method because that would be tremendously slow.
-        if (! is_null($this->user)) {
+        if (! \is_null($this->user)) {
             return $this->user;
         }
 
@@ -54,7 +54,7 @@ class TokenGuard implements Guard
 
         $token = $this->getTokenForRequest();
 
-        if (is_string($token) && ! empty($token)) {
+        if (\is_string($token) && ! empty($token)) {
             $user = $this->provider->retrieveByCredentials([
                 $this->storageKey => $this->hash ? hash('sha256', $token) : $token,
             ]);
@@ -83,7 +83,7 @@ class TokenGuard implements Guard
      */
     public function validate(#[\SensitiveParameter] array $credentials = [])
     {
-        if (! is_string($credentials[$this->inputKey] ?? null) || empty($credentials[$this->inputKey])) {
+        if (! \is_string($credentials[$this->inputKey] ?? null) || empty($credentials[$this->inputKey])) {
             return false;
         }
 

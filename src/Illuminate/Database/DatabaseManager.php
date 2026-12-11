@@ -132,7 +132,7 @@ class DatabaseManager implements ConnectionResolverInterface
     public static function calculateDynamicConnectionName(array $config)
     {
         return 'dynamic_'.md5((new Collection($config))->map(function ($value, $key): string {
-            return $key.(is_string($value) || is_int($value) ? $value : '');
+            return $key.(\is_string($value) || \is_int($value) ? $value : '');
         })->implode(''));
     }
 
@@ -191,14 +191,14 @@ class DatabaseManager implements ConnectionResolverInterface
         // registered specifically for that connection. If it has we will call the
         // Closure and pass it the config allowing it to resolve the connection.
         if (isset($this->extensions[$name])) {
-            return call_user_func($this->extensions[$name], $config, $name);
+            return \call_user_func($this->extensions[$name], $config, $name);
         }
 
         // Next we will check to see if an extension has been registered for a driver
         // and will call the Closure if so, which allows us to have a more generic
         // resolver for the drivers themselves which applies to all connections.
         if (isset($this->extensions[$driver = $config['driver']])) {
-            return call_user_func($this->extensions[$driver], $config, $name);
+            return \call_user_func($this->extensions[$driver], $config, $name);
         }
 
         return $this->factory->make($config, $name);
@@ -218,7 +218,7 @@ class DatabaseManager implements ConnectionResolverInterface
 
         $config = $this->dynamicConnectionConfigurations[$name] ?? Arr::get($connections, $name);
 
-        if (is_null($config)) {
+        if (\is_null($config)) {
             throw new InvalidArgumentException("Database connection [{$name}] not configured.");
         }
 

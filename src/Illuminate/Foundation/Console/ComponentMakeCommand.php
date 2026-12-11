@@ -73,8 +73,8 @@ class ComponentMakeCommand extends GeneratorCommand
             str_replace('.', $separator, $this->getView()).'.blade.php'
         );
 
-        if (! $this->files->isDirectory(dirname($path))) {
-            $this->files->makeDirectory(dirname($path), 0777, true, true);
+        if (! $this->files->isDirectory(\dirname($path))) {
+            $this->files->makeDirectory(\dirname($path), 0777, true, true);
         }
 
         if ($this->files->exists($path) && ! $this->option('force')) {
@@ -90,7 +90,7 @@ class ComponentMakeCommand extends GeneratorCommand
 </div>'
         );
 
-        $this->components->info(sprintf('%s [%s] created successfully.', 'View', $path));
+        $this->components->info(\sprintf('%s [%s] created successfully.', 'View', $path));
     }
 
     /**
@@ -127,7 +127,7 @@ class ComponentMakeCommand extends GeneratorCommand
 
         $name = array_pop($segments);
 
-        $path = is_string($this->option('path'))
+        $path = \is_string($this->option('path'))
             ? explode('/', trim($this->option('path'), '/'))
             : [
                 'components',

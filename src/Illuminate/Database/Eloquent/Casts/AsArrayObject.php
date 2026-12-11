@@ -29,12 +29,12 @@ class AsArrayObject implements Castable
 
                 $data = Json::decode($attributes[$key]);
 
-                return is_array($data) ? new ArrayObject($data, ArrayObject::ARRAY_AS_PROPS) : null;
+                return \is_array($data) ? new ArrayObject($data, ArrayObject::ARRAY_AS_PROPS) : null;
             }
 
             public function set($model, $key, $value, $attributes)
             {
-                if (is_null($value) && in_array('nullable', $this->arguments, true)) {
+                if (\is_null($value) && \in_array('nullable', $this->arguments, true)) {
                     return [$key => null];
                 }
 

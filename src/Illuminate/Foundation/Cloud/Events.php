@@ -62,7 +62,7 @@ class Events
             return true;
         } catch (Throwable $e) {
             error_log('Laravel Cloud: EVENTS_DROPPED '.json_encode([
-                'events' => count($payloads),
+                'events' => \count($payloads),
                 'exception' => $e::class,
                 'message' => $e->getMessage(),
             ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE));
@@ -76,7 +76,7 @@ class Events
      */
     protected function write(string $payload): void
     {
-        $originalPayloadLength = strlen($payload);
+        $originalPayloadLength = \strlen($payload);
         $written = 0;
         $zeroLengthWrites = 0;
 
@@ -179,7 +179,7 @@ class Events
      */
     protected function connected(): bool
     {
-        if (gettype($this->socket) !== 'resource') {
+        if (\gettype($this->socket) !== 'resource') {
             return false;
         }
 
@@ -197,7 +197,7 @@ class Events
      */
     protected function disconnect(): void
     {
-        if (gettype($this->socket) !== 'resource') {
+        if (\gettype($this->socket) !== 'resource') {
             $this->socket = null;
 
             return;

@@ -51,7 +51,7 @@ class ValidatedInput implements ValidatedData
 
         $input = [];
 
-        foreach (is_array($keys) ? $keys : func_get_args() as $key) {
+        foreach (\is_array($keys) ? $keys : \func_get_args() as $key) {
             Arr::set($input, $key, Arr::get($this->input, $key));
         }
 
@@ -204,7 +204,7 @@ class ValidatedInput implements ValidatedData
      */
     public function offsetSet($key, $value): void
     {
-        if (is_null($key)) {
+        if (\is_null($key)) {
             $this->input[] = $value;
         } else {
             $this->input[$key] = $value;

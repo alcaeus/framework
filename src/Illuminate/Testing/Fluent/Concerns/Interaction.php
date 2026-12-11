@@ -21,7 +21,7 @@ trait Interaction
     {
         $prop = Str::before($key, '.');
 
-        if (! in_array($prop, $this->interacted, true)) {
+        if (! \in_array($prop, $this->interacted, true)) {
             $this->interacted[] = $prop;
         }
     }
@@ -35,7 +35,7 @@ trait Interaction
             [],
             array_diff(array_keys($this->prop()), $this->interacted),
             $this->path
-                ? sprintf('Unexpected properties were found in scope [%s].', $this->path)
+                ? \sprintf('Unexpected properties were found in scope [%s].', $this->path)
                 : 'Unexpected properties were found on the root level.'
         );
     }

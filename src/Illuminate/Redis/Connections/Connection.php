@@ -217,7 +217,7 @@ abstract class Connection
             return ! isset($parameters[2]);
         }
 
-        return in_array($method, static::RETRYABLE_COMMANDS, true);
+        return \in_array($method, static::RETRYABLE_COMMANDS, true);
     }
 
     /**

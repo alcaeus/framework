@@ -47,25 +47,25 @@ class MigratorEventsTest extends TestCase
 
         Event::assertDispatched(MigrationsStarted::class, function ($event): bool {
             return $event->method === 'up'
-                && is_array($event->options)
+                && \is_array($event->options)
                 && isset($event->options['pretend'])
                 && $event->options['pretend'] === false;
         });
         Event::assertDispatched(MigrationsStarted::class, function ($event): bool {
             return $event->method === 'down'
-                && is_array($event->options)
+                && \is_array($event->options)
                 && isset($event->options['pretend'])
                 && $event->options['pretend'] === false;
         });
         Event::assertDispatched(MigrationsEnded::class, function ($event): bool {
             return $event->method === 'up'
-                && is_array($event->options)
+                && \is_array($event->options)
                 && isset($event->options['pretend'])
                 && $event->options['pretend'] === false;
         });
         Event::assertDispatched(MigrationsEnded::class, function ($event): bool {
             return $event->method === 'down'
-                && is_array($event->options)
+                && \is_array($event->options)
                 && isset($event->options['pretend'])
                 && $event->options['pretend'] === false;
         });
@@ -80,14 +80,14 @@ class MigratorEventsTest extends TestCase
 
         Event::assertDispatched(MigrationsStarted::class, function ($event): bool {
             return $event->method === 'up'
-                && is_array($event->options)
+                && \is_array($event->options)
                 && isset($event->options['pretend'])
                 && $event->options['pretend'] === true;
         });
 
         Event::assertDispatched(MigrationsEnded::class, function ($event): bool {
             return $event->method === 'up'
-                && is_array($event->options)
+                && \is_array($event->options)
                 && isset($event->options['pretend'])
                 && $event->options['pretend'] === true;
         });
@@ -144,12 +144,12 @@ class MigratorEventsTest extends TestCase
 
         Event::assertDispatched(MigrationEnded::class, function ($event): bool {
             return $event->method === 'up'
-                && is_float($event->duration)
+                && \is_float($event->duration)
                 && $event->duration >= 0;
         });
         Event::assertDispatched(MigrationEnded::class, function ($event): bool {
             return $event->method === 'down'
-                && is_float($event->duration)
+                && \is_float($event->duration)
                 && $event->duration >= 0;
         });
     }

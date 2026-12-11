@@ -38,7 +38,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function get($key)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -50,7 +50,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function many(array $keys)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -63,7 +63,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function put($key, $value, $seconds)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -74,7 +74,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function putMany(array $values, $seconds)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -87,7 +87,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function add($key, $value, $seconds)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -99,7 +99,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function increment($key, $value = 1)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -111,7 +111,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function decrement($key, $value = 1)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -123,7 +123,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function forever($key, $value)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -136,7 +136,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function lock($name, $seconds = 0, $owner = null)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -148,7 +148,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function restoreLock($name, $owner)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -160,7 +160,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function touch($key, $seconds)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -171,7 +171,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function forget($key)
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -181,7 +181,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function flush()
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -235,7 +235,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function getPrefix()
     {
-        return $this->attemptOnAllStores(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllStores(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -258,7 +258,7 @@ class FailoverStore extends TaggableStore implements CanFlushLocks, LockProvider
 
                     $failedCaches[] = $store;
 
-                    if (! in_array($store, $this->failingCaches)) {
+                    if (! \in_array($store, $this->failingCaches)) {
                         $this->events->dispatch(new CacheFailedOver($store, $e));
                     }
                 }

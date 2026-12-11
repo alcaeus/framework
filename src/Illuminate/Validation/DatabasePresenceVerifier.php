@@ -47,7 +47,7 @@ class DatabasePresenceVerifier implements DatabasePresenceVerifierInterface
 
         $query->where($this->prepareColumn($query, $column), '=', $this->prepareValue($value));
 
-        if (! is_null($excludeId) && $excludeId !== 'NULL') {
+        if (! \is_null($excludeId) && $excludeId !== 'NULL') {
             $query->where($idColumn ?: 'id', '<>', $excludeId);
         }
 
@@ -100,8 +100,8 @@ class DatabasePresenceVerifier implements DatabasePresenceVerifierInterface
     protected function prepareValue($value)
     {
         return match (true) {
-            is_bool($value) => (string) (int) $value,
-            is_int($value) => (string) $value,
+            \is_bool($value) => (string) (int) $value,
+            \is_int($value) => (string) $value,
             default => $value,
         };
     }

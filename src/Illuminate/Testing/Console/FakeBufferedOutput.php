@@ -87,7 +87,7 @@ class FakeBufferedOutput extends BufferedOutput
      */
     public function failure()
     {
-        if (count($this->expected)) {
+        if (\count($this->expected)) {
             return 'Output "'.reset($this->expected).'" was not printed.';
         }
 
@@ -95,20 +95,20 @@ class FakeBufferedOutput extends BufferedOutput
             return 'Output "'.$this->outOfOrder[0].'" was printed before "'.$this->outOfOrder[1].'".';
         }
 
-        if (count($this->expectedSubstrings)) {
+        if (\count($this->expectedSubstrings)) {
             return 'Output does not contain "'.reset($this->expectedSubstrings).'".';
         }
 
-        if ($this->expectsOutput === true && count($this->written) === 0) {
+        if ($this->expectsOutput === true && \count($this->written) === 0) {
             return 'No output was printed.';
         }
 
-        if ($this->expectsOutput === false && count($this->written)) {
+        if ($this->expectsOutput === false && \count($this->written)) {
             return 'Output "'.$this->written[0].'" was printed.';
         }
 
         foreach ($this->unexpected as $line) {
-            if (in_array($line, $this->written, true)) {
+            if (\in_array($line, $this->written, true)) {
                 return 'Output "'.$line.'" was printed.';
             }
         }

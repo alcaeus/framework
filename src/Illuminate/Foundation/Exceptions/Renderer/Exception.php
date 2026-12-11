@@ -127,7 +127,7 @@ class Exception
 
             $trace = $this->exception->getTrace();
 
-            if (count($trace) > 1 && empty($trace[0]['class']) && empty($trace[0]['function'])) {
+            if (\count($trace) > 1 && empty($trace[0]['class']) && empty($trace[0]['function'])) {
                 $trace[0]['class'] = $trace[1]['class'] ?? '';
                 $trace[0]['type'] = $trace[1]['type'] ?? '';
                 $trace[0]['function'] = $trace[1]['function'] ?? '';
@@ -272,7 +272,7 @@ class Exception
             $sql = $query['sql'];
 
             foreach ($query['bindings'] as $binding) {
-                $sql = match (gettype($binding)) {
+                $sql = match (\gettype($binding)) {
                     'integer', 'double' => preg_replace('/\?/', $binding, $sql, 1),
                     'NULL' => preg_replace('/\?/', 'NULL', $sql, 1),
                     default => preg_replace('/\?/', "'$binding'", $sql, 1),

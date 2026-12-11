@@ -133,7 +133,7 @@ class CloudBootstrapper
      */
     public static function configurePostgresConnections(Application $app): void
     {
-        if (is_null($pooled = Env::get('DB_POOLING'))) {
+        if (\is_null($pooled = Env::get('DB_POOLING'))) {
             static::configureUnpooledPostgresConnection($app);
             static::ensureMigrationsUseUnpooledConnection($app);
 
@@ -152,7 +152,7 @@ class CloudBootstrapper
             $host = $config['host'] ?? null;
 
             if (($config['driver'] ?? null) !== 'pgsql' ||
-                ! is_string($host) || ! str_ends_with($host, '.pg.laravel.cloud')) {
+                ! \is_string($host) || ! str_ends_with($host, '.pg.laravel.cloud')) {
                 continue;
             }
 
@@ -211,7 +211,7 @@ class CloudBootstrapper
      */
     public static function ensureMigrationsUseUnpooledConnection(Application $app): void
     {
-        if (! is_array($app['config']->get('database.connections.pgsql-unpooled'))) {
+        if (! \is_array($app['config']->get('database.connections.pgsql-unpooled'))) {
             return;
         }
 
@@ -348,7 +348,7 @@ class CloudBootstrapper
     public static function registerExceptionReporting(Application $app): void
     {
         try {
-            if (! is_array($config = $app['config']->get('_cloud.exceptions'))) {
+            if (! \is_array($config = $app['config']->get('_cloud.exceptions'))) {
                 return;
             }
 

@@ -401,7 +401,7 @@ class SupportTestingQueueFakeTest extends TestCase
         try {
             $this->fake->undefinedMethod();
         } catch (BadMethodCallException $e) {
-            $this->assertSame(sprintf(
+            $this->assertSame(\sprintf(
                 'Call to undefined method %s::%s()', $this->fake::class, 'undefinedMethod'
             ), $e->getMessage());
         }
@@ -476,19 +476,19 @@ class SupportTestingQueueFakeTest extends TestCase
         $steps = [];
 
         $this->fake->beforePushing(function ($job, $data, $queue) use (&$steps): void {
-            $steps[] = ['before', is_object($job) ? $job::class : $job, $data, $queue];
+            $steps[] = ['before', \is_object($job) ? $job::class : $job, $data, $queue];
         });
 
         $this->fake->beforePushing(function ($job, $data, $queue) use (&$steps): void {
-            $steps[] = ['before again', is_object($job) ? $job::class : $job, $data, $queue];
+            $steps[] = ['before again', \is_object($job) ? $job::class : $job, $data, $queue];
         });
 
         $this->fake->afterPushing(function ($job, $data, $queue) use (&$steps): void {
-            $steps[] = ['after', is_object($job) ? $job::class : $job, $data, $queue];
+            $steps[] = ['after', \is_object($job) ? $job::class : $job, $data, $queue];
         });
 
         $this->fake->afterPushing(function ($job, $data, $queue) use (&$steps): void {
-            $steps[] = ['after again', is_object($job) ? $job::class : $job, $data, $queue];
+            $steps[] = ['after again', \is_object($job) ? $job::class : $job, $data, $queue];
         });
 
         $this->fake->push($this->job, ['foo' => 'bar'], 'redis');
@@ -511,16 +511,16 @@ class SupportTestingQueueFakeTest extends TestCase
         $fake = (new QueueFake(new Application, [], $queue))
             ->except(JobStub::class)
             ->beforePushing(function ($job, $data, $queue) use (&$steps): void {
-                $steps[] = ['before', is_object($job) ? $job::class : $job, $data, $queue];
+                $steps[] = ['before', \is_object($job) ? $job::class : $job, $data, $queue];
             })
             ->beforePushing(function ($job, $data, $queue) use (&$steps): void {
-                $steps[] = ['before again', is_object($job) ? $job::class : $job, $data, $queue];
+                $steps[] = ['before again', \is_object($job) ? $job::class : $job, $data, $queue];
             })
             ->afterPushing(function ($job, $data, $queue) use (&$steps): void {
-                $steps[] = ['after', is_object($job) ? $job::class : $job, $data, $queue];
+                $steps[] = ['after', \is_object($job) ? $job::class : $job, $data, $queue];
             })
             ->afterPushing(function ($job, $data, $queue) use (&$steps): void {
-                $steps[] = ['after again', is_object($job) ? $job::class : $job, $data, $queue];
+                $steps[] = ['after again', \is_object($job) ? $job::class : $job, $data, $queue];
             });
 
         $fake->push($job, ['foo' => 'bar'], 'redis');

@@ -62,7 +62,7 @@ class SeeInOrder extends Constraint
      */
     public function failureDescription($values): string
     {
-        return sprintf(
+        return \sprintf(
             '\'%s\' contains "%s" in specified order.',
             $this->content,
             $this->failedValue

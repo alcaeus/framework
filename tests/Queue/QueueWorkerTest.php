@@ -74,7 +74,7 @@ class QueueWorkerTest extends TestCase
         $this->events->assertDispatchedOnce(JobPopped::class);
         $this->events->assertDispatchedOnce(JobProcessing::class);
         $this->events->assertDispatchedOnce(JobProcessed::class);
-        $this->events->assertDispatched(fn (JobProcessed $event) => is_float($event->duration));
+        $this->events->assertDispatched(fn (JobProcessed $event) => \is_float($event->duration));
     }
 
     public function testJobPoppingEvent()
@@ -295,7 +295,7 @@ class QueueWorkerTest extends TestCase
                 && $event->job === $job
                 && $event->exception === $e
                 && ! $event->successful()
-                && is_float($event->duration)
+                && \is_float($event->duration)
                 && is_numeric($event->memoryUsage)
                 && $event->memoryUsage > 0;
         });
@@ -993,7 +993,7 @@ class InsomniacWorker extends Worker
     {
         $this->sleptFor = $seconds;
 
-        if (! is_null($this->currentTime)) {
+        if (! \is_null($this->currentTime)) {
             $this->currentTime += $seconds;
         }
     }

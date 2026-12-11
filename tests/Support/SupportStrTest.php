@@ -163,7 +163,7 @@ class SupportStrTest extends TestCase
 
     public function testStringWithoutWordsDoesntProduceError(): void
     {
-        $nbsp = chr(0xC2).chr(0xA0);
+        $nbsp = \chr(0xC2).\chr(0xA0);
         $this->assertSame(' ', Str::words(' '));
         $this->assertEquals($nbsp, Str::words($nbsp));
         $this->assertSame('   ', Str::words('   '));
@@ -882,9 +882,9 @@ class SupportStrTest extends TestCase
 
     public function testRandom()
     {
-        $this->assertEquals(16, strlen(Str::random()));
+        $this->assertEquals(16, \strlen(Str::random()));
         $randomInteger = random_int(1, 100);
-        $this->assertEquals($randomInteger, strlen(Str::random($randomInteger)));
+        $this->assertEquals($randomInteger, \strlen(Str::random($randomInteger)));
         $this->assertIsString(Str::random());
     }
 
@@ -2043,7 +2043,7 @@ class SupportStrTest extends TestCase
 
     public function testPasswordCreation()
     {
-        $this->assertSame(32, strlen(Str::password()));
+        $this->assertSame(32, \strlen(Str::password()));
 
         $this->assertStringNotContainsString(' ', Str::password());
         $this->assertStringContainsString(' ', Str::password(spaces: true));
@@ -2055,9 +2055,9 @@ class SupportStrTest extends TestCase
 
     public function testPasswordReturnsExactLengthWhenBelowPoolCount()
     {
-        $this->assertSame(1, strlen(Str::password(1)));
-        $this->assertSame(2, strlen(Str::password(2)));
-        $this->assertSame(3, strlen(Str::password(3)));
+        $this->assertSame(1, \strlen(Str::password(1)));
+        $this->assertSame(2, \strlen(Str::password(2)));
+        $this->assertSame(3, \strlen(Str::password(3)));
     }
 
     public function testPasswordWithZeroOrNegativeLengthReturnsEmptyString()

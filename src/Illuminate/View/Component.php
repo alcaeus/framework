@@ -107,7 +107,7 @@ abstract class Component
     public static function resolve($data)
     {
         if (static::$componentsResolver) {
-            return call_user_func(static::$componentsResolver, static::class, $data);
+            return \call_user_func(static::$componentsResolver, static::class, $data);
         }
 
         $parameters = static::extractConstructorParameters();
@@ -184,7 +184,7 @@ abstract class Component
      */
     protected function extractBladeViewFromString($contents)
     {
-        $key = sprintf('%s::%s', static::class, $contents);
+        $key = \sprintf('%s::%s', static::class, $contents);
 
         if (isset(static::$bladeViewCache[$key])) {
             return static::$bladeViewCache[$key];
@@ -204,7 +204,7 @@ abstract class Component
      */
     protected function createBladeViewFromRawTemplate(RawTemplate $template)
     {
-        $key = sprintf('%s::%s', static::class, $template->template);
+        $key = \sprintf('%s::%s', static::class, $template->template);
 
         return static::$rawTemplateViewCache[$key] ??= $this->createBladeViewFromString(
             $this->factory(), $template->template
@@ -339,7 +339,7 @@ abstract class Component
     protected function shouldIgnore($name)
     {
         return str_starts_with($name, '__') ||
-               in_array($name, $this->ignoredMethods());
+               \in_array($name, $this->ignoredMethods());
     }
 
     /**
@@ -432,7 +432,7 @@ abstract class Component
      */
     protected function factory()
     {
-        if (is_null(static::$factory)) {
+        if (\is_null(static::$factory)) {
             static::$factory = Container::getInstance()->make('view');
         }
 

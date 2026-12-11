@@ -52,7 +52,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileSqlCreateStatement($schema, $name, $type = 'table')
     {
-        return sprintf('select "sql" from %s.sqlite_master where type = %s and name = %s',
+        return \sprintf('select "sql" from %s.sqlite_master where type = %s and name = %s',
             $this->wrapValue($schema ?? 'main'),
             $this->quoteString($type),
             $this->quoteString($name)
@@ -88,7 +88,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileTableExists($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select exists (select 1 from %s.sqlite_master where name = %s and type = \'table\') as "exists"',
             $this->wrapValue($schema ?? 'main'),
             $this->quoteString($table)
@@ -110,7 +110,7 @@ class SQLiteGrammar extends Grammar
                 .'join dbstat(tl.schema) as s on s.name = es.name) as size' : '')
             .' from pragma_table_list as tl where'
             .(match (true) {
-                ! empty($schema) && is_array($schema) => ' tl.schema in ('.$this->quoteString($schema).') and',
+                ! empty($schema) && \is_array($schema) => ' tl.schema in ('.$this->quoteString($schema).') and',
                 ! empty($schema) => ' tl.schema = '.$this->quoteString($schema).' and',
                 default => '',
             })
@@ -128,7 +128,7 @@ class SQLiteGrammar extends Grammar
     public function compileLegacyTables($schema, $withSize = false)
     {
         return $withSize
-            ? sprintf(
+            ? \sprintf(
                 'select m.tbl_name as name, %s as schema, sum(s.pgsize) as size from %s.sqlite_master as m '
                 .'join dbstat(%s) as s on s.name = m.name '
                 ."where m.type in ('table', 'index') and m.tbl_name not like 'sqlite\_%%' escape '\' "
@@ -138,7 +138,7 @@ class SQLiteGrammar extends Grammar
                 $this->wrapValue($schema),
                 $this->quoteString($schema)
             )
-            : sprintf(
+            : \sprintf(
                 'select name, %s as schema from %s.sqlite_master '
                 ."where type = 'table' and name not like 'sqlite\_%%' escape '\' order by name",
                 $this->quoteString($schema),
@@ -154,7 +154,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileViews($schema)
     {
-        return sprintf(
+        return \sprintf(
             "select name, %s as schema, sql as definition from %s.sqlite_master where type = 'view' order by name",
             $this->quoteString($schema),
             $this->wrapValue($schema)
@@ -170,7 +170,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileColumns($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select name, type, not "notnull" as "nullable", dflt_value as "default", pk as "primary", hidden as "extra" '
             .'from pragma_table_xinfo(%s, %s) order by cid asc',
             $this->quoteString($table),
@@ -187,7 +187,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileIndexes($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select \'primary\' as name, group_concat(col) as columns, 1 as "unique", 1 as "primary" '
             .'from (select name as col from pragma_table_xinfo(%s, %s) where pk > 0 order by pk, cid) group by name '
             .'union select name, group_concat(col) as columns, "unique", origin = \'pk\' as "primary" '
@@ -210,7 +210,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileForeignKeys($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select group_concat("from") as columns, %s as foreign_schema, "table" as foreign_table, '
             .'group_concat("to") as foreign_columns, on_update, on_delete '
             .'from (select * from pragma_foreign_key_list(%s, %s) order by id desc, seq) '
@@ -228,7 +228,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileCreate(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('%s table %s (%s%s%s)',
+        return \sprintf('%s table %s (%s%s%s)',
             $blueprint->temporary ? 'create temporary' : 'create',
             $this->wrapTable($blueprint),
             implode(', ', $this->getColumns($blueprint)),
@@ -264,20 +264,20 @@ class SQLiteGrammar extends Grammar
         // We need to columnize the columns that the foreign key is being defined for
         // so that it is a properly formatted list. Once we have done this, we can
         // return the foreign key SQL declaration to the calling method for use.
-        $sql = sprintf(', foreign key(%s) references %s(%s)',
+        $sql = \sprintf(', foreign key(%s) references %s(%s)',
             $this->columnize($foreign->columns),
             $this->wrapTable($foreign->on),
             $this->columnize((array) $foreign->references)
         );
 
-        if (! is_null($foreign->onDelete)) {
+        if (! \is_null($foreign->onDelete)) {
             $sql .= " on delete {$foreign->onDelete}";
         }
 
         // If this foreign key specifies the action to be taken on update we will add
         // that to the statement here. We'll append it to this SQL and then return
         // this SQL so we can keep adding any other foreign constraints to this.
-        if (! is_null($foreign->onUpdate)) {
+        if (! \is_null($foreign->onUpdate)) {
             $sql .= " on update {$foreign->onUpdate}";
         }
 
@@ -292,7 +292,7 @@ class SQLiteGrammar extends Grammar
      */
     protected function addPrimaryKeys($primary)
     {
-        if (! is_null($primary)) {
+        if (! \is_null($primary)) {
             return ", primary key ({$this->columnize($primary->columns)})";
         }
     }
@@ -304,7 +304,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileAdd(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('alter table %s add column %s',
+        return \sprintf('alter table %s add column %s',
             $this->wrapTable($blueprint),
             $this->getColumn($blueprint, $command->column)
         );
@@ -326,8 +326,8 @@ class SQLiteGrammar extends Grammar
 
                 $autoIncrementColumn = $column->autoIncrement ? $column->name : $autoIncrementColumn;
 
-                if (is_null($column->virtualAs) && is_null($column->virtualAsJson) &&
-                    is_null($column->storedAs) && is_null($column->storedAsJson)) {
+                if (\is_null($column->virtualAs) && \is_null($column->virtualAsJson) &&
+                    \is_null($column->storedAs) && \is_null($column->storedAsJson)) {
                     $columnNames[] = $name;
                 }
 
@@ -352,15 +352,15 @@ class SQLiteGrammar extends Grammar
 
         return array_filter(array_merge([
             $foreignKeyConstraintsEnabled ? $this->compileDisableForeignKeyConstraints() : null,
-            sprintf('create table %s (%s%s%s)',
+            \sprintf('create table %s (%s%s%s)',
                 $tempTable,
                 implode(', ', $columns),
                 $this->addForeignKeys($blueprint->getState()->getForeignKeys()),
                 $autoIncrementColumn ? '' : $this->addPrimaryKeys($blueprint->getState()->getPrimaryKey())
             ),
-            sprintf('insert into %s (%s) select %s from %s', $tempTable, $columnNames, $columnNames, $table),
-            sprintf('drop table %s', $table),
-            sprintf('alter table %s rename to %s', $tempTable, $this->wrapTable($tableName)),
+            \sprintf('insert into %s (%s) select %s from %s', $tempTable, $columnNames, $columnNames, $table),
+            \sprintf('drop table %s', $table),
+            \sprintf('alter table %s rename to %s', $tempTable, $this->wrapTable($tableName)),
         ], $indexes, [$foreignKeyConstraintsEnabled ? $this->compileEnableForeignKeyConstraints() : null]));
     }
 
@@ -389,7 +389,7 @@ class SQLiteGrammar extends Grammar
     {
         [$schema, $table] = $this->connection->getSchemaBuilder()->parseSchemaAndTable($blueprint->getTable());
 
-        return sprintf('create unique index %s%s on %s (%s)',
+        return \sprintf('create unique index %s%s on %s (%s)',
             $schema ? $this->wrapValue($schema).'.' : '',
             $this->wrap($command->index),
             $this->wrapTable($table),
@@ -406,7 +406,7 @@ class SQLiteGrammar extends Grammar
     {
         [$schema, $table] = $this->connection->getSchemaBuilder()->parseSchemaAndTable($blueprint->getTable());
 
-        return sprintf('create index %s%s on %s (%s)',
+        return \sprintf('create index %s%s on %s (%s)',
             $schema ? $this->wrapValue($schema).'.' : '',
             $this->wrap($command->index),
             $this->wrapTable($table),
@@ -464,7 +464,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileDropAllTables($schema = null)
     {
-        return sprintf("delete from %s.sqlite_master where type in ('table', 'index', 'trigger')",
+        return \sprintf("delete from %s.sqlite_master where type in ('table', 'index', 'trigger')",
             $this->wrapValue($schema ?? 'main')
         );
     }
@@ -477,7 +477,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileDropAllViews($schema = null)
     {
-        return sprintf("delete from %s.sqlite_master where type in ('view')",
+        return \sprintf("delete from %s.sqlite_master where type in ('view')",
             $this->wrapValue($schema ?? 'main')
         );
     }
@@ -490,7 +490,7 @@ class SQLiteGrammar extends Grammar
      */
     public function compileRebuild($schema = null)
     {
-        return sprintf('vacuum %s',
+        return \sprintf('vacuum %s',
             $this->wrapValue($schema ?? 'main')
         );
     }
@@ -544,7 +544,7 @@ class SQLiteGrammar extends Grammar
     {
         [$schema] = $this->connection->getSchemaBuilder()->parseSchemaAndTable($blueprint->getTable());
 
-        return sprintf('drop index %s%s',
+        return \sprintf('drop index %s%s',
             $schema ? $this->wrapValue($schema).'.' : '',
             $this->wrap($command->index)
         );
@@ -653,9 +653,9 @@ class SQLiteGrammar extends Grammar
      */
     public function pragma(string $key, mixed $value = null): string
     {
-        return sprintf('pragma %s%s',
+        return \sprintf('pragma %s%s',
             $key,
-            is_null($value) ? '' : ' = '.$value
+            \is_null($value) ? '' : ' = '.$value
         );
     }
 
@@ -816,7 +816,7 @@ class SQLiteGrammar extends Grammar
      */
     protected function typeEnum(Fluent $column)
     {
-        return sprintf(
+        return \sprintf(
             'varchar check ("%s" in (%s))',
             $column->name,
             $this->quoteString($column->allowed)
@@ -1018,7 +1018,7 @@ class SQLiteGrammar extends Grammar
      */
     protected function modifyVirtualAs(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($virtualAs = $column->virtualAsJson)) {
+        if (! \is_null($virtualAs = $column->virtualAsJson)) {
             if ($this->isJsonSelector($virtualAs)) {
                 $virtualAs = $this->wrapJsonSelector($virtualAs);
             }
@@ -1026,7 +1026,7 @@ class SQLiteGrammar extends Grammar
             return " as ({$virtualAs})";
         }
 
-        if (! is_null($virtualAs = $column->virtualAs)) {
+        if (! \is_null($virtualAs = $column->virtualAs)) {
             return " as ({$this->getValue($virtualAs)})";
         }
     }
@@ -1038,7 +1038,7 @@ class SQLiteGrammar extends Grammar
      */
     protected function modifyStoredAs(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($storedAs = $column->storedAsJson)) {
+        if (! \is_null($storedAs = $column->storedAsJson)) {
             if ($this->isJsonSelector($storedAs)) {
                 $storedAs = $this->wrapJsonSelector($storedAs);
             }
@@ -1046,7 +1046,7 @@ class SQLiteGrammar extends Grammar
             return " as ({$storedAs}) stored";
         }
 
-        if (! is_null($storedAs = $column->storedAs)) {
+        if (! \is_null($storedAs = $column->storedAs)) {
             return " as ({$this->getValue($column->storedAs)}) stored";
         }
     }
@@ -1058,10 +1058,10 @@ class SQLiteGrammar extends Grammar
      */
     protected function modifyNullable(Blueprint $blueprint, Fluent $column)
     {
-        if (is_null($column->virtualAs) &&
-            is_null($column->virtualAsJson) &&
-            is_null($column->storedAs) &&
-            is_null($column->storedAsJson)) {
+        if (\is_null($column->virtualAs) &&
+            \is_null($column->virtualAsJson) &&
+            \is_null($column->storedAs) &&
+            \is_null($column->storedAsJson)) {
             return $column->nullable ? '' : ' not null';
         }
 
@@ -1077,7 +1077,7 @@ class SQLiteGrammar extends Grammar
      */
     protected function modifyDefault(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->default) && is_null($column->virtualAs) && is_null($column->virtualAsJson) && is_null($column->storedAs)) {
+        if (! \is_null($column->default) && \is_null($column->virtualAs) && \is_null($column->virtualAsJson) && \is_null($column->storedAs)) {
             return ' default '.$this->getDefaultValue($column->default);
         }
     }
@@ -1089,7 +1089,7 @@ class SQLiteGrammar extends Grammar
      */
     protected function modifyIncrement(Blueprint $blueprint, Fluent $column)
     {
-        if (in_array($column->type, $this->serials) && $column->autoIncrement) {
+        if (\in_array($column->type, $this->serials) && $column->autoIncrement) {
             return ' primary key autoincrement';
         }
     }
@@ -1101,7 +1101,7 @@ class SQLiteGrammar extends Grammar
      */
     protected function modifyCollate(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->collation)) {
+        if (! \is_null($column->collation)) {
             return " collate '{$column->collation}'";
         }
     }

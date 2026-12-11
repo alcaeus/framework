@@ -39,7 +39,7 @@ class Collection extends BaseCollection implements QueueableCollection
             $key = $key->toArray();
         }
 
-        if (is_array($key)) {
+        if (\is_array($key)) {
             if ($this->isEmpty()) {
                 return new static;
             }
@@ -68,9 +68,9 @@ class Collection extends BaseCollection implements QueueableCollection
 
         $key = $key instanceof Arrayable ? $key->toArray() : $key;
 
-        if (is_array($key) && count($result) === count(array_unique($key))) {
+        if (\is_array($key) && \count($result) === \count(array_unique($key))) {
             return $result;
-        } elseif (! is_array($key) && ! is_null($result)) {
+        } elseif (! \is_array($key) && ! \is_null($result)) {
             return $result;
         }
 
@@ -80,7 +80,7 @@ class Collection extends BaseCollection implements QueueableCollection
             throw $exception;
         }
 
-        $ids = is_array($key) ? array_diff($key, $result->modelKeys()) : $key;
+        $ids = \is_array($key) ? array_diff($key, $result->modelKeys()) : $key;
 
         $exception->setModel($model::class, $ids);
 
@@ -96,8 +96,8 @@ class Collection extends BaseCollection implements QueueableCollection
     public function load($relations)
     {
         if ($this->isNotEmpty()) {
-            if (is_string($relations)) {
-                $relations = func_get_args();
+            if (\is_string($relations)) {
+                $relations = \func_get_args();
             }
 
             $query = $this->first()->newQueryWithoutRelationships()->with($relations);
@@ -223,8 +223,8 @@ class Collection extends BaseCollection implements QueueableCollection
      */
     public function loadMissing($relations)
     {
-        if (is_string($relations)) {
-            $relations = func_get_args();
+        if (\is_string($relations)) {
+            $relations = \func_get_args();
         }
 
         if ($this->isNotEmpty() && ! empty($relations)) {
@@ -234,7 +234,7 @@ class Collection extends BaseCollection implements QueueableCollection
                 $segments = explode('.', explode(':', $key)[0]);
 
                 if (str_contains($key, ':')) {
-                    $segments[count($segments) - 1] .= ':'.explode(':', $key)[1];
+                    $segments[\count($segments) - 1] .= ':'.explode(':', $key)[1];
                 }
 
                 $path = [];
@@ -243,8 +243,8 @@ class Collection extends BaseCollection implements QueueableCollection
                     $path[] = [$segment => $segment];
                 }
 
-                if (is_callable($value)) {
-                    $path[count($segments) - 1][array_last($segments)] = $value;
+                if (\is_callable($value)) {
+                    $path[\count($segments) - 1][array_last($segments)] = $value;
                 }
 
                 $this->loadMissingRelation($this, $path);
@@ -265,7 +265,7 @@ class Collection extends BaseCollection implements QueueableCollection
         [$relation, $class] = array_shift($tuples);
 
         $this->filter(function ($model) use ($relation, $class): bool {
-            return ! is_null($model) &&
+            return ! \is_null($model) &&
                 $model::class === $class &&
                 ! $model->relationLoaded($relation);
         })->load($relation);
@@ -295,11 +295,11 @@ class Collection extends BaseCollection implements QueueableCollection
 
         $name = explode(':', key($relation))[0];
 
-        if (is_string(reset($relation))) {
+        if (\is_string(reset($relation))) {
             $relation = reset($relation);
         }
 
-        $models->filter(fn ($model): bool => ! is_null($model) && ! $model->relationLoaded($name))->load($relation);
+        $models->filter(fn ($model): bool => ! \is_null($model) && ! $model->relationLoaded($name))->load($relation);
 
         if (empty($path)) {
             return;
@@ -364,8 +364,8 @@ class Collection extends BaseCollection implements QueueableCollection
      */
     public function contains($key, $operator = null, $value = null)
     {
-        if (func_num_args() > 1 || $this->useAsCallable($key)) {
-            return parent::contains(...func_get_args());
+        if (\func_num_args() > 1 || $this->useAsCallable($key)) {
+            return parent::contains(...\func_get_args());
         }
 
         if ($key instanceof Model) {
@@ -385,7 +385,7 @@ class Collection extends BaseCollection implements QueueableCollection
      */
     public function doesntContain($key, $operator = null, $value = null)
     {
-        return ! $this->contains(...func_get_args());
+        return ! $this->contains(...\func_get_args());
     }
 
     /**
@@ -467,7 +467,7 @@ class Collection extends BaseCollection implements QueueableCollection
         $model = $this->first();
 
         $freshModels = $model->newQueryWithoutScopes()
-            ->with(is_string($with) ? func_get_args() : $with)
+            ->with(\is_string($with) ? \func_get_args() : $with)
             ->whereIn($model->getKeyName(), $this->modelKeys())
             ->get()
             ->getDictionary();
@@ -535,7 +535,7 @@ class Collection extends BaseCollection implements QueueableCollection
      */
     public function unique($key = null, $strict = false)
     {
-        if (! is_null($key)) {
+        if (! \is_null($key)) {
             return parent::unique($key, $strict);
         }
 
@@ -550,7 +550,7 @@ class Collection extends BaseCollection implements QueueableCollection
      */
     public function only($keys)
     {
-        if (is_null($keys)) {
+        if (\is_null($keys)) {
             return new static($this->items);
         }
 
@@ -567,7 +567,7 @@ class Collection extends BaseCollection implements QueueableCollection
      */
     public function except($keys)
     {
-        if (is_null($keys)) {
+        if (\is_null($keys)) {
             return new static($this->items);
         }
 
@@ -777,7 +777,7 @@ class Collection extends BaseCollection implements QueueableCollection
     #[\Override]
     public function partition($key, $operator = null, $value = null)
     {
-        return parent::partition(...func_get_args())->toBase();
+        return parent::partition(...\func_get_args())->toBase();
     }
 
     /**
@@ -801,7 +801,7 @@ class Collection extends BaseCollection implements QueueableCollection
     #[\Override]
     public function zip($items)
     {
-        return $this->toBase()->zip(...func_get_args());
+        return $this->toBase()->zip(...\func_get_args());
     }
 
     /**
@@ -814,7 +814,7 @@ class Collection extends BaseCollection implements QueueableCollection
     #[\Override]
     public function duplicates($callback = null, $strict = false)
     {
-        if (! is_null($callback)) {
+        if (! \is_null($callback)) {
             return $this->toBase()->duplicates($callback, $strict);
         }
 
@@ -830,7 +830,7 @@ class Collection extends BaseCollection implements QueueableCollection
     #[\Override]
     public function duplicatesStrict($callback = null)
     {
-        if (! is_null($callback)) {
+        if (! \is_null($callback)) {
             return $this->toBase()->duplicatesStrict($callback);
         }
 
@@ -931,9 +931,9 @@ class Collection extends BaseCollection implements QueueableCollection
 
         $relations = $this->map->getQueueableRelations()->all();
 
-        if (count($relations) === 0 || $relations === [[]]) {
+        if (\count($relations) === 0 || $relations === [[]]) {
             return [];
-        } elseif (count($relations) === 1) {
+        } elseif (\count($relations) === 1) {
             return reset($relations);
         } else {
             return array_intersect(...array_values($relations));

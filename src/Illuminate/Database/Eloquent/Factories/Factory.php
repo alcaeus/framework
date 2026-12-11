@@ -585,7 +585,7 @@ abstract class Factory
                 return $attribute;
             })
             ->map(function ($attribute, $key) use (&$definition, $evaluateRelations) {
-                if (is_callable($attribute) && ! is_string($attribute) && ! is_array($attribute)) {
+                if (\is_callable($attribute) && ! \is_string($attribute) && ! \is_array($attribute)) {
                     $attribute = $attribute($definition);
                 }
 
@@ -608,7 +608,7 @@ abstract class Factory
     {
         return $this->newInstance([
             'states' => $this->states->concat([
-                is_callable($state) ? $state : fn () => $state,
+                \is_callable($state) ? $state : fn () => $state,
             ]),
         ]);
     }
@@ -623,7 +623,7 @@ abstract class Factory
     {
         return $this->newInstance([
             'states' => $this->states->prepend(
-                is_callable($state) ? $state : fn () => $state,
+                \is_callable($state) ? $state : fn () => $state,
             ),
         ]);
     }
@@ -659,7 +659,7 @@ abstract class Factory
      */
     public function forEachSequence(...$sequence)
     {
-        return $this->state(new Sequence(...$sequence))->count(count($sequence));
+        return $this->state(new Sequence(...$sequence))->count(\count($sequence));
     }
 
     /**
@@ -711,9 +711,9 @@ abstract class Factory
      */
     public function hasAttached($factory, $pivot = [], $relationship = null)
     {
-        if (is_array($pivot) && $pivot !== [] && array_is_list($pivot) && array_all($pivot, fn ($p) => is_array($p))) {
+        if (\is_array($pivot) && $pivot !== [] && array_is_list($pivot) && array_all($pivot, fn ($p) => \is_array($p))) {
             $factory = $factory instanceof Factory && $factory->count === null
-                ? $factory->count(count($pivot))
+                ? $factory->count(\count($pivot))
                 : $factory;
 
             $pivot = new Sequence(...$pivot);
@@ -762,7 +762,7 @@ abstract class Factory
             'recycle' => $this->recycle
                 ->flatten()
                 ->merge(
-                    Collection::wrap($model instanceof Model ? func_get_args() : $model)
+                    Collection::wrap($model instanceof Model ? \func_get_args() : $model)
                         ->flatten()
                 )->groupBy(fn ($model) => $model::class),
         ]);
@@ -933,7 +933,7 @@ abstract class Factory
      */
     public function modelName()
     {
-        if (! array_key_exists(static::class, static::$cachedModelAttributes)) {
+        if (! \array_key_exists(static::class, static::$cachedModelAttributes)) {
             $attribute = (new ReflectionClass($this))->getAttributes(UseModel::class);
 
             static::$cachedModelAttributes[static::class] = $attribute !== []
@@ -1125,7 +1125,7 @@ abstract class Factory
 
         $relationship = Str::camel(Str::substr($method, 3));
 
-        $relatedModel = get_class($this->newModel()->{$relationship}()->getRelated());
+        $relatedModel = \get_class($this->newModel()->{$relationship}()->getRelated());
 
         if (method_exists($relatedModel, 'newFactory')) {
             $factory = $relatedModel::newFactory() ?? static::factoryForModel($relatedModel);
@@ -1136,14 +1136,14 @@ abstract class Factory
         if (str_starts_with($method, 'for')) {
             return $this->for($factory->state($parameters[0] ?? []), $relationship);
         } elseif (str_starts_with($method, 'has')) {
-            if (count($parameters) > 1 && array_all($parameters, fn ($p) => is_array($p))) {
+            if (\count($parameters) > 1 && array_all($parameters, fn ($p) => \is_array($p))) {
                 return $this->has($factory->forEachSequence(...$parameters), $relationship);
             }
 
             return $this->has(
                 $factory
                     ->count(is_numeric($parameters[0] ?? null) ? $parameters[0] : 1)
-                    ->state((is_callable($parameters[0] ?? null) || is_array($parameters[0] ?? null)) ? $parameters[0] : ($parameters[1] ?? [])),
+                    ->state((\is_callable($parameters[0] ?? null) || \is_array($parameters[0] ?? null)) ? $parameters[0] : ($parameters[1] ?? [])),
                 $relationship
             );
         }

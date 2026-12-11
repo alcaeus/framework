@@ -16,7 +16,7 @@ class SentMessageMailNotification extends Notification
     {
         return (new MailMessage)
             ->line('Example notification with attachment.')
-            ->attach(dirname(__DIR__, 2).'/Integration/Mail/Fixtures/blank_document.pdf', [
+            ->attach(\dirname(__DIR__, 2).'/Integration/Mail/Fixtures/blank_document.pdf', [
                 'as' => 'blank_document.pdf',
                 'mime' => 'application/pdf',
             ]);

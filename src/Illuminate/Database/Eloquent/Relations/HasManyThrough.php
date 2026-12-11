@@ -69,7 +69,7 @@ class HasManyThrough extends HasOneOrManyThrough
     /** @inheritDoc */
     public function getResults()
     {
-        return ! is_null($this->farParent->{$this->localKey})
+        return ! \is_null($this->farParent->{$this->localKey})
             ? $this->get()
             : $this->related->newCollection();
     }

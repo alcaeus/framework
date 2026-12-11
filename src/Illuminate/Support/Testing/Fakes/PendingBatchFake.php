@@ -54,7 +54,7 @@ class PendingBatchFake extends PendingBatch
      */
     public function hasJobs(array $expectedJobs)
     {
-        if (count($this->jobs) !== count($expectedJobs)) {
+        if (\count($this->jobs) !== \count($expectedJobs)) {
             return false;
         }
 
@@ -69,7 +69,7 @@ class PendingBatchFake extends PendingBatch
                 if (! $expectedJob($this->jobs[$index])) {
                     return false;
                 }
-            } elseif (is_string($expectedJob)) {
+            } elseif (\is_string($expectedJob)) {
                 if ($expectedJob != $this->jobs[$index]::class) {
                     return false;
                 }

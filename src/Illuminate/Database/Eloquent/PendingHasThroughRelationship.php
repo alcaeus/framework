@@ -50,7 +50,7 @@ class PendingHasThroughRelationship
      */
     public function has($callback)
     {
-        if (is_string($callback)) {
+        if (\is_string($callback)) {
             $callback = fn () => $this->localRelationship->getRelated()->{$callback}();
         }
 
@@ -99,7 +99,7 @@ class PendingHasThroughRelationship
             return $this->has((new Stringable($method))->after('has')->lcfirst()->toString());
         }
 
-        throw new BadMethodCallException(sprintf(
+        throw new BadMethodCallException(\sprintf(
             'Call to undefined method %s::%s()', static::class, $method
         ));
     }

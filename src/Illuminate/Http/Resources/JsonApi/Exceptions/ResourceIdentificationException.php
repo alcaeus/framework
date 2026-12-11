@@ -16,7 +16,7 @@ class ResourceIdentificationException extends RuntimeException
     {
         $resourceType = get_debug_type($resource);
 
-        return new self(sprintf(
+        return new self(\sprintf(
             'Unable to resolve resource object ID for [%s].', $resourceType
         ));
     }
@@ -31,7 +31,7 @@ class ResourceIdentificationException extends RuntimeException
     {
         $resourceType = get_debug_type($resource);
 
-        return new self(sprintf(
+        return new self(\sprintf(
             'Unable to resolve resource object type for [%s].', $resourceType
         ));
     }

@@ -36,7 +36,7 @@ class MemoizedTaggedCache extends TaggedCache
         $this->config = ['store' => $taggedCache->getName()];
         $this->default = $taggedCache->getDefaultCacheTime();
 
-        if (! is_null($taggedCache->getEventDispatcher())) {
+        if (! \is_null($taggedCache->getEventDispatcher())) {
             $this->setEventDispatcher($taggedCache->getEventDispatcher());
         }
     }
@@ -49,7 +49,7 @@ class MemoizedTaggedCache extends TaggedCache
      */
     public function get($key, $default = null): mixed
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             return $this->many($key);
         }
 
@@ -57,7 +57,7 @@ class MemoizedTaggedCache extends TaggedCache
 
         $prefixedKey = $this->itemKey($key);
 
-        if (! array_key_exists($prefixedKey, $this->cache)) {
+        if (! \array_key_exists($prefixedKey, $this->cache)) {
             $this->cache[$prefixedKey] = $this->taggedCache->get($key);
         }
 
@@ -84,7 +84,7 @@ class MemoizedTaggedCache extends TaggedCache
 
             $prefixedKey = $this->itemKey($key);
 
-            if (array_key_exists($prefixedKey, $this->cache)) {
+            if (\array_key_exists($prefixedKey, $this->cache)) {
                 $memoized[$key] = $this->cache[$prefixedKey];
             } else {
                 $missing[] = $key;
@@ -104,7 +104,7 @@ class MemoizedTaggedCache extends TaggedCache
         $result = [];
 
         foreach ($keys as $key => $default) {
-            $result[$key] = array_key_exists($key, $memoized) && ! is_null($memoized[$key])
+            $result[$key] = \array_key_exists($key, $memoized) && ! \is_null($memoized[$key])
                 ? $memoized[$key]
                 : value($default);
         }
@@ -122,7 +122,7 @@ class MemoizedTaggedCache extends TaggedCache
      */
     public function put($key, $value, $ttl = null)
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             return $this->putMany($key, $value);
         }
 

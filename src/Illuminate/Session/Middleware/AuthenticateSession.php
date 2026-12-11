@@ -67,7 +67,7 @@ class AuthenticateSession implements AuthenticatesSessions
         }
 
         return tap($next($request), function () use ($request): void {
-            if (! is_null($this->guard()->user())) {
+            if (! \is_null($this->guard()->user())) {
                 $this->storePasswordHashInSession($request);
             }
         });
@@ -152,7 +152,7 @@ class AuthenticateSession implements AuthenticatesSessions
     protected function redirectTo(Request $request)
     {
         if (static::$redirectToCallback) {
-            return call_user_func(static::$redirectToCallback, $request);
+            return \call_user_func(static::$redirectToCallback, $request);
         }
     }
 

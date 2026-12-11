@@ -66,7 +66,7 @@ class PendingResourceRegistration
      */
     public function only($methods)
     {
-        $this->options['only'] = is_array($methods) ? $methods : func_get_args();
+        $this->options['only'] = \is_array($methods) ? $methods : \func_get_args();
 
         return $this;
     }
@@ -79,7 +79,7 @@ class PendingResourceRegistration
      */
     public function except($methods)
     {
-        $this->options['except'] = is_array($methods) ? $methods : func_get_args();
+        $this->options['except'] = \is_array($methods) ? $methods : \func_get_args();
 
         return $this;
     }

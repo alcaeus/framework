@@ -67,7 +67,7 @@ trait CompilesEchos
      */
     protected function compileRawEchos($value)
     {
-        $pattern = sprintf('/(@)?%s\s*(.+?)\s*%s(\r?\n)?/s', $this->rawTags[0], $this->rawTags[1]);
+        $pattern = \sprintf('/(@)?%s\s*(.+?)\s*%s(\r?\n)?/s', $this->rawTags[0], $this->rawTags[1]);
 
         $callback = function ($matches) {
             $whitespace = empty($matches[3]) ? '' : $matches[3].$matches[3];
@@ -88,12 +88,12 @@ trait CompilesEchos
      */
     protected function compileRegularEchos($value)
     {
-        $pattern = sprintf('/(@)?%s\s*(.+?)\s*%s(\r?\n)?/s', $this->contentTags[0], $this->contentTags[1]);
+        $pattern = \sprintf('/(@)?%s\s*(.+?)\s*%s(\r?\n)?/s', $this->contentTags[0], $this->contentTags[1]);
 
         $callback = function ($matches) {
             $whitespace = empty($matches[3]) ? '' : $matches[3].$matches[3];
 
-            $wrapped = sprintf($this->echoFormat, $this->wrapInEchoHandler($matches[2]));
+            $wrapped = \sprintf($this->echoFormat, $this->wrapInEchoHandler($matches[2]));
 
             return $matches[1] ? substr($matches[0], 1) : "<?php echo {$wrapped}; ?>{$whitespace}";
         };
@@ -109,7 +109,7 @@ trait CompilesEchos
      */
     protected function compileEscapedEchos($value)
     {
-        $pattern = sprintf('/(@)?%s\s*(.+?)\s*%s(\r?\n)?/s', $this->escapedTags[0], $this->escapedTags[1]);
+        $pattern = \sprintf('/(@)?%s\s*(.+?)\s*%s(\r?\n)?/s', $this->escapedTags[0], $this->escapedTags[1]);
 
         $callback = function ($matches) {
             $whitespace = empty($matches[3]) ? '' : $matches[3].$matches[3];
@@ -158,12 +158,12 @@ trait CompilesEchos
      */
     public function applyEchoHandler($value)
     {
-        if (is_object($value) && isset($this->echoHandlers[$value::class])) {
-            return call_user_func($this->echoHandlers[$value::class], $value);
+        if (\is_object($value) && isset($this->echoHandlers[$value::class])) {
+            return \call_user_func($this->echoHandlers[$value::class], $value);
         }
 
         if (is_iterable($value) && isset($this->echoHandlers['iterable'])) {
-            return call_user_func($this->echoHandlers['iterable'], $value);
+            return \call_user_func($this->echoHandlers['iterable'], $value);
         }
 
         return $value;

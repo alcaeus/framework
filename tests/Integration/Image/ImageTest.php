@@ -227,7 +227,7 @@ class ImageTest extends TestCase
         $low = $image->toJpg()->quality(1)->toBytes();
         $high = $image->toJpg()->quality(100)->toBytes();
 
-        $this->assertLessThan(strlen($high), strlen($low));
+        $this->assertLessThan(\strlen($high), \strlen($low));
     }
 
     public function test_full_avatar_pipeline()
@@ -635,7 +635,7 @@ class ImageTest extends TestCase
         $default = $image->toBytes();
         $low = $image->quality(1)->toBytes();
 
-        $this->assertNotSame(strlen($default), strlen($low));
+        $this->assertNotSame(\strlen($default), \strlen($low));
     }
 
     public function test_request_image_returns_image_with_file()

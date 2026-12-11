@@ -37,7 +37,7 @@ class Bind
         string $concrete,
         string|array|UnitEnum $environments = ['*'],
     ) {
-        $environments = array_filter(is_array($environments) ? $environments : [$environments]);
+        $environments = array_filter(\is_array($environments) ? $environments : [$environments]);
 
         if ($environments === []) {
             throw new InvalidArgumentException('The environment property must be set and cannot be empty.');

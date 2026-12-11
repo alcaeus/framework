@@ -34,7 +34,7 @@ class NotIn implements Stringable
             $values = $values->toArray();
         }
 
-        $this->values = is_array($values) ? $values : func_get_args();
+        $this->values = \is_array($values) ? $values : \func_get_args();
     }
 
     /**

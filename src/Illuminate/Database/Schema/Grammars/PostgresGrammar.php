@@ -49,7 +49,7 @@ class PostgresGrammar extends Grammar
         $sql = parent::compileCreateDatabase($name);
 
         if ($charset = $this->connection->getConfig('charset')) {
-            $sql .= sprintf(' encoding %s', $this->wrapValue($charset));
+            $sql .= \sprintf(' encoding %s', $this->wrapValue($charset));
         }
 
         return $sql;
@@ -76,7 +76,7 @@ class PostgresGrammar extends Grammar
      */
     public function compileTableExists($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select exists (select 1 from pg_class c, pg_namespace n where '
             ."n.nspname = %s and c.relname = %s and c.relkind in ('r', 'p') and n.oid = c.relnamespace)",
             $schema ? $this->quoteString($schema) : 'current_schema()',
@@ -143,7 +143,7 @@ class PostgresGrammar extends Grammar
     protected function compileSchemaWhereClause($schema, $column)
     {
         return $column.(match (true) {
-            ! empty($schema) && is_array($schema) => ' in ('.$this->quoteString($schema).')',
+            ! empty($schema) && \is_array($schema) => ' in ('.$this->quoteString($schema).')',
             ! empty($schema) => ' = '.$this->quoteString($schema),
             default => " <> 'information_schema' and $column not like 'pg\_%'",
         });
@@ -160,7 +160,7 @@ class PostgresGrammar extends Grammar
     {
         $serverVersion = $this->connection->getServerVersion();
 
-        return sprintf(
+        return \sprintf(
             'select a.attname as name, t.typname as type_name, format_type(a.atttypid, a.atttypmod) as type, '
             .(version_compare($serverVersion, '9.1', '<')
                 ? 'null as collation, '
@@ -186,7 +186,7 @@ class PostgresGrammar extends Grammar
      */
     public function compileIndexes($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             "select ic.relname as name, string_agg(a.attname, ',' order by indseq.ord) as columns, "
             .'am.amname as "type", i.indisunique as "unique", i.indisprimary as "primary" '
             .'from pg_index i '
@@ -212,7 +212,7 @@ class PostgresGrammar extends Grammar
      */
     public function compileForeignKeys($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select c.conname as name, '
             ."string_agg(la.attname, ',' order by conseq.ord) as columns, "
             .'fn.nspname as foreign_schema, fc.relname as foreign_table, '
@@ -240,7 +240,7 @@ class PostgresGrammar extends Grammar
      */
     public function compileCreate(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('%s table %s (%s)',
+        return \sprintf('%s table %s (%s)',
             $blueprint->temporary ? 'create temporary' : 'create',
             $this->wrapTable($blueprint),
             implode(', ', $this->getColumns($blueprint))
@@ -254,7 +254,7 @@ class PostgresGrammar extends Grammar
      */
     public function compileAdd(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('alter table %s add column %s',
+        return \sprintf('alter table %s add column %s',
             $this->wrapTable($blueprint),
             $this->getColumn($blueprint, $command->column)
         );
@@ -269,7 +269,7 @@ class PostgresGrammar extends Grammar
     {
         if ($command->column->autoIncrement
             && $value = $command->column->get('startingValue', $command->column->get('from'))) {
-            return sprintf(
+            return \sprintf(
                 'select setval(pg_get_serial_sequence(%s, %s), %s, false)',
                 $this->quoteString($this->wrapTable($blueprint)),
                 $this->quoteString($command->column->name),
@@ -299,7 +299,7 @@ class PostgresGrammar extends Grammar
             }
         }
 
-        return sprintf('alter table %s %s',
+        return \sprintf('alter table %s %s',
             $this->wrapTable($blueprint),
             implode(', ', $this->prefixArray('alter column '.$this->wrap($column), $changes))
         );
@@ -326,12 +326,12 @@ class PostgresGrammar extends Grammar
     {
         $uniqueStatement = 'unique';
 
-        if (! is_null($command->nullsNotDistinct)) {
+        if (! \is_null($command->nullsNotDistinct)) {
             $uniqueStatement .= ' nulls '.($command->nullsNotDistinct ? 'not distinct' : 'distinct');
         }
 
         if ($command->online || $command->algorithm) {
-            $createIndexSql = sprintf('create unique index %s%s on %s%s (%s)',
+            $createIndexSql = \sprintf('create unique index %s%s on %s%s (%s)',
                 $command->online ? 'concurrently ' : '',
                 $this->wrap($command->index),
                 $this->wrapTable($blueprint),
@@ -339,13 +339,13 @@ class PostgresGrammar extends Grammar
                 $this->columnize($command->columns)
             );
 
-            $sql = sprintf('alter table %s add constraint %s unique using index %s',
+            $sql = \sprintf('alter table %s add constraint %s unique using index %s',
                 $this->wrapTable($blueprint),
                 $this->wrap($command->index),
                 $this->wrap($command->index)
             );
         } else {
-            $sql = sprintf(
+            $sql = \sprintf(
                 'alter table %s add constraint %s %s (%s)',
                 $this->wrapTable($blueprint),
                 $this->wrap($command->index),
@@ -354,11 +354,11 @@ class PostgresGrammar extends Grammar
             );
         }
 
-        if (! is_null($command->deferrable)) {
+        if (! \is_null($command->deferrable)) {
             $sql .= $command->deferrable ? ' deferrable' : ' not deferrable';
         }
 
-        if ($command->deferrable && ! is_null($command->initiallyImmediate)) {
+        if ($command->deferrable && ! \is_null($command->initiallyImmediate)) {
             $sql .= $command->initiallyImmediate ? ' initially immediate' : ' initially deferred';
         }
 
@@ -372,7 +372,7 @@ class PostgresGrammar extends Grammar
      */
     public function compileIndex(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('create index %s%s on %s%s (%s)',
+        return \sprintf('create index %s%s on %s%s (%s)',
             $command->online ? 'concurrently ' : '',
             $this->wrap($command->index),
             $this->wrapTable($blueprint),
@@ -396,7 +396,7 @@ class PostgresGrammar extends Grammar
             return "to_tsvector({$this->quoteString($language)}, {$this->wrap($column)})";
         }, $command->columns);
 
-        return sprintf('create index %s%s on %s using gin ((%s))',
+        return \sprintf('create index %s%s on %s using gin ((%s))',
             $command->online ? 'concurrently ' : '',
             $this->wrap($command->index),
             $this->wrapTable($blueprint),
@@ -413,7 +413,7 @@ class PostgresGrammar extends Grammar
     {
         $command->algorithm = 'gist';
 
-        if (! is_null($command->operatorClass)) {
+        if (! \is_null($command->operatorClass)) {
             return $this->compileIndexWithOperatorClass($blueprint, $command);
         }
 
@@ -439,7 +439,7 @@ class PostgresGrammar extends Grammar
     {
         $columns = $this->columnizeWithOperatorClass($command->columns, $command->operatorClass);
 
-        return sprintf('create index %s%s on %s%s (%s)',
+        return \sprintf('create index %s%s on %s%s (%s)',
             $command->online ? 'concurrently ' : '',
             $this->wrap($command->index),
             $this->wrapTable($blueprint),
@@ -470,15 +470,15 @@ class PostgresGrammar extends Grammar
     {
         $sql = parent::compileForeign($blueprint, $command);
 
-        if (! is_null($command->deferrable)) {
+        if (! \is_null($command->deferrable)) {
             $sql .= $command->deferrable ? ' deferrable' : ' not deferrable';
         }
 
-        if ($command->deferrable && ! is_null($command->initiallyImmediate)) {
+        if ($command->deferrable && ! \is_null($command->initiallyImmediate)) {
             $sql .= $command->initiallyImmediate ? ' initially immediate' : ' initially deferred';
         }
 
-        if (! is_null($command->notValid)) {
+        if (! \is_null($command->notValid)) {
             $sql .= ' not valid';
         }
 
@@ -657,7 +657,7 @@ class PostgresGrammar extends Grammar
      */
     public function compileRenameIndex(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('alter index %s rename to %s',
+        return \sprintf('alter index %s rename to %s',
             $this->wrapIndex($blueprint, $command->from),
             $this->wrap($command->to)
         );
@@ -705,11 +705,11 @@ class PostgresGrammar extends Grammar
      */
     public function compileComment(Blueprint $blueprint, Fluent $command)
     {
-        if (! is_null($comment = $command->column->comment) || $command->column->change) {
-            return sprintf('comment on column %s.%s is %s',
+        if (! \is_null($comment = $command->column->comment) || $command->column->change) {
+            return \sprintf('comment on column %s.%s is %s',
                 $this->wrapTable($blueprint),
                 $this->wrap($command->column->name),
-                is_null($comment) ? 'NULL' : "'".str_replace("'", "''", $comment)."'"
+                \is_null($comment) ? 'NULL' : "'".str_replace("'", "''", $comment)."'"
             );
         }
     }
@@ -721,7 +721,7 @@ class PostgresGrammar extends Grammar
      */
     public function compileTableComment(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('comment on table %s is %s',
+        return \sprintf('comment on table %s is %s',
             $this->wrapTable($blueprint),
             "'".str_replace("'", "''", $command->comment)."'"
         );
@@ -816,7 +816,7 @@ class PostgresGrammar extends Grammar
      */
     protected function typeInteger(Fluent $column)
     {
-        return $column->autoIncrement && is_null($column->generatedAs) && ! $column->change ? 'serial' : 'integer';
+        return $column->autoIncrement && \is_null($column->generatedAs) && ! $column->change ? 'serial' : 'integer';
     }
 
     /**
@@ -826,7 +826,7 @@ class PostgresGrammar extends Grammar
      */
     protected function typeBigInteger(Fluent $column)
     {
-        return $column->autoIncrement && is_null($column->generatedAs) && ! $column->change ? 'bigserial' : 'bigint';
+        return $column->autoIncrement && \is_null($column->generatedAs) && ! $column->change ? 'bigserial' : 'bigint';
     }
 
     /**
@@ -856,7 +856,7 @@ class PostgresGrammar extends Grammar
      */
     protected function typeSmallInteger(Fluent $column)
     {
-        return $column->autoIncrement && is_null($column->generatedAs) && ! $column->change ? 'smallserial' : 'smallint';
+        return $column->autoIncrement && \is_null($column->generatedAs) && ! $column->change ? 'smallserial' : 'smallint';
     }
 
     /**
@@ -920,7 +920,7 @@ class PostgresGrammar extends Grammar
      */
     protected function typeEnum(Fluent $column)
     {
-        return sprintf(
+        return \sprintf(
             'varchar(255) check ("%s" in (%s))',
             $column->name,
             $this->quoteString($column->allowed)
@@ -988,7 +988,7 @@ class PostgresGrammar extends Grammar
      */
     protected function typeTime(Fluent $column)
     {
-        return 'time'.(is_null($column->precision) ? '' : "($column->precision)").' without time zone';
+        return 'time'.(\is_null($column->precision) ? '' : "($column->precision)").' without time zone';
     }
 
     /**
@@ -998,7 +998,7 @@ class PostgresGrammar extends Grammar
      */
     protected function typeTimeTz(Fluent $column)
     {
-        return 'time'.(is_null($column->precision) ? '' : "($column->precision)").' with time zone';
+        return 'time'.(\is_null($column->precision) ? '' : "($column->precision)").' with time zone';
     }
 
     /**
@@ -1012,7 +1012,7 @@ class PostgresGrammar extends Grammar
             $column->default(new Expression('CURRENT_TIMESTAMP'));
         }
 
-        return 'timestamp'.(is_null($column->precision) ? '' : "($column->precision)").' without time zone';
+        return 'timestamp'.(\is_null($column->precision) ? '' : "($column->precision)").' without time zone';
     }
 
     /**
@@ -1026,7 +1026,7 @@ class PostgresGrammar extends Grammar
             $column->default(new Expression('CURRENT_TIMESTAMP'));
         }
 
-        return 'timestamp'.(is_null($column->precision) ? '' : "($column->precision)").' with time zone';
+        return 'timestamp'.(\is_null($column->precision) ? '' : "($column->precision)").' with time zone';
     }
 
     /**
@@ -1091,7 +1091,7 @@ class PostgresGrammar extends Grammar
     protected function typeGeometry(Fluent $column)
     {
         if ($column->subtype) {
-            return sprintf('geometry(%s%s)',
+            return \sprintf('geometry(%s%s)',
                 strtolower($column->subtype),
                 $column->srid ? ','.$column->srid : ''
             );
@@ -1108,7 +1108,7 @@ class PostgresGrammar extends Grammar
     protected function typeGeography(Fluent $column)
     {
         if ($column->subtype) {
-            return sprintf('geography(%s%s)',
+            return \sprintf('geography(%s%s)',
                 strtolower($column->subtype),
                 $column->srid ? ','.$column->srid : ''
             );
@@ -1146,7 +1146,7 @@ class PostgresGrammar extends Grammar
      */
     protected function modifyCollate(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->collation)) {
+        if (! \is_null($column->collation)) {
             return ' collate '.$this->wrapValue($column->collation);
         }
     }
@@ -1173,14 +1173,14 @@ class PostgresGrammar extends Grammar
     protected function modifyDefault(Blueprint $blueprint, Fluent $column)
     {
         if ($column->change) {
-            if (! $column->autoIncrement || ! is_null($column->generatedAs)) {
-                return is_null($column->default) ? 'drop default' : 'set default '.$this->getDefaultValue($column->default);
+            if (! $column->autoIncrement || ! \is_null($column->generatedAs)) {
+                return \is_null($column->default) ? 'drop default' : 'set default '.$this->getDefaultValue($column->default);
             }
 
             return null;
         }
 
-        if (! is_null($column->default)) {
+        if (! \is_null($column->default)) {
             return ' default '.$this->getDefaultValue($column->default);
         }
     }
@@ -1194,7 +1194,7 @@ class PostgresGrammar extends Grammar
     {
         if (! $column->change
             && ! $this->hasCommand($blueprint, 'primary')
-            && (in_array($column->type, $this->serials) || ($column->generatedAs !== null))
+            && (\in_array($column->type, $this->serials) || ($column->generatedAs !== null))
             && $column->autoIncrement) {
             return ' primary key';
         }
@@ -1210,8 +1210,8 @@ class PostgresGrammar extends Grammar
     protected function modifyVirtualAs(Blueprint $blueprint, Fluent $column)
     {
         if ($column->change) {
-            if (array_key_exists('virtualAs', $column->getAttributes())) {
-                return is_null($column->virtualAs)
+            if (\array_key_exists('virtualAs', $column->getAttributes())) {
+                return \is_null($column->virtualAs)
                     ? 'drop expression if exists'
                     : throw new LogicException('This database driver does not support modifying generated columns.');
             }
@@ -1219,7 +1219,7 @@ class PostgresGrammar extends Grammar
             return null;
         }
 
-        if (! is_null($column->virtualAs)) {
+        if (! \is_null($column->virtualAs)) {
             return " generated always as ({$this->getValue($column->virtualAs)}) virtual";
         }
     }
@@ -1234,8 +1234,8 @@ class PostgresGrammar extends Grammar
     protected function modifyStoredAs(Blueprint $blueprint, Fluent $column)
     {
         if ($column->change) {
-            if (array_key_exists('storedAs', $column->getAttributes())) {
-                return is_null($column->storedAs)
+            if (\array_key_exists('storedAs', $column->getAttributes())) {
+                return \is_null($column->storedAs)
                     ? 'drop expression if exists'
                     : throw new LogicException('This database driver does not support modifying generated columns.');
             }
@@ -1243,7 +1243,7 @@ class PostgresGrammar extends Grammar
             return null;
         }
 
-        if (! is_null($column->storedAs)) {
+        if (! \is_null($column->storedAs)) {
             return " generated always as ({$this->getValue($column->storedAs)}) stored";
         }
     }
@@ -1257,18 +1257,18 @@ class PostgresGrammar extends Grammar
     {
         $sql = null;
 
-        if (! is_null($column->generatedAs)) {
-            $sql = sprintf(
+        if (! \is_null($column->generatedAs)) {
+            $sql = \sprintf(
                 ' generated %s as identity%s',
                 $column->always ? 'always' : 'by default',
-                ! is_bool($column->generatedAs) && ! empty($column->generatedAs) ? " ({$column->generatedAs})" : ''
+                ! \is_bool($column->generatedAs) && ! empty($column->generatedAs) ? " ({$column->generatedAs})" : ''
             );
         }
 
         if ($column->change) {
-            $changes = $column->autoIncrement && is_null($sql) ? [] : ['drop identity if exists'];
+            $changes = $column->autoIncrement && \is_null($sql) ? [] : ['drop identity if exists'];
 
-            if (! is_null($sql)) {
+            if (! \is_null($sql)) {
                 $changes[] = 'add '.$sql;
             }
 

@@ -615,7 +615,7 @@ class FoundationApplicationTest extends TestCase
         try {
             $app = new Application();
             $app->abort(400, 'Bad request', ['X-FOO' => 'BAR']);
-            $this->fail(sprintf('abort must throw an %s.', HttpException::class));
+            $this->fail(\sprintf('abort must throw an %s.', HttpException::class));
         } catch (HttpException $exception) {
             $this->assertSame(['X-FOO' => 'BAR'], $exception->getHeaders());
         }

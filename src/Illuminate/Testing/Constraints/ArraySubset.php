@@ -110,7 +110,7 @@ class ArraySubset extends Constraint
      */
     protected function toArray(iterable $other): array
     {
-        if (is_array($other)) {
+        if (\is_array($other)) {
             return $other;
         }
 

@@ -109,7 +109,7 @@ class AblyBroadcaster extends Broadcaster
     {
         return hash_hmac(
             'sha256',
-            sprintf('%s:%s%s', $socketId, $channelName, $userData ? ':'.json_encode($userData) : ''),
+            \sprintf('%s:%s%s', $socketId, $channelName, $userData ? ':'.json_encode($userData) : ''),
             $this->getPrivateToken(),
         );
     }
@@ -132,7 +132,7 @@ class AblyBroadcaster extends Broadcaster
             }
         } catch (AblyException $e) {
             throw new BroadcastException(
-                sprintf('Ably error: %s', $e->getMessage())
+                \sprintf('Ably error: %s', $e->getMessage())
             );
         }
     }

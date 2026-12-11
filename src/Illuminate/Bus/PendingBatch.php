@@ -104,7 +104,7 @@ class PendingBatch
             if (! (static::$batchableClasses[$job::class] ?? false) && ! isset(class_uses_recursive($job)[Batchable::class])) {
                 static::$batchableClasses[$job::class] = false;
 
-                throw new RuntimeException(sprintf('Attempted to batch job [%s], but it does not use the Batchable trait.', $job::class));
+                throw new RuntimeException(\sprintf('Attempted to batch job [%s], but it does not use the Batchable trait.', $job::class));
             }
 
             static::$batchableClasses[$job::class] = true;
@@ -236,11 +236,11 @@ class PendingBatch
      */
     public function allowFailures($param = true)
     {
-        if (! is_bool($param)) {
+        if (! \is_bool($param)) {
             $param = Arr::wrap($param);
 
             foreach ($param as $callback) {
-                if (is_callable($callback)) {
+                if (\is_callable($callback)) {
                     $this->registerCallback('failure', $callback);
                 }
             }
@@ -460,7 +460,7 @@ class PendingBatch
             try {
                 return $handler($batch);
             } catch (Throwable $e) {
-                if (function_exists('report')) {
+                if (\function_exists('report')) {
                     report($e);
                 }
             }

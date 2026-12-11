@@ -277,7 +277,7 @@ class Command extends SymfonyCommand
     {
         if ($this instanceof Isolatable && $this->option('isolated') !== false &&
             ! $this->commandIsolationMutex()->create($this)) {
-            $this->comment(sprintf(
+            $this->comment(\sprintf(
                 'The [%s] command is already running.', $this->getName()
             ));
 
@@ -321,7 +321,7 @@ class Command extends SymfonyCommand
      */
     protected function resolveCommand($command)
     {
-        if (is_string($command)) {
+        if (\is_string($command)) {
             if (! class_exists($command)) {
                 return $this->getApplication()->find($command);
             }
@@ -351,7 +351,7 @@ class Command extends SymfonyCommand
     {
         $exception ??= 'Command failed manually.';
 
-        if (is_string($exception)) {
+        if (\is_string($exception)) {
             $exception = new ManuallyFailedException($exception);
         }
 

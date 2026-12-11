@@ -51,7 +51,7 @@ class BladeTest extends TestCase
         // The PHP_MAXPATHLEN restriction is only active, if
         // open_basedir is set and active. Otherwise, the check
         // for the PHP_MAXPATHLEN is not active.
-        if (ini_get('open_basedir') === '' && phpunit_version_compare('12.1.0', '<')) {
+        if (\ini_get('open_basedir') === '' && phpunit_version_compare('12.1.0', '<')) {
             $openBaseDir = explode(DIRECTORY_SEPARATOR, __DIR__)[0].DIRECTORY_SEPARATOR.PATH_SEPARATOR.sys_get_temp_dir();
             $iniSet = ini_set(
                 'open_basedir',

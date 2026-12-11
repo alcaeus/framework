@@ -67,7 +67,7 @@ class Hub implements HubContract
             throw new InvalidArgumentException("Pipeline [{$pipeline}] is not defined.");
         }
 
-        return call_user_func(
+        return \call_user_func(
             $this->pipelines[$pipeline], new Pipeline($this->container), $object
         );
     }

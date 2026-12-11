@@ -29,7 +29,7 @@ class Onceable
      */
     public static function tryFromTrace(array $trace, callable $callable)
     {
-        if (! is_null($hash = static::hashFromTrace($trace, $callable))) {
+        if (! \is_null($hash = static::hashFromTrace($trace, $callable))) {
             $object = static::objectFromTrace($trace);
 
             return new static($hash, $object, $callable);
@@ -50,7 +50,7 @@ class Onceable
         $objects = [];
 
         foreach ((new ReflectionClosure($this->callable))->getClosureUsedVariables() as $argument) {
-            if (is_object($argument) && ! $argument instanceof HasOnceHash) {
+            if (\is_object($argument) && ! $argument instanceof HasOnceHash) {
                 $objects[] = $argument;
             }
         }
@@ -87,7 +87,7 @@ class Onceable
                     return $argument->onceHash();
                 }
 
-                if (is_object($argument)) {
+                if (\is_object($argument)) {
                     return spl_object_id($argument);
                 }
 
@@ -100,7 +100,7 @@ class Onceable
 
         $class ??= $trace[1]['class'] ?? null;
 
-        return hash('xxh128', sprintf(
+        return hash('xxh128', \sprintf(
             '%s@%s%s:%s (%s)',
             $trace[0]['file'],
             $class ? $class.'@' : '',

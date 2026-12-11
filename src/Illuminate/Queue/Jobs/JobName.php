@@ -42,7 +42,7 @@ class JobName
      */
     public static function resolveClassName($name, $payload)
     {
-        if (is_string($payload['data']['commandName'] ?? null)) {
+        if (\is_string($payload['data']['commandName'] ?? null)) {
             return $payload['data']['commandName'];
         }
 

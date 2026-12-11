@@ -169,7 +169,7 @@ class QueueFake extends QueueManager implements Fake, Queue
 
         PHPUnit::assertSame(
             $times, $count,
-            sprintf(
+            \sprintf(
                 "The expected [{$job}] job was pushed {$count} %s instead of {$times} %s.",
                 Str::plural('time', $count),
                 Str::plural('time', $times)
@@ -211,7 +211,7 @@ class QueueFake extends QueueManager implements Fake, Queue
                 return false;
             }
 
-            return $callback ? $callback(...func_get_args()) : true;
+            return $callback ? $callback(...\func_get_args()) : true;
         });
     }
 
@@ -287,7 +287,7 @@ class QueueFake extends QueueManager implements Fake, Queue
     {
         $matching = $this->pushed($job, $callback)->contains(function ($pushedJob) use ($expectedChain): bool {
             return (new Collection($pushedJob->chained))->map(function ($job) {
-                return get_class(unserialize($job));
+                return \get_class(unserialize($job));
             })->all() === $expectedChain;
         });
 
@@ -326,7 +326,7 @@ class QueueFake extends QueueManager implements Fake, Queue
      */
     protected function isChainOfObjects($chain)
     {
-        return (new Collection($chain))->doesntContain(fn ($job): bool => ! is_object($job));
+        return (new Collection($chain))->doesntContain(fn ($job): bool => ! \is_object($job));
     }
 
     /**
@@ -608,7 +608,7 @@ class QueueFake extends QueueManager implements Fake, Queue
             ->map(fn ($data): InspectedJob => new InspectedJob(
                 uuid: $data['uuid'] ?? null,
                 queue: $data['queue'],
-                name: is_object($data['job'])
+                name: \is_object($data['job'])
                     ? (method_exists($data['job'], 'displayName') ? $data['job']->displayName() : $data['job']::class)
                     : $data['job'],
                 attempts: 0,
@@ -654,7 +654,7 @@ class QueueFake extends QueueManager implements Fake, Queue
         $queue = enum_value($queue);
 
         foreach ($this->beforePushingCallbacks as $callback) {
-            call_user_func($callback, $job, $data, $queue);
+            \call_user_func($callback, $job, $data, $queue);
         }
 
         if ($this->shouldFakeJob($job)) {
@@ -662,7 +662,7 @@ class QueueFake extends QueueManager implements Fake, Queue
                 $job = CallQueuedClosure::create($job);
             }
 
-            $this->jobs[is_object($job) ? $job::class : $job][] = [
+            $this->jobs[\is_object($job) ? $job::class : $job][] = [
                 'uuid' => (string) Str::uuid(),
                 'job' => $this->serializeAndRestore ? $this->serializeAndRestoreJob($job) : $job,
                 'queue' => $queue,
@@ -675,13 +675,13 @@ class QueueFake extends QueueManager implements Fake, Queue
                 $this->uniqueJobs[] = $job;
             }
         } else {
-            is_object($job) && isset($job->connection)
+            \is_object($job) && isset($job->connection)
                 ? $this->queue->connection($job->connection)->push($job, $data, $queue)
                 : $this->queue->push($job, $data, $queue);
         }
 
         foreach ($this->afterPushingCallbacks as $callback) {
-            call_user_func($callback, $job, $data, $queue);
+            \call_user_func($callback, $job, $data, $queue);
         }
     }
 
@@ -753,7 +753,7 @@ class QueueFake extends QueueManager implements Fake, Queue
     public function later($delay, $job, $data = '', $queue = null)
     {
         if ($this->shouldFakeJob($job)) {
-            $this->delayed[is_object($job) ? $job::class : $job][] = [
+            $this->delayed[\is_object($job) ? $job::class : $job][] = [
                 'uuid' => (string) Str::uuid(),
                 'job' => $job,
                 'queue' => enum_value($queue),
@@ -806,7 +806,7 @@ class QueueFake extends QueueManager implements Fake, Queue
             $job = CallQueuedClosure::create($job);
         }
 
-        $this->reserved[is_object($job) ? $job::class : $job][] = [
+        $this->reserved[\is_object($job) ? $job::class : $job][] = [
             'uuid' => (string) Str::uuid(),
             'job' => $this->serializeAndRestore ? $this->serializeAndRestoreJob($job) : $job,
             'queue' => $queue,
@@ -836,7 +836,7 @@ class QueueFake extends QueueManager implements Fake, Queue
     public function bulk($jobs, $data = '', $queue = null)
     {
         foreach ($jobs as $job) {
-            $delay = is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
+            $delay = \is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
 
             if (isset($delay)) {
                 $this->later($delay, $job, $data, $queue);
@@ -975,7 +975,7 @@ class QueueFake extends QueueManager implements Fake, Queue
      */
     public function __call($method, $parameters)
     {
-        throw new BadMethodCallException(sprintf(
+        throw new BadMethodCallException(\sprintf(
             'Call to undefined method %s::%s()', static::class, $method
         ));
     }

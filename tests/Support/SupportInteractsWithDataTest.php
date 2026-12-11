@@ -190,7 +190,7 @@ class SupportInteractsWithDataTest extends TestCase
 
                 $results = [];
 
-                foreach (is_array($keys) ? $keys : func_get_args() as $key) {
+                foreach (\is_array($keys) ? $keys : \func_get_args() as $key) {
                     data_set($results, $key, data_get($this->attributes, $key));
                 }
 

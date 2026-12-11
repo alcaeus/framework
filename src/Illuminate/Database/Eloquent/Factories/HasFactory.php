@@ -22,7 +22,7 @@ trait HasFactory
 
         return $factory
             ->count(is_numeric($count) ? $count : null)
-            ->state(is_callable($count) || is_array($count) ? $count : $state);
+            ->state(\is_callable($count) || \is_array($count) ? $count : $state);
     }
 
     /**

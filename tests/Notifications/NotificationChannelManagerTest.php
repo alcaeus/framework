@@ -481,7 +481,7 @@ class NotificationChannelManagerTest extends TestCase
         $this->assertCount(2, $jobs);
         $jobs->each(fn ($job) => $this->assertEquals(
             $job->notification->deduplicatorResults[$job->channels[0]],
-            call_user_func($job->deduplicator, '', null)
+            \call_user_func($job->deduplicator, '', null)
         ));
     }
 

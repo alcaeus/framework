@@ -91,7 +91,7 @@ class QueryException extends PDOException
             } else {
                 $host = $this->connectionDetails['host'] ?? '';
 
-                $segments[] = 'Host: '.(is_array($host) ? implode(', ', $host) : $host);
+                $segments[] = 'Host: '.(\is_array($host) ? implode(', ', $host) : $host);
                 $segments[] = 'Port: '.($this->connectionDetails['port'] ?? '');
             }
         }

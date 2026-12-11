@@ -46,7 +46,7 @@ class BroadcastNotificationCreated implements ShouldBroadcast
             return $channels;
         }
 
-        if (is_string($channels = $this->channelName())) {
+        if (\is_string($channels = $this->channelName())) {
             return [new PrivateChannel($channels)];
         }
 

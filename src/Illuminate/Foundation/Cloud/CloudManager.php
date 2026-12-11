@@ -52,6 +52,6 @@ class CloudManager
      */
     public function isManagedQueue(string $queue): bool
     {
-        return $this->usesManagedQueues() && in_array($queue, $this->queue()->managedQueues(), true);
+        return $this->usesManagedQueues() && \in_array($queue, $this->queue()->managedQueues(), true);
     }
 }

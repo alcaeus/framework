@@ -221,7 +221,7 @@ class Schedule
         $queue = enum_value($queue);
         $connection = enum_value($connection);
 
-        if (! is_string($job)) {
+        if (! \is_string($job)) {
             $jobName = method_exists($job, 'displayName')
                 ? $job->displayName()
                 : $job::class;
@@ -229,7 +229,7 @@ class Schedule
 
         $this->events[] = $event = new CallbackEvent(
             $this->eventMutex, function () use ($job, $queue, $connection): void {
-                $job = is_string($job) ? Container::getInstance()->make($job) : $job;
+                $job = \is_string($job) ? Container::getInstance()->make($job) : $job;
 
                 if ($job instanceof ShouldQueue) {
                     $this->dispatchToQueue($job, $queue ?? $job->queue, $connection ?? $job->connection);
@@ -393,7 +393,7 @@ class Schedule
     protected function compileParameters(array $parameters)
     {
         return (new Collection($parameters))->map(function ($value, $key) {
-            if (is_array($value)) {
+            if (\is_array($value)) {
                 return $this->compileArrayInput($key, $value);
             }
 
@@ -461,7 +461,7 @@ class Schedule
     {
         if (static::$alwaysOnOneServer) {
             foreach ($this->events as $event) {
-                if ($event instanceof CallbackEvent && is_null($event->description)) {
+                if ($event instanceof CallbackEvent && \is_null($event->description)) {
                     continue;
                 }
 
@@ -522,7 +522,7 @@ class Schedule
             } catch (BindingResolutionException $e) {
                 throw new RuntimeException(
                     'Unable to resolve the dispatcher from the service container. Please bind it or install the illuminate/bus package.',
-                    is_int($e->getCode()) ? $e->getCode() : 0, $e
+                    \is_int($e->getCode()) ? $e->getCode() : 0, $e
                 );
             }
         }
@@ -590,7 +590,7 @@ class Schedule
         Container::getInstance()->make(EventDispatcher::class)->listen(
             [ScheduledTaskFinished::class, ScheduledTaskFailed::class],
             function ($event) use ($threshold, $handler): void {
-                if (! is_null($event->runtime) && $event->runtime > $threshold) {
+                if (! \is_null($event->runtime) && $event->runtime > $threshold) {
                     $handler($event->task, $event->runtime);
                 }
             }
@@ -613,14 +613,14 @@ class Schedule
         }
 
         if (method_exists(PendingEventAttributes::class, $method)
-            || in_array($method, PendingEventAttributes::DEFERRED_EVENT_METHODS, true)
+            || \in_array($method, PendingEventAttributes::DEFERRED_EVENT_METHODS, true)
             || Event::hasMacro($method)) {
             $this->attributes ??= $this->groupStack ? clone array_last($this->groupStack) : new PendingEventAttributes($this);
 
             return $this->attributes->$method(...$parameters);
         }
 
-        throw new BadMethodCallException(sprintf(
+        throw new BadMethodCallException(\sprintf(
             'Method %s::%s does not exist.', static::class, $method
         ));
     }

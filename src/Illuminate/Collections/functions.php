@@ -2,7 +2,7 @@
 
 namespace Illuminate\Support;
 
-if (! function_exists('Illuminate\Support\enum_value')) {
+if (! \function_exists('Illuminate\Support\enum_value')) {
     /**
      * Return a scalar value for the given value that might be an enum.
      *

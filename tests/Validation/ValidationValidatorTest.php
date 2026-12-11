@@ -888,7 +888,7 @@ class ValidationValidatorTest extends TestCase
 
         $v = new Validator($trans, ['framework' => 3], ['framework' => 'framework_php']);
         $v->addExtension('framework_php', function ($attribute, $value, $parameters, $validator): bool {
-            return in_array($value, [1, 2]);
+            return \in_array($value, [1, 2]);
         });
         $v->addCustomValues(['framework' => $frameworks]);
 
@@ -7285,7 +7285,7 @@ class ValidationValidatorTest extends TestCase
         $trans = $this->getIlluminateArrayTranslator();
         $v = new Validator($trans, ['foo' => [['name' => 'first', 'title' => null]]], []);
         $v->sometimes('foo.*.name', 'Required|String', function ($i): bool {
-            return is_null($i['foo'][0]['title']);
+            return \is_null($i['foo'][0]['title']);
         });
         $this->assertEquals(['foo.0.name' => ['Required', 'String']], $v->getRules());
     }
@@ -8860,7 +8860,7 @@ class ValidationValidatorTest extends TestCase
                 {
                     public function passes($attribute, $value)
                     {
-                        return in_array($value, ['AK', 'HI']);
+                        return \in_array($value, ['AK', 'HI']);
                     }
 
                     public function message()
@@ -9642,7 +9642,7 @@ class ValidationValidatorTest extends TestCase
         $passes = $validator->passes();
 
         if (! $passes) {
-            $message = sprintf("Validation unexpectedly failed:\nRules: %s\nData: %s\nValidation error: %s",
+            $message = \sprintf("Validation unexpectedly failed:\nRules: %s\nData: %s\nValidation error: %s",
                 json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
                 json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
                 json_encode($validator->messages()->toArray(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
@@ -9755,7 +9755,7 @@ class ValidationValidatorTest extends TestCase
         $fails = $validator->fails();
 
         if (! $fails) {
-            $message = sprintf("Validation unexpectedly passed:\nRules: %s\nData: %s",
+            $message = \sprintf("Validation unexpectedly passed:\nRules: %s\nData: %s",
                 json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
                 json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
             );
@@ -9795,7 +9795,7 @@ class ValidationValidatorTest extends TestCase
         $passes = $validator->passes();
 
         if (! $passes) {
-            $message = sprintf("Validation unexpectedly failed:\nRules: %s\nData: %s\nValidation error: %s",
+            $message = \sprintf("Validation unexpectedly failed:\nRules: %s\nData: %s\nValidation error: %s",
                 json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
                 json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
                 json_encode($validator->messages()->toArray(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
@@ -10533,7 +10533,7 @@ class ValidationValidatorTest extends TestCase
         $withinRange = true;
 
         $validator->ensureExponentWithinAllowedRangeUsing(function () use (&$scale, &$attribute, &$value, &$withinRange) {
-            [$scale, $attribute, $value] = func_get_args();
+            [$scale, $attribute, $value] = \func_get_args();
 
             return $withinRange;
         });

@@ -22,7 +22,7 @@ class FakeSqsJobWithMessageGroup implements ShouldQueue
     public function messageGroup(): string
     {
         return static::$messageGroupFactory
-            ? (string) call_user_func(static::$messageGroupFactory)
+            ? (string) \call_user_func(static::$messageGroupFactory)
             : 'group-1';
     }
 

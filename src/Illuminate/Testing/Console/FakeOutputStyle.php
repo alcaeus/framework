@@ -93,7 +93,7 @@ class FakeOutputStyle extends OutputStyle
             return $this->failure;
         }
 
-        if (count($this->questions)) {
+        if (\count($this->questions)) {
             return 'Question "'.reset($this->questions)[0].'" was not asked.';
         }
 

@@ -273,7 +273,7 @@ class Vite implements Htmlable
      */
     public function useScriptTagAttributes($attributes)
     {
-        if (! is_callable($attributes)) {
+        if (! \is_callable($attributes)) {
             $attributes = fn () => $attributes;
         }
 
@@ -290,7 +290,7 @@ class Vite implements Htmlable
      */
     public function useStyleTagAttributes($attributes)
     {
-        if (! is_callable($attributes)) {
+        if (! \is_callable($attributes)) {
             $attributes = fn () => $attributes;
         }
 
@@ -307,7 +307,7 @@ class Vite implements Htmlable
      */
     public function usePreloadTagAttributes($attributes)
     {
-        if (! is_callable($attributes)) {
+        if (! \is_callable($attributes)) {
             $attributes = fn () => $attributes;
         }
 
@@ -512,9 +512,9 @@ class Vite implements Htmlable
                         'fetchpriority' => 'low',
                         'href' => $url,
                     ]))->reject(
-                        fn ($value) => in_array($value, [null, false], true)
+                        fn ($value) => \in_array($value, [null, false], true)
                     )->mapWithKeys(fn ($value, $key): array => [
-                        $key = (is_int($key) ? $value : $key) => $value === true ? $key : $value,
+                        $key = (\is_int($key) ? $value : $key) => $value === true ? $key : $value,
                     ])->all();
                 })
                 ->reject(fn ($attributes): bool => isset($this->preloadedAssets[$attributes['href']])))
@@ -601,7 +601,7 @@ class Vite implements Htmlable
         if (
             $this->nonce === null
             && $this->integrityKey !== false
-            && ! array_key_exists($this->integrityKey, $chunk ?? [])
+            && ! \array_key_exists($this->integrityKey, $chunk ?? [])
             && $this->scriptTagAttributesResolvers === []
             && $this->styleTagAttributesResolvers === []) {
             return $this->makeTag($url);
@@ -827,9 +827,9 @@ class Vite implements Htmlable
     protected function parseAttributes($attributes)
     {
         return (new Collection($attributes))
-            ->reject(fn ($value, $key) => in_array($value, [false, null], true))
+            ->reject(fn ($value, $key) => \in_array($value, [false, null], true))
             ->flatMap(fn ($value, $key): array => $value === true ? [$key] : [$key => $value])
-            ->map(fn ($value, $key) => is_int($key) ? $value : $key.'="'.$value.'"')
+            ->map(fn ($value, $key) => \is_int($key) ? $value : $key.'="'.$value.'"')
             ->values()
             ->all();
     }
@@ -850,7 +850,7 @@ class Vite implements Htmlable
         ]);
 
         return new HtmlString(
-            sprintf(
+            \sprintf(
                 <<<'HTML'
                 <script type="module" %s>
                     import RefreshRuntime from '%s'
@@ -1111,13 +1111,13 @@ class Vite implements Htmlable
         $preloads = $manifest['preloads'] ?? [];
 
         if ($aliases !== null) {
-            $aliases = is_string($aliases)
+            $aliases = \is_string($aliases)
                 ? [$aliases]
                 : $aliases;
 
             $fonts->ensureValidFamilies($aliases, $manifest);
 
-            $preloads = array_filter($preloads, fn ($preload) => in_array($preload['alias'] ?? null, $aliases, true));
+            $preloads = array_filter($preloads, fn ($preload) => \in_array($preload['alias'] ?? null, $aliases, true));
         }
 
         $fonts->ensureValidPreloads($preloads, $isHot);

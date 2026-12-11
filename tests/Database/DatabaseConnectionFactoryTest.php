@@ -302,11 +302,11 @@ class DatabaseConnectionFactoryTest extends TestCase
             ],
         ];
 
-        if (! is_null($baseOption)) {
+        if (! \is_null($baseOption)) {
             $config['options'][PDO::ATTR_EMULATE_PREPARES] = $baseOption;
         }
 
-        if (! is_null($directOption)) {
+        if (! \is_null($directOption)) {
             $config['direct']['options'][PDO::ATTR_EMULATE_PREPARES] = $directOption;
         }
 

@@ -138,7 +138,7 @@ class MailMessage extends SimpleMessage implements Renderable
     public function text($textView, array $data = [])
     {
         return $this->view([
-            'html' => is_array($this->view) ? ($this->view['html'] ?? null) : $this->view,
+            'html' => \is_array($this->view) ? ($this->view['html'] ?? null) : $this->view,
             'text' => $textView,
         ], $data);
     }
@@ -283,7 +283,7 @@ class MailMessage extends SimpleMessage implements Renderable
     public function attachMany($files)
     {
         foreach ($files as $file => $options) {
-            if (is_int($file)) {
+            if (\is_int($file)) {
                 $this->attach($options);
             } else {
                 $this->attach($file, $options);
@@ -331,7 +331,7 @@ class MailMessage extends SimpleMessage implements Renderable
     {
         $attachment = Attachment::fromStorageDisk($disk, $path);
 
-        if (! is_null($name)) {
+        if (! \is_null($name)) {
             $attachment->as($name);
         }
 

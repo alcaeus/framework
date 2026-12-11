@@ -50,7 +50,7 @@ class ConcurrencyLimiter
             Sleep::usleep($sleep * 1000);
         }
 
-        if (is_callable($callback)) {
+        if (\is_callable($callback)) {
             try {
                 return tap($callback(), function () use ($slot): void {
                     $this->release($slot);

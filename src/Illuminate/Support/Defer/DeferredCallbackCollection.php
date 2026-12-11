@@ -107,7 +107,7 @@ class DeferredCallbackCollection implements ArrayAccess, Countable
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
-        if (is_null($offset)) {
+        if (\is_null($offset)) {
             $this->callbacks[] = $value;
         } else {
             $this->callbacks[$offset] = $value;
@@ -131,6 +131,6 @@ class DeferredCallbackCollection implements ArrayAccess, Countable
     {
         $this->forgetDuplicates();
 
-        return count($this->callbacks);
+        return \count($this->callbacks);
     }
 }

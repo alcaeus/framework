@@ -106,7 +106,7 @@ class Repository implements ArrayAccess, CacheContract
      */
     public function has($key): bool
     {
-        return ! is_null($this->get($key));
+        return ! \is_null($this->get($key));
     }
 
     /**
@@ -128,7 +128,7 @@ class Repository implements ArrayAccess, CacheContract
      */
     public function get($key, $default = null): mixed
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             return $this->many($key);
         }
 
@@ -141,7 +141,7 @@ class Repository implements ArrayAccess, CacheContract
         // If we could not find the cache value, we will fire the missed event and get
         // the default value for this cache value. This default could be a callback
         // so we will execute the value function which will resolve it if needed.
-        if (is_null($value)) {
+        if (\is_null($value)) {
             $this->event(new CacheMissed($this->getName(), $key));
 
             $value = value($default);
@@ -166,7 +166,7 @@ class Repository implements ArrayAccess, CacheContract
         $this->event(new RetrievingManyKeys($this->getName(), $keys));
 
         $values = $this->store->many((new Collection($keys))
-            ->map(fn ($value, $key) => is_string($key) ? $key : enum_value($value))
+            ->map(fn ($value, $key) => \is_string($key) ? $key : enum_value($value))
             ->values()
             ->all()
         );
@@ -203,7 +203,7 @@ class Repository implements ArrayAccess, CacheContract
         // If we could not find the cache value, we will fire the missed event and get
         // the default value for this cache value. This default could be a callback
         // so we will execute the value function which will resolve it if needed.
-        if (is_null($value)) {
+        if (\is_null($value)) {
             $this->event(new CacheMissed($this->getName(), $key));
 
             return (isset($keys[$key]) && ! array_is_list($keys)) ? value($keys[$key]) : null;
@@ -247,9 +247,9 @@ class Repository implements ArrayAccess, CacheContract
 
         $value = $this->get($key, $default);
 
-        if (! is_string($value)) {
+        if (! \is_string($value)) {
             throw new InvalidArgumentException(
-                sprintf('Cache value for key [%s] must be a string, %s given.', $key, gettype($value))
+                \sprintf('Cache value for key [%s] must be a string, %s given.', $key, \gettype($value))
             );
         }
 
@@ -270,7 +270,7 @@ class Repository implements ArrayAccess, CacheContract
 
         $value = $this->get($key, $default);
 
-        if (is_int($value)) {
+        if (\is_int($value)) {
             return $value;
         }
 
@@ -279,7 +279,7 @@ class Repository implements ArrayAccess, CacheContract
         }
 
         throw new InvalidArgumentException(
-            sprintf('Cache value for key [%s] must be an integer, %s given.', $key, gettype($value))
+            \sprintf('Cache value for key [%s] must be an integer, %s given.', $key, \gettype($value))
         );
     }
 
@@ -297,7 +297,7 @@ class Repository implements ArrayAccess, CacheContract
 
         $value = $this->get($key, $default);
 
-        if (is_float($value)) {
+        if (\is_float($value)) {
             return $value;
         }
 
@@ -306,7 +306,7 @@ class Repository implements ArrayAccess, CacheContract
         }
 
         throw new InvalidArgumentException(
-            sprintf('Cache value for key [%s] must be a float, %s given.', $key, gettype($value))
+            \sprintf('Cache value for key [%s] must be a float, %s given.', $key, \gettype($value))
         );
     }
 
@@ -324,9 +324,9 @@ class Repository implements ArrayAccess, CacheContract
 
         $value = $this->get($key, $default);
 
-        if (! is_bool($value)) {
+        if (! \is_bool($value)) {
             throw new InvalidArgumentException(
-                sprintf('Cache value for key [%s] must be a boolean, %s given.', $key, gettype($value))
+                \sprintf('Cache value for key [%s] must be a boolean, %s given.', $key, \gettype($value))
             );
         }
 
@@ -348,9 +348,9 @@ class Repository implements ArrayAccess, CacheContract
 
         $value = $this->get($key, $default);
 
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             throw new InvalidArgumentException(
-                sprintf('Cache value for key [%s] must be an array, %s given.', $key, gettype($value))
+                \sprintf('Cache value for key [%s] must be an array, %s given.', $key, \gettype($value))
             );
         }
 
@@ -367,7 +367,7 @@ class Repository implements ArrayAccess, CacheContract
      */
     public function put($key, $value, $ttl = null)
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             return $this->putMany($key, $value);
         }
 
@@ -448,7 +448,7 @@ class Repository implements ArrayAccess, CacheContract
      */
     protected function putManyForever(array $values)
     {
-        if (count($values) > 1 && method_exists($this->store, 'foreverMany') && $this->usesOwnMethod('forever')) {
+        if (\count($values) > 1 && method_exists($this->store, 'foreverMany') && $this->usesOwnMethod('forever')) {
             $itemKeys = [];
 
             foreach ($values as $key => $value) {
@@ -467,7 +467,7 @@ class Repository implements ArrayAccess, CacheContract
                 }
             }
 
-            return ! in_array(false, $results, true);
+            return ! \in_array(false, $results, true);
         }
 
         $result = true;
@@ -486,7 +486,7 @@ class Repository implements ArrayAccess, CacheContract
      */
     public function setMultiple($values, $ttl = null): bool
     {
-        return $this->putMany(is_array($values) ? $values : iterator_to_array($values), $ttl);
+        return $this->putMany(\is_array($values) ? $values : iterator_to_array($values), $ttl);
     }
 
     /**
@@ -523,7 +523,7 @@ class Repository implements ArrayAccess, CacheContract
         // If the value did not exist in the cache, we will put the value in the cache
         // so it exists for subsequent requests. Then, we will return true so it is
         // easy to know if the value gets added. Otherwise, we will return false.
-        if (is_null($this->get($key))) {
+        if (\is_null($this->get($key))) {
             return $this->put($key, $value, $seconds);
         }
 
@@ -610,7 +610,7 @@ class Repository implements ArrayAccess, CacheContract
         // If the item exists in the cache we will just return this immediately and if
         // not we will execute the given Closure and cache the result of that for a
         // given number of seconds so it's available for all subsequent requests.
-        if (! is_null($value)) {
+        if (! \is_null($value)) {
             return [$value, true];
         }
 
@@ -651,7 +651,7 @@ class Repository implements ArrayAccess, CacheContract
         // If the item exists in the cache we will just return this immediately
         // and if not we will execute the given Closure and cache the result
         // of that forever so it is available for all subsequent requests.
-        if (! is_null($value)) {
+        if (! \is_null($value)) {
             return $value;
         }
 
@@ -681,7 +681,7 @@ class Repository implements ArrayAccess, CacheContract
             self::FLEXIBLE_CREATED_KEY_PREFIX.$key => $created,
         ] = $this->many([$key, self::FLEXIBLE_CREATED_KEY_PREFIX.$key]);
 
-        if (in_array(null, [$value, $created], true)) {
+        if (\in_array(null, [$value, $created], true)) {
             return tap(value($callback), fn ($value) => $this->putMany([
                 $key => $value,
                 self::FLEXIBLE_CREATED_KEY_PREFIX.$key => Carbon::now()->getTimestamp(),
@@ -819,7 +819,7 @@ class Repository implements ArrayAccess, CacheContract
     {
         if (method_exists($this->store, 'forgetManyKeys') && $this->usesOwnMethod('forget')) {
             // A generator may repeat its keys, so they must not be preserved...
-            $keys = array_map(enum_value(...), is_array($keys) ? array_values($keys) : iterator_to_array($keys, false));
+            $keys = array_map(enum_value(...), \is_array($keys) ? array_values($keys) : iterator_to_array($keys, false));
 
             foreach ($keys as $key) {
                 $this->event(new ForgettingKey($this->getName(), $key));
@@ -835,7 +835,7 @@ class Repository implements ArrayAccess, CacheContract
                 }
             }
 
-            return ! in_array(false, $results, true);
+            return ! \in_array(false, $results, true);
         }
 
         $result = true;
@@ -907,11 +907,11 @@ class Repository implements ArrayAccess, CacheContract
             throw new BadMethodCallException('This cache store does not support tagging.');
         }
 
-        $cache = $this->store->tags(is_array($names) ? $names : func_get_args());
+        $cache = $this->store->tags(\is_array($names) ? $names : \func_get_args());
 
         $cache->config = $this->config;
 
-        if (! is_null($this->events)) {
+        if (! \is_null($this->events)) {
             $cache->setEventDispatcher($this->events);
         }
 

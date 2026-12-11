@@ -189,7 +189,7 @@ class MigrateCommand extends BaseCommand implements Isolatable
             return false;
         }
 
-        if (($e->getCode() === 1049 && in_array($connection->getDriverName(), ['mysql', 'mariadb'])) ||
+        if (($e->getCode() === 1049 && \in_array($connection->getDriverName(), ['mysql', 'mariadb'])) ||
             (($e->errorInfo[0] ?? null) == '08006' &&
               $connection->getDriverName() === 'pgsql' &&
               Str::contains($e->getMessage(), '"'.$connection->getDatabaseName().'"'))) {

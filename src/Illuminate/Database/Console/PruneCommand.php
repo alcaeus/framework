@@ -62,12 +62,12 @@ class PruneCommand extends Command
         $pruning = [];
 
         $events->listen(ModelsPruned::class, function ($event) use (&$pruning): void {
-            if (! in_array($event->model, $pruning)) {
+            if (! \in_array($event->model, $pruning)) {
                 $pruning[] = $event->model;
 
                 $this->newLine();
 
-                $this->components->info(sprintf('Pruning [%s] records.', $event->model));
+                $this->components->info(\sprintf('Pruning [%s] records.', $event->model));
             }
 
             $this->components->twoColumnDetail($event->model, "{$event->count} records");
@@ -138,7 +138,7 @@ class PruneCommand extends Command
                     Str::after($model->getRealPath(), realpath(app_path()).DIRECTORY_SEPARATOR)
                 );
             })
-            ->when(! empty($except), fn ($models) => $models->reject(fn ($model) => in_array($model, $except)))
+            ->when(! empty($except), fn ($models) => $models->reject(fn ($model) => \in_array($model, $except)))
             ->filter(fn ($model) => $this->isPrunable($model))
             ->values();
     }

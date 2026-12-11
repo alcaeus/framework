@@ -31,9 +31,9 @@ class MaintenanceModeBypassCookie
     {
         $payload = json_decode(base64_decode($cookie), true);
 
-        return is_array($payload) &&
+        return \is_array($payload) &&
             is_numeric($payload['expires_at'] ?? null) &&
-            is_string($payload['mac'] ?? null) &&
+            \is_string($payload['mac'] ?? null) &&
             hash_equals(hash_hmac('sha256', $payload['expires_at'], $key), $payload['mac']) &&
             (int) $payload['expires_at'] >= Carbon::now()->getTimestamp();
     }

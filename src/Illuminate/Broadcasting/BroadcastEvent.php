@@ -114,7 +114,7 @@ class BroadcastEvent implements ShouldQueue
     protected function getPayloadFromEvent($event)
     {
         if (method_exists($event, 'broadcastWith') &&
-            ! is_null($payload = $event->broadcastWith())) {
+            ! \is_null($payload = $event->broadcastWith())) {
             return array_merge($payload, ['socket' => data_get($event, 'socket')]);
         }
 
@@ -153,7 +153,7 @@ class BroadcastEvent implements ShouldQueue
      */
     protected function getConnectionChannels($channels, $connection)
     {
-        return is_array($channels[$connection ?? ''] ?? null)
+        return \is_array($channels[$connection ?? ''] ?? null)
             ? $channels[$connection ?? '']
             : $channels;
     }
@@ -167,7 +167,7 @@ class BroadcastEvent implements ShouldQueue
      */
     protected function getConnectionPayload($payload, $connection)
     {
-        $connectionPayload = is_array($payload[$connection ?? ''] ?? null)
+        $connectionPayload = \is_array($payload[$connection ?? ''] ?? null)
             ? $payload[$connection ?? '']
             : $payload;
 

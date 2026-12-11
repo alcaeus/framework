@@ -139,7 +139,7 @@ class QueueManager implements FactoryContract, MonitorContract
             : $threshold;
 
         $this->app['events']->listen(Events\JobAttempted::class, function ($event) use ($threshold, $handler): void {
-            if (! is_null($event->duration) && $event->duration > $threshold) {
+            if (! \is_null($event->duration) && $event->duration > $threshold) {
                 $handler($event->job, $event->duration);
             }
         });
@@ -216,7 +216,7 @@ class QueueManager implements FactoryContract, MonitorContract
     {
         $config = $this->getConfig($name);
 
-        if (is_null($config)) {
+        if (\is_null($config)) {
             throw new InvalidArgumentException("The [{$name}] queue connection has not been configured.");
         }
 
@@ -245,7 +245,7 @@ class QueueManager implements FactoryContract, MonitorContract
             throw new InvalidArgumentException("No connector for [$driver].");
         }
 
-        return call_user_func($this->connectors[$driver]);
+        return \call_user_func($this->connectors[$driver]);
     }
 
     /**
@@ -431,7 +431,7 @@ class QueueManager implements FactoryContract, MonitorContract
      */
     protected function getConfig($name)
     {
-        if (! is_null($name) && $name !== 'null') {
+        if (! \is_null($name) && $name !== 'null') {
             return $this->app['config']["queue.connections.{$name}"];
         }
 

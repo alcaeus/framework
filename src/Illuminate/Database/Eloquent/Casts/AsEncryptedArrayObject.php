@@ -29,7 +29,7 @@ class AsEncryptedArrayObject implements Castable
 
             public function set($model, $key, $value, $attributes)
             {
-                if (! is_null($value)) {
+                if (! \is_null($value)) {
                     if (($json = Json::encode($value)) === false) {
                         throw JsonEncodingException::forAttribute($model, $key, json_last_error_msg());
                     }
@@ -42,7 +42,7 @@ class AsEncryptedArrayObject implements Castable
 
             public function serialize($model, string $key, $value, array $attributes)
             {
-                return ! is_null($value) ? $value->getArrayCopy() : null;
+                return ! \is_null($value) ? $value->getArrayCopy() : null;
             }
         };
     }

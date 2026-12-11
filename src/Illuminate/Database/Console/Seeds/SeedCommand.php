@@ -72,7 +72,7 @@ class SeedCommand extends Command
 
         $requestedClass = $this->input->getArgument('class') ?? $this->input->getOption('class');
 
-        $shouldReportProgress = ! in_array($requestedClass, [
+        $shouldReportProgress = ! \in_array($requestedClass, [
             'Database\\Seeders\\DatabaseSeeder', 'DatabaseSeeder',
         ]);
 

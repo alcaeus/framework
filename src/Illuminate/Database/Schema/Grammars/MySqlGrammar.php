@@ -47,11 +47,11 @@ class MySqlGrammar extends Grammar
         $sql = parent::compileCreateDatabase($name);
 
         if ($charset = $this->connection->getConfig('charset')) {
-            $sql .= sprintf(' default character set %s', $this->wrapValue($charset));
+            $sql .= \sprintf(' default character set %s', $this->wrapValue($charset));
         }
 
         if ($collation = $this->connection->getConfig('collation')) {
-            $sql .= sprintf(' default collate %s', $this->wrapValue($collation));
+            $sql .= \sprintf(' default collate %s', $this->wrapValue($collation));
         }
 
         return $sql;
@@ -78,7 +78,7 @@ class MySqlGrammar extends Grammar
      */
     public function compileTableExists($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select exists (select 1 from information_schema.tables where '
             ."table_schema = %s and table_name = %s and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`",
             $schema ? $this->quoteString($schema) : 'schema()',
@@ -94,7 +94,7 @@ class MySqlGrammar extends Grammar
      */
     public function compileTables($schema)
     {
-        return sprintf(
+        return \sprintf(
             'select table_name as `name`, table_schema as `schema`, (data_length + index_length) as `size`, '
             .'table_comment as `comment`, engine as `engine`, table_collation as `collation` '
             ."from information_schema.tables where table_type in ('BASE TABLE', 'SYSTEM VERSIONED') and "
@@ -128,7 +128,7 @@ class MySqlGrammar extends Grammar
     protected function compileSchemaWhereClause($schema, $column)
     {
         return $column.(match (true) {
-            ! empty($schema) && is_array($schema) => ' in ('.$this->quoteString($schema).')',
+            ! empty($schema) && \is_array($schema) => ' in ('.$this->quoteString($schema).')',
             ! empty($schema) => ' = '.$this->quoteString($schema),
             default => " not in ('information_schema', 'mysql', 'ndbinfo', 'performance_schema', 'sys')",
         });
@@ -143,7 +143,7 @@ class MySqlGrammar extends Grammar
      */
     public function compileColumns($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select column_name as `name`, data_type as `type_name`, column_type as `type`, '
             .'collation_name as `collation`, is_nullable as `nullable`, '
             .'column_default as `default`, column_comment as `comment`, '
@@ -164,7 +164,7 @@ class MySqlGrammar extends Grammar
      */
     public function compileIndexes($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select index_name as `name`, group_concat(column_name order by seq_in_index) as `columns`, '
             .'index_type as `type`, not non_unique as `unique` '
             .'from information_schema.statistics where table_schema = %s and table_name = %s '
@@ -186,7 +186,7 @@ class MySqlGrammar extends Grammar
         $schema = $schema ? $this->quoteString($schema) : 'schema()';
         $table = $this->quoteString($table);
 
-        return sprintf(
+        return \sprintf(
             'select kc.constraint_name as `name`, '
             .'group_concat(kc.column_name order by kc.ordinal_position) as `columns`, '
             .'kc.referenced_table_schema as `foreign_schema`, '
@@ -242,7 +242,7 @@ class MySqlGrammar extends Grammar
         $tableStructure = $this->getColumns($blueprint);
 
         if ($primaryKey = $this->getCommandByName($blueprint, 'primary')) {
-            $tableStructure[] = sprintf(
+            $tableStructure[] = \sprintf(
                 'primary key %s(%s)',
                 $primaryKey->algorithm ? 'using '.$primaryKey->algorithm : '',
                 $this->columnize($primaryKey->columns)
@@ -251,7 +251,7 @@ class MySqlGrammar extends Grammar
             $primaryKey->shouldBeSkipped = true;
         }
 
-        return sprintf('%s table %s (%s)',
+        return \sprintf('%s table %s (%s)',
             $blueprint->temporary ? 'create temporary' : 'create',
             $this->wrapTable($blueprint),
             implode(', ', $tableStructure)
@@ -271,7 +271,7 @@ class MySqlGrammar extends Grammar
         // table is being created on. We will add these to the create table query.
         if (isset($blueprint->charset)) {
             $sql .= ' default character set '.$blueprint->charset;
-        } elseif (! is_null($charset = $this->connection->getConfig('charset'))) {
+        } elseif (! \is_null($charset = $this->connection->getConfig('charset'))) {
             $sql .= ' default character set '.$charset;
         }
 
@@ -280,7 +280,7 @@ class MySqlGrammar extends Grammar
         // connection that the query is targeting. We'll add it to this SQL query.
         if (isset($blueprint->collation)) {
             $sql .= " collate '{$blueprint->collation}'";
-        } elseif (! is_null($collation = $this->connection->getConfig('collation'))) {
+        } elseif (! \is_null($collation = $this->connection->getConfig('collation'))) {
             $sql .= " collate '{$collation}'";
         }
 
@@ -297,7 +297,7 @@ class MySqlGrammar extends Grammar
     {
         if (isset($blueprint->engine)) {
             return $sql.' engine = '.$blueprint->engine;
-        } elseif (! is_null($engine = $this->connection->getConfig('engine'))) {
+        } elseif (! \is_null($engine = $this->connection->getConfig('engine'))) {
             return $sql.' engine = '.$engine;
         }
 
@@ -311,7 +311,7 @@ class MySqlGrammar extends Grammar
      */
     public function compileAdd(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('alter table %s add %s%s%s',
+        return \sprintf('alter table %s add %s%s%s',
             $this->wrapTable($blueprint),
             $this->getColumn($blueprint, $command->column),
             $command->column->instant ? ', algorithm=instant' : '',
@@ -373,15 +373,15 @@ class MySqlGrammar extends Grammar
             'autoIncrement' => $column['auto_increment'],
             'collation' => $column['collation'],
             'comment' => $column['comment'],
-            'virtualAs' => ! is_null($column['generation']) && $column['generation']['type'] === 'virtual'
+            'virtualAs' => ! \is_null($column['generation']) && $column['generation']['type'] === 'virtual'
                 ? $column['generation']['expression']
                 : null,
-            'storedAs' => ! is_null($column['generation']) && $column['generation']['type'] === 'stored'
+            'storedAs' => ! \is_null($column['generation']) && $column['generation']['type'] === 'stored'
                 ? $column['generation']['expression']
                 : null,
         ]));
 
-        return sprintf('alter table %s change %s %s %s',
+        return \sprintf('alter table %s change %s %s %s',
             $this->wrapTable($blueprint),
             $this->wrap($command->from),
             $this->wrap($command->to),
@@ -394,11 +394,11 @@ class MySqlGrammar extends Grammar
     {
         $column = $command->column;
 
-        $sql = sprintf('alter table %s %s %s%s %s',
+        $sql = \sprintf('alter table %s %s %s%s %s',
             $this->wrapTable($blueprint),
-            is_null($column->renameTo) ? 'modify' : 'change',
+            \is_null($column->renameTo) ? 'modify' : 'change',
             $this->wrap($column),
-            is_null($column->renameTo) ? '' : ' '.$this->wrap($column->renameTo),
+            \is_null($column->renameTo) ? '' : ' '.$this->wrap($column->renameTo),
             $this->getType($column)
         );
 
@@ -422,7 +422,7 @@ class MySqlGrammar extends Grammar
      */
     public function compilePrimary(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('alter table %s add primary key %s(%s)%s%s',
+        return \sprintf('alter table %s add primary key %s(%s)%s%s',
             $this->wrapTable($blueprint),
             $command->algorithm ? 'using '.$command->algorithm : '',
             $this->columnize($command->columns),
@@ -479,7 +479,7 @@ class MySqlGrammar extends Grammar
      */
     protected function compileKey(Blueprint $blueprint, Fluent $command, $type)
     {
-        return sprintf('alter table %s add %s %s%s(%s)%s%s',
+        return \sprintf('alter table %s add %s %s%s(%s)%s%s',
             $this->wrapTable($blueprint),
             $type,
             $this->wrap($command->index),
@@ -637,7 +637,7 @@ class MySqlGrammar extends Grammar
      */
     public function compileRenameIndex(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('alter table %s rename index %s to %s',
+        return \sprintf('alter table %s rename index %s to %s',
             $this->wrapTable($blueprint),
             $this->wrap($command->from),
             $this->wrap($command->to)
@@ -693,7 +693,7 @@ class MySqlGrammar extends Grammar
      */
     public function compileTableComment(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('alter table %s comment = %s',
+        return \sprintf('alter table %s comment = %s',
             $this->wrapTable($blueprint),
             "'".str_replace("'", "''", $command->comment)."'"
         );
@@ -874,7 +874,7 @@ class MySqlGrammar extends Grammar
      */
     protected function typeEnum(Fluent $column)
     {
-        return sprintf('enum(%s)', $this->quoteString($column->allowed));
+        return \sprintf('enum(%s)', $this->quoteString($column->allowed));
     }
 
     /**
@@ -884,7 +884,7 @@ class MySqlGrammar extends Grammar
      */
     protected function typeSet(Fluent $column)
     {
-        return sprintf('set(%s)', $this->quoteString($column->allowed));
+        return \sprintf('set(%s)', $this->quoteString($column->allowed));
     }
 
     /**
@@ -1080,11 +1080,11 @@ class MySqlGrammar extends Grammar
     {
         $subtype = $column->subtype ? strtolower($column->subtype) : null;
 
-        if (! in_array($subtype, ['point', 'linestring', 'polygon', 'geometrycollection', 'multipoint', 'multilinestring', 'multipolygon'])) {
+        if (! \in_array($subtype, ['point', 'linestring', 'polygon', 'geometrycollection', 'multipoint', 'multilinestring', 'multipolygon'])) {
             $subtype = null;
         }
 
-        return sprintf('%s%s',
+        return \sprintf('%s%s',
             $subtype ?? 'geometry',
             match (true) {
                 $column->srid && $this->connection->isMaria() => ' ref_system_id='.$column->srid,
@@ -1135,7 +1135,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyVirtualAs(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($virtualAs = $column->virtualAsJson)) {
+        if (! \is_null($virtualAs = $column->virtualAsJson)) {
             if ($this->isJsonSelector($virtualAs)) {
                 $virtualAs = $this->wrapJsonSelector($virtualAs);
             }
@@ -1143,7 +1143,7 @@ class MySqlGrammar extends Grammar
             return " as ({$virtualAs})";
         }
 
-        if (! is_null($virtualAs = $column->virtualAs)) {
+        if (! \is_null($virtualAs = $column->virtualAs)) {
             return " as ({$this->getValue($virtualAs)})";
         }
     }
@@ -1155,7 +1155,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyStoredAs(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($storedAs = $column->storedAsJson)) {
+        if (! \is_null($storedAs = $column->storedAsJson)) {
             if ($this->isJsonSelector($storedAs)) {
                 $storedAs = $this->wrapJsonSelector($storedAs);
             }
@@ -1163,7 +1163,7 @@ class MySqlGrammar extends Grammar
             return " as ({$storedAs}) stored";
         }
 
-        if (! is_null($storedAs = $column->storedAs)) {
+        if (! \is_null($storedAs = $column->storedAs)) {
             return " as ({$this->getValue($storedAs)}) stored";
         }
     }
@@ -1187,7 +1187,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyCharset(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->charset)) {
+        if (! \is_null($column->charset)) {
             return ' character set '.$column->charset;
         }
     }
@@ -1199,7 +1199,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyCollate(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->collation)) {
+        if (! \is_null($column->collation)) {
             return " collate '{$column->collation}'";
         }
     }
@@ -1211,10 +1211,10 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyNullable(Blueprint $blueprint, Fluent $column)
     {
-        if (is_null($column->virtualAs) &&
-            is_null($column->virtualAsJson) &&
-            is_null($column->storedAs) &&
-            is_null($column->storedAsJson)) {
+        if (\is_null($column->virtualAs) &&
+            \is_null($column->virtualAsJson) &&
+            \is_null($column->storedAs) &&
+            \is_null($column->storedAsJson)) {
             return $column->nullable ? ' null' : ' not null';
         }
 
@@ -1230,7 +1230,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyInvisible(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->invisible)) {
+        if (! \is_null($column->invisible)) {
             return ' invisible';
         }
     }
@@ -1242,7 +1242,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyDefault(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->default)) {
+        if (! \is_null($column->default)) {
             return ' default '.$this->getDefaultValue($column->default);
         }
     }
@@ -1254,7 +1254,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyOnUpdate(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->onUpdate)) {
+        if (! \is_null($column->onUpdate)) {
             return ' on update '.$this->getValue($column->onUpdate);
         }
     }
@@ -1266,7 +1266,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyIncrement(Blueprint $blueprint, Fluent $column)
     {
-        if (in_array($column->type, $this->serials) && $column->autoIncrement) {
+        if (\in_array($column->type, $this->serials) && $column->autoIncrement) {
             return $this->hasCommand($blueprint, 'primary') || ($column->change && ! $column->primary)
                 ? ' auto_increment'
                 : ' auto_increment primary key';
@@ -1280,7 +1280,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyFirst(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->first)) {
+        if (! \is_null($column->first)) {
             return ' first';
         }
     }
@@ -1292,7 +1292,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyAfter(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->after)) {
+        if (! \is_null($column->after)) {
             return ' after '.$this->wrap($column->after);
         }
     }
@@ -1304,7 +1304,7 @@ class MySqlGrammar extends Grammar
      */
     protected function modifyComment(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->comment)) {
+        if (! \is_null($column->comment)) {
             return " comment '".addslashes($column->comment)."'";
         }
     }

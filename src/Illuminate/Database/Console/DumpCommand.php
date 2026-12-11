@@ -81,7 +81,7 @@ class DumpCommand extends Command
     {
         $migrations = Config::get('database.migrations', 'migrations');
 
-        $migrationTable = is_array($migrations) ? ($migrations['table'] ?? 'migrations') : $migrations;
+        $migrationTable = \is_array($migrations) ? ($migrations['table'] ?? 'migrations') : $migrations;
 
         if ($this->option('without-migration-data')) {
             $migrationTable = null;
@@ -100,7 +100,7 @@ class DumpCommand extends Command
     protected function path(Connection $connection)
     {
         return tap($this->option('path') ?: database_path('schema/'.$connection->getName().'-schema.sql'), function ($path): void {
-            (new Filesystem)->ensureDirectoryExists(dirname($path));
+            (new Filesystem)->ensureDirectoryExists(\dirname($path));
         });
     }
 }

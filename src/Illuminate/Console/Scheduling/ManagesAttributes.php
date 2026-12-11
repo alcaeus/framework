@@ -142,7 +142,7 @@ trait ManagesAttributes
     public function environments($environments)
     {
         $this->environments = array_map(
-            enum_value(...), is_array($environments) ? $environments : func_get_args()
+            enum_value(...), \is_array($environments) ? $environments : \func_get_args()
         );
 
         return $this;

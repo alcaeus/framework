@@ -84,7 +84,7 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
 
         $value = $connection->get($this->prefix.$key);
 
-        return ! is_null($value) ? $this->connectionAwareUnserialize($value, $connection) : null;
+        return ! \is_null($value) ? $this->connectionAwareUnserialize($value, $connection) : null;
     }
 
     /**
@@ -114,7 +114,7 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
         }, $keys));
 
         foreach ($values as $index => $value) {
-            $results[$keys[$index]] = ! is_null($value) ? $this->connectionAwareUnserialize($value, $connection) : null;
+            $results[$keys[$index]] = ! \is_null($value) ? $this->connectionAwareUnserialize($value, $connection) : null;
         }
 
         return $results;
@@ -129,7 +129,7 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
      */
     public function manyViaPipeline(array $keys)
     {
-        if (count($keys) < 2) {
+        if (\count($keys) < 2) {
             return $keys === [] ? [] : $this->manyAlias($keys);
         }
 
@@ -158,7 +158,7 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
         $results = [];
 
         foreach ($values as $index => $value) {
-            $results[$keys[$index]] = is_null($value) || $value === false
+            $results[$keys[$index]] = \is_null($value) || $value === false
                 ? null
                 : $this->connectionAwareUnserialize($value, $connection);
         }
@@ -218,7 +218,7 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
                 $key, (int) max(1, $seconds), $value
             );
 
-            $manyResult = is_null($manyResult) ? $result : $result && $manyResult;
+            $manyResult = \is_null($manyResult) ? $result : $result && $manyResult;
         }
 
         $connection->exec();
@@ -241,7 +241,7 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
             }
         }, atomic: true);
 
-        if (! is_array($results) || $results === []) {
+        if (! \is_array($results) || $results === []) {
             return false;
         }
 
@@ -266,7 +266,7 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
     {
         $connection = $this->connection();
 
-        if (count($values) < 2 || $connection->isCluster() ||
+        if (\count($values) < 2 || $connection->isCluster() ||
             ! ($connection instanceof PhpRedisConnection || $connection instanceof PredisConnection)) {
             $results = [];
 
@@ -411,7 +411,7 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
 
         $connection = $this->connection();
 
-        if (count($keys) < 2 || $connection->isCluster() ||
+        if (\count($keys) < 2 || $connection->isCluster() ||
             ! ($connection instanceof PhpRedisConnection || $connection instanceof PredisConnection)) {
             return array_map($this->forget(...), $keys);
         }
@@ -475,7 +475,7 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
     public function tags($names)
     {
         return new RedisTaggedCache(
-            $this, new RedisTagSet($this, is_array($names) ? $names : func_get_args())
+            $this, new RedisTagSet($this, \is_array($names) ? $names : \func_get_args())
         );
     }
 
@@ -505,7 +505,7 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
 
         // PhpRedis adds the connection prefix to the pattern itself when "SCAN_PREFIX" is enabled...
         $match = $connection instanceof PhpRedisConnection &&
-            defined('Redis::SCAN_PREFIX') &&
+            \defined('Redis::SCAN_PREFIX') &&
             $connection->client()->getOption(\Redis::OPT_SCAN) === \Redis::SCAN_PREFIX
                 ? $this->getPrefix().'tag:*:entries'
                 : $prefix.'tag:*:entries';
@@ -519,13 +519,13 @@ class RedisStore extends TaggableStore implements CanFlushLocks, LockProvider
                     ['match' => $match, 'count' => $chunkSize]
                 );
 
-                if (! is_array($scanResult)) {
+                if (! \is_array($scanResult)) {
                     break;
                 }
 
                 [$cursor, $tagsChunk] = $scanResult;
 
-                if (! is_array($tagsChunk)) {
+                if (! \is_array($tagsChunk)) {
                     break;
                 }
 

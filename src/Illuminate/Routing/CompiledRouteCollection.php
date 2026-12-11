@@ -191,7 +191,7 @@ class CompiledRouteCollection extends AbstractRouteCollection
      */
     public function get($method = null)
     {
-        if (is_null($method)) {
+        if (\is_null($method)) {
             return $this->getRoutes();
         }
 
@@ -304,7 +304,7 @@ class CompiledRouteCollection extends AbstractRouteCollection
      */
     protected function routeNamesByMethod()
     {
-        if (! is_null($this->routeNamesByMethod)) {
+        if (! \is_null($this->routeNamesByMethod)) {
             return $this->routeNamesByMethod;
         }
 
@@ -321,7 +321,7 @@ class CompiledRouteCollection extends AbstractRouteCollection
      */
     protected function routeNameByAction()
     {
-        if (! is_null($this->routeNameByAction)) {
+        if (! \is_null($this->routeNameByAction)) {
             return $this->routeNameByAction;
         }
 
@@ -329,7 +329,7 @@ class CompiledRouteCollection extends AbstractRouteCollection
             ->map(fn (array $attributes) => isset($attributes['action']['controller'])
                 ? trim($attributes['action']['controller'], '\\')
                 : ($attributes['action']['uses'] ?? null))
-            ->filter(fn ($action) => is_string($action))
+            ->filter(fn ($action) => \is_string($action))
             ->reverse()
             ->flip()
             ->all();
@@ -348,9 +348,9 @@ class CompiledRouteCollection extends AbstractRouteCollection
             $prefix = trim($attributes['action']['prefix'], '/');
 
             $baseUri = trim(implode(
-                '/', array_slice(
+                '/', \array_slice(
                     explode('/', trim($attributes['uri'], '/')),
-                    count($prefix !== '' ? explode('/', $prefix) : [])
+                    \count($prefix !== '' ? explode('/', $prefix) : [])
                 )
             ), '/');
         }

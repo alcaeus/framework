@@ -234,7 +234,7 @@ abstract class Job
     {
         return $e instanceof TimeoutExceededException &&
             $this->container['config']['queue.failed.database'] &&
-            in_array($this->container['config']['queue.failed.driver'], ['database', 'database-uuids']) &&
+            \in_array($this->container['config']['queue.failed.driver'], ['database', 'database-uuids']) &&
             $this->container->bound('db');
     }
 

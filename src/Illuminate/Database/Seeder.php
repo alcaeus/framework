@@ -106,7 +106,7 @@ abstract class Seeder
         $classes = Arr::wrap($class);
 
         foreach ($classes as $class) {
-            if (in_array($class, static::$called)) {
+            if (\in_array($class, static::$called)) {
                 continue;
             }
 

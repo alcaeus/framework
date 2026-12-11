@@ -63,7 +63,7 @@ class ResendTransport extends AbstractTransport
         $headersToBypass = ['from', 'to', 'cc', 'bcc', 'reply-to', 'sender', 'subject', 'content-type'];
 
         foreach ($email->getHeaders()->all() as $name => $header) {
-            if (in_array($name, $headersToBypass, true)) {
+            if (\in_array($name, $headersToBypass, true)) {
                 continue;
             }
 
@@ -118,8 +118,8 @@ class ResendTransport extends AbstractTransport
             }
         } catch (Exception $exception) {
             throw new TransportException(
-                sprintf('Request to Resend API failed. Reason: %s.', $exception->getMessage()),
-                is_int($exception->getCode()) ? $exception->getCode() : 0,
+                \sprintf('Request to Resend API failed. Reason: %s.', $exception->getMessage()),
+                \is_int($exception->getCode()) ? $exception->getCode() : 0,
                 $exception
             );
         }
@@ -139,7 +139,7 @@ class ResendTransport extends AbstractTransport
     protected function getRecipients(Email $email, Envelope $envelope): array
     {
         return array_filter($envelope->getRecipients(), function (Address $address) use ($email): bool {
-            return in_array($address, array_merge($email->getCc(), $email->getBcc()), true) === false;
+            return \in_array($address, array_merge($email->getCc(), $email->getBcc()), true) === false;
         });
     }
 

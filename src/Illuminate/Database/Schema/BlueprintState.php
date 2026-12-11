@@ -68,14 +68,14 @@ class BlueprintState
             'type' => $column['type_name'],
             'full_type_definition' => $column['type'],
             'nullable' => $column['nullable'],
-            'default' => is_null($column['default']) ? null : new Expression(Str::wrap($column['default'], '(', ')')),
+            'default' => \is_null($column['default']) ? null : new Expression(Str::wrap($column['default'], '(', ')')),
             'autoIncrement' => $column['auto_increment'],
             'collation' => $column['collation'],
             'comment' => $column['comment'],
-            'virtualAs' => ! is_null($column['generation']) && $column['generation']['type'] === 'virtual'
+            'virtualAs' => ! \is_null($column['generation']) && $column['generation']['type'] === 'virtual'
                 ? $column['generation']['expression']
                 : null,
-            'storedAs' => ! is_null($column['generation']) && $column['generation']['type'] === 'stored'
+            'storedAs' => ! \is_null($column['generation']) && $column['generation']['type'] === 'stored'
                 ? $column['generation']['expression']
                 : null,
         ]))->all();
@@ -192,7 +192,7 @@ class BlueprintState
 
             case 'dropColumn':
                 $this->columns = array_values(
-                    array_filter($this->columns, fn ($column): bool => ! in_array($column->name, $command->columns))
+                    array_filter($this->columns, fn ($column): bool => ! \in_array($column->name, $command->columns))
                 );
 
                 break;

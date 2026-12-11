@@ -294,7 +294,7 @@ class RedisQueue extends Queue implements QueueContract, ClearableQueue
             return $connection->keys('queues:*');
         }
 
-        $match = defined('Redis::SCAN_PREFIX') &&
+        $match = \defined('Redis::SCAN_PREFIX') &&
             $connection->client()->getOption(\Redis::OPT_SCAN) === \Redis::SCAN_PREFIX
                 ? 'queues:*'
                 : $connection->_prefix('queues:*');
@@ -306,13 +306,13 @@ class RedisQueue extends Queue implements QueueContract, ClearableQueue
         do {
             $result = $connection->scan($cursor, ['match' => $match, 'count' => 1000]);
 
-            if (! is_array($result)) {
+            if (! \is_array($result)) {
                 break;
             }
 
             [$cursor, $batch] = $result;
 
-            if (is_array($batch)) {
+            if (\is_array($batch)) {
                 $keys = array_merge($keys, $batch);
             }
         } while (((string) $cursor) !== ((string) $defaultCursorValue));
@@ -353,7 +353,7 @@ class RedisQueue extends Queue implements QueueContract, ClearableQueue
 
         $bulk = function () use ($jobs, $data, $queue): void {
             foreach ((array) $jobs as $job) {
-                $delay = is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
+                $delay = \is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
 
                 if (isset($delay)) {
                     $this->later($delay, $job, $data, $queue);
@@ -389,7 +389,7 @@ class RedisQueue extends Queue implements QueueContract, ClearableQueue
         $payloads = [];
 
         foreach ((array) $jobs as $job) {
-            $delay = is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
+            $delay = \is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
 
             if (isset($delay)) {
                 $this->later($delay, $job, $data, $queue);
@@ -559,7 +559,7 @@ class RedisQueue extends Queue implements QueueContract, ClearableQueue
     {
         $this->migrateExpiredJobs($queue.':delayed', $queue);
 
-        if (! is_null($this->retryAfter)) {
+        if (! \is_null($this->retryAfter)) {
             $this->migrateExpiredJobs($queue.':reserved', $queue);
         }
     }
@@ -598,7 +598,7 @@ class RedisQueue extends Queue implements QueueContract, ClearableQueue
 
         [$job, $reserved] = $nextJob;
 
-        if (! $job && ! is_null($this->blockFor) && $block &&
+        if (! $job && ! \is_null($this->blockFor) && $block &&
             $this->getConnection()->blpop([$queue.':notify'], $this->blockFor)) {
             return $this->retrieveNextJob($queue, false);
         }

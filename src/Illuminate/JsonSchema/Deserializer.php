@@ -77,7 +77,7 @@ class Deserializer
 
         [$name, $nullableFromType] = $this->resolveType($schema);
 
-        if (is_array($name)) {
+        if (\is_array($name)) {
             $this->ensureUnionConstraintsAreSupported($schema);
 
             $type = new Types\UnionType($name);
@@ -112,7 +112,7 @@ class Deserializer
      */
     protected function buildAnyOfComposition(array $schema, array $refs = []): ?Types\AnyOfType
     {
-        if (! isset($schema['anyOf']) || ! is_array($schema['anyOf'])) {
+        if (! isset($schema['anyOf']) || ! \is_array($schema['anyOf'])) {
             return null;
         }
 
@@ -120,7 +120,7 @@ class Deserializer
         $branches = [];
 
         foreach ($schema['anyOf'] as $branch) {
-            if (! is_array($branch)) {
+            if (! \is_array($branch)) {
                 throw new InvalidArgumentException('Unable to represent the schema for an anyOf branch; boolean schemas are not supported.');
             }
 
@@ -133,7 +133,7 @@ class Deserializer
             }
         }
 
-        if ($nullable && count($branches) === 1) {
+        if ($nullable && \count($branches) === 1) {
             return null;
         }
 
@@ -161,13 +161,13 @@ class Deserializer
     {
         $properties = [];
 
-        if (isset($schema['properties']) && is_array($schema['properties'])) {
-            $required = is_array($schema['required'] ?? null)
+        if (isset($schema['properties']) && \is_array($schema['properties'])) {
+            $required = \is_array($schema['required'] ?? null)
                 ? array_flip(array_map('strval', $schema['required']))
                 : [];
 
             foreach ($schema['properties'] as $key => $definition) {
-                if (! is_array($definition)) {
+                if (! \is_array($definition)) {
                     throw new InvalidArgumentException(
                         "Unable to represent the schema for property [{$key}]; boolean schemas are not supported."
                     );
@@ -205,7 +205,7 @@ class Deserializer
         $type = new Types\ArrayType;
 
         if (isset($schema['items']) && $schema['items'] !== []) {
-            if (! is_array($schema['items']) || array_is_list($schema['items'])) {
+            if (! \is_array($schema['items']) || array_is_list($schema['items'])) {
                 throw new InvalidArgumentException('Tuple and boolean JSON Schema "items" are not supported.');
             }
 
@@ -323,11 +323,11 @@ class Deserializer
             $type->description((string) $schema['description']);
         }
 
-        if (isset($schema['enum']) && is_array($schema['enum'])) {
+        if (isset($schema['enum']) && \is_array($schema['enum'])) {
             $type->enum($schema['enum']);
         }
 
-        if (array_key_exists('default', $schema)) {
+        if (\array_key_exists('default', $schema)) {
             if ($schema['default'] === null) {
                 throw new InvalidArgumentException('A null JSON Schema [default] is not supported.');
             }
@@ -350,15 +350,15 @@ class Deserializer
         $type = $schema['type'] ?? null;
         $nullable = false;
 
-        if (is_array($type)) {
-            $nullable = in_array('null', $type, true);
+        if (\is_array($type)) {
+            $nullable = \in_array('null', $type, true);
 
             $names = array_values(array_unique(array_map('strval', array_filter(
                 $type,
                 static fn ($value): bool => $value !== 'null',
             ))));
 
-            if (count($names) > 1) {
+            if (\count($names) > 1) {
                 return [$names, $nullable];
             }
 
@@ -367,7 +367,7 @@ class Deserializer
 
         $type ??= $this->inferType($schema);
 
-        if (! is_string($type)) {
+        if (! \is_string($type)) {
             throw new InvalidArgumentException('Unable to determine the JSON Schema type for the given schema.');
         }
 
@@ -384,7 +384,7 @@ class Deserializer
         return match (true) {
             isset($schema['properties']), isset($schema['additionalProperties']), isset($schema['required']) => 'object',
             isset($schema['items']), isset($schema['minItems']), isset($schema['maxItems']), isset($schema['uniqueItems']) => 'array',
-            isset($schema['enum']) && is_array($schema['enum']) => $this->inferEnumType($schema['enum']),
+            isset($schema['enum']) && \is_array($schema['enum']) => $this->inferEnumType($schema['enum']),
             isset($schema['minLength']), isset($schema['maxLength']), isset($schema['pattern']), isset($schema['format']) => 'string',
             isset($schema['minimum']), isset($schema['maximum']), isset($schema['multipleOf']) => 'number',
             default => null,
@@ -402,10 +402,10 @@ class Deserializer
 
         foreach ($enum as $value) {
             $current = match (true) {
-                is_bool($value) => 'boolean',
-                is_int($value) => 'integer',
-                is_float($value) => 'number',
-                is_string($value) => 'string',
+                \is_bool($value) => 'boolean',
+                \is_int($value) => 'integer',
+                \is_float($value) => 'number',
+                \is_string($value) => 'string',
                 default => null,
             };
 
@@ -420,7 +420,7 @@ class Deserializer
             }
 
             // A mix of integers and floats is still numeric; anything else is ambiguous...
-            if (in_array($resolved, ['integer', 'number'], true) && in_array($current, ['integer', 'number'], true)) {
+            if (\in_array($resolved, ['integer', 'number'], true) && \in_array($current, ['integer', 'number'], true)) {
                 $resolved = 'number';
 
                 continue;
@@ -469,7 +469,7 @@ class Deserializer
     protected function normalizeUnions(array $schema, array $refs = []): array
     {
         foreach (['anyOf', 'oneOf'] as $key) {
-            if (! isset($schema[$key]) || ! is_array($schema[$key])) {
+            if (! isset($schema[$key]) || ! \is_array($schema[$key])) {
                 continue;
             }
 
@@ -477,7 +477,7 @@ class Deserializer
             $branches = [];
 
             foreach ($schema[$key] as $branch) {
-                if (! is_array($branch)) {
+                if (! \is_array($branch)) {
                     continue;
                 }
 
@@ -490,7 +490,7 @@ class Deserializer
                 }
             }
 
-            if (! $nullable || count($branches) !== 1) {
+            if (! $nullable || \count($branches) !== 1) {
                 throw new InvalidArgumentException(
                     "Only a nullable \"{$key}\" (a single schema plus a \"null\" branch) is supported."
                 );
@@ -502,7 +502,7 @@ class Deserializer
             unset($siblings[$key]);
 
             foreach ($siblings as $siblingKey => $value) {
-                if (array_key_exists($siblingKey, $branch) && $branch[$siblingKey] !== $value) {
+                if (\array_key_exists($siblingKey, $branch) && $branch[$siblingKey] !== $value) {
                     throw new InvalidArgumentException(
                         "Conflicting [{$siblingKey}] between a \"{$key}\" branch and its sibling keys."
                     );
@@ -538,17 +538,17 @@ class Deserializer
      */
     protected function resolveRef(array $schema, array $refs = []): array
     {
-        if (! isset($schema['$ref']) || ! is_string($schema['$ref'])) {
+        if (! isset($schema['$ref']) || ! \is_string($schema['$ref'])) {
             return [$schema, $refs];
         }
 
         $ref = $schema['$ref'];
 
-        if (in_array($ref, $refs, true)) {
+        if (\in_array($ref, $refs, true)) {
             throw new InvalidArgumentException("Circular JSON Schema \$ref [{$ref}] detected.");
         }
 
-        if (count($refs) >= static::MAX_REF_DEPTH) {
+        if (\count($refs) >= static::MAX_REF_DEPTH) {
             throw new InvalidArgumentException(
                 'The JSON Schema nests "$ref" beyond ['.static::MAX_REF_DEPTH.'] levels.'
             );
@@ -590,14 +590,14 @@ class Deserializer
         foreach (explode('/', substr($ref, 2)) as $segment) {
             $segment = str_replace(['~1', '~0'], ['/', '~'], rawurldecode($segment));
 
-            if (! is_array($target) || ! array_key_exists($segment, $target)) {
+            if (! \is_array($target) || ! \array_key_exists($segment, $target)) {
                 throw new InvalidArgumentException("Unable to resolve JSON Schema \$ref [{$ref}].");
             }
 
             $target = $target[$segment];
         }
 
-        if (! is_array($target)) {
+        if (! \is_array($target)) {
             throw new InvalidArgumentException("The JSON Schema \$ref [{$ref}] does not point to a schema.");
         }
 
@@ -609,11 +609,11 @@ class Deserializer
      */
     protected function toNumber(mixed $value): int|float|null
     {
-        if (is_int($value) || is_float($value)) {
+        if (\is_int($value) || \is_float($value)) {
             return $value;
         }
 
-        if (is_string($value) && is_numeric($value)) {
+        if (\is_string($value) && is_numeric($value)) {
             return $value + 0;
         }
 
@@ -627,7 +627,7 @@ class Deserializer
      */
     protected function toInteger(int|float $value): int
     {
-        if (is_float($value) && floor($value) !== $value) {
+        if (\is_float($value) && floor($value) !== $value) {
             throw new InvalidArgumentException("The JSON Schema integer constraint [{$value}] must be an integer.");
         }
 

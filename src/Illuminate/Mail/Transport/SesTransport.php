@@ -82,8 +82,8 @@ class SesTransport extends AbstractTransport implements Stringable
             $reason = $e->getAwsErrorMessage() ?? $e->getMessage();
 
             throw new TransportException(
-                sprintf('Request to AWS SES API failed. Reason: %s.', $reason),
-                is_int($e->getCode()) ? $e->getCode() : 0,
+                \sprintf('Request to AWS SES API failed. Reason: %s.', $reason),
+                \is_int($e->getCode()) ? $e->getCode() : 0,
                 $e
             );
         }
@@ -103,7 +103,7 @@ class SesTransport extends AbstractTransport implements Stringable
     {
         if ($header = $message->getOriginalMessage()->getHeaders()->get('X-SES-LIST-MANAGEMENT-OPTIONS')) {
             if (preg_match("/^(contactListName=)*(?<ContactListName>[^;]+)(;\s?topicName=(?<TopicName>.+))?$/ix", $header->getBodyAsString(), $listManagementOptions)) {
-                return array_filter($listManagementOptions, fn ($e) => in_array($e, ['ContactListName', 'TopicName']), ARRAY_FILTER_USE_KEY);
+                return array_filter($listManagementOptions, fn ($e) => \in_array($e, ['ContactListName', 'TopicName']), ARRAY_FILTER_USE_KEY);
             }
         }
     }

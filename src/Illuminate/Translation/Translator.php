@@ -131,7 +131,7 @@ class Translator extends NamespacedItemResolver implements TranslatorContract
         // For JSON translations, the loaded files will contain the correct line.
         // Otherwise, we must assume we are handling typical translation file
         // and check if the returned line is not the same as the given key.
-        if (! is_null($this->loaded['*']['*'][$locale][$key] ?? null)) {
+        if (! \is_null($this->loaded['*']['*'][$locale][$key] ?? null)) {
             return true;
         }
 
@@ -169,7 +169,7 @@ class Translator extends NamespacedItemResolver implements TranslatorContract
             $locales = $fallback ? $this->localeArray($locale) : [$locale];
 
             foreach ($locales as $languageLineLocale) {
-                if (! is_null($line = $this->getLine(
+                if (! \is_null($line = $this->getLine(
                     $namespace, $group, $languageLineLocale, $item, $replace
                 ))) {
                     return $line;
@@ -196,9 +196,9 @@ class Translator extends NamespacedItemResolver implements TranslatorContract
     {
         $value = $this->get($key, $replace, $locale, $fallback);
 
-        if (! is_string($value)) {
+        if (! \is_string($value)) {
             throw new InvalidArgumentException(
-                sprintf('Translation value for key [%s] must be a string, %s given.', $key, gettype($value))
+                \sprintf('Translation value for key [%s] must be a string, %s given.', $key, \gettype($value))
             );
         }
 
@@ -216,9 +216,9 @@ class Translator extends NamespacedItemResolver implements TranslatorContract
     {
         $value = $this->get($key, $replace, $locale, $fallback);
 
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             throw new InvalidArgumentException(
-                sprintf('Translation value for key [%s] must be an array, %s given.', $key, gettype($value))
+                \sprintf('Translation value for key [%s] must be an array, %s given.', $key, \gettype($value))
             );
         }
 
@@ -243,7 +243,7 @@ class Translator extends NamespacedItemResolver implements TranslatorContract
         // number of elements in an instance. This allows developers to pass an array of
         // items without having to count it on their end first which gives bad syntax.
         if (is_countable($number)) {
-            $number = count($number);
+            $number = \count($number);
         }
 
         $replace['count'] ??= $number;
@@ -288,9 +288,9 @@ class Translator extends NamespacedItemResolver implements TranslatorContract
 
         $line = Arr::get($this->loaded[$namespace][$group][$locale], $item);
 
-        if (is_string($line)) {
+        if (\is_string($line)) {
             return $this->makeReplacements($line, $replace);
-        } elseif (is_array($line) && $line !== []) {
+        } elseif (\is_array($line) && $line !== []) {
             array_walk_recursive($line, function (&$value, $key) use ($replace): void {
                 $value = $this->makeReplacements($value, $replace);
             });
@@ -324,9 +324,9 @@ class Translator extends NamespacedItemResolver implements TranslatorContract
                 continue;
             }
 
-            if (is_object($value)) {
+            if (\is_object($value)) {
                 $value = isset($this->stringableHandlers[$value::class])
-                    ? call_user_func($this->stringableHandlers[$value::class], $value)
+                    ? \call_user_func($this->stringableHandlers[$value::class], $value)
                     : enum_value($value);
             }
 
@@ -408,7 +408,7 @@ class Translator extends NamespacedItemResolver implements TranslatorContract
         // Prevent infinite loops...
         $this->handleMissingTranslationKeys = false;
 
-        $key = call_user_func(
+        $key = \call_user_func(
             $this->missingTranslationKeyCallback,
             $key, $replace, $locale, $fallback
         ) ?? $key;
@@ -489,7 +489,7 @@ class Translator extends NamespacedItemResolver implements TranslatorContract
     {
         $locales = array_filter([$locale ?: $this->locale, $this->fallback]);
 
-        $determined = call_user_func($this->determineLocalesUsing ?: fn () => $locales, $locales);
+        $determined = \call_user_func($this->determineLocalesUsing ?: fn () => $locales, $locales);
 
         return array_values(array_unique($determined));
     }

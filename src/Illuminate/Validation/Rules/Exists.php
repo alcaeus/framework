@@ -16,7 +16,7 @@ class Exists implements Stringable
      */
     public function __toString()
     {
-        return rtrim(sprintf('exists:%s,%s,%s',
+        return rtrim(\sprintf('exists:%s,%s,%s',
             $this->table,
             $this->column,
             $this->formatWheres()

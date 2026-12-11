@@ -98,7 +98,7 @@ class Response extends SymfonyResponse
                $content instanceof Jsonable ||
                $content instanceof ArrayObject ||
                $content instanceof JsonSerializable ||
-               is_array($content);
+               \is_array($content);
     }
 
     /**

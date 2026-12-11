@@ -50,12 +50,12 @@ class PredisConnector implements Connector
         }
 
         $servers = array_map(function ($server) {
-            return is_array($server) ? $this->formatHost($server) : $server;
+            return \is_array($server) ? $this->formatHost($server) : $server;
         }, array_values($config));
 
         $options = array_merge($options, $clusterOptions, $clusterSpecificOptions);
 
-        if (isset($options['parameters']) && is_array($options['parameters'])) {
+        if (isset($options['parameters']) && \is_array($options['parameters'])) {
             $options['parameters'] = $this->formatRetry($options['parameters']);
         }
 
@@ -73,13 +73,13 @@ class PredisConnector implements Connector
     {
         $host = $config['host'] ?? null;
 
-        if (! is_string($host) || $host === '') {
+        if (! \is_string($host) || $host === '') {
             return $config;
         }
 
         $hostScheme = parse_url($host, PHP_URL_SCHEME);
 
-        if (! is_string($hostScheme)) {
+        if (! \is_string($hostScheme)) {
             return $config;
         }
 
@@ -100,7 +100,7 @@ class PredisConnector implements Connector
      */
     protected function formatRetry(array $config)
     {
-        if (! array_key_exists('retry', $config) || ! is_array($config['retry'])) {
+        if (! \array_key_exists('retry', $config) || ! \is_array($config['retry'])) {
             return $config;
         }
 

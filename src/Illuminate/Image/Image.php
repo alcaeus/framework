@@ -336,7 +336,7 @@ class Image implements Responsable, Stringable
      */
     public function toFormat(string $format): static
     {
-        if (! in_array($format, ['webp', 'jpg', 'jpeg', 'png', 'gif', 'avif', 'heic', 'heif', 'jxl', 'bmp'])) {
+        if (! \in_array($format, ['webp', 'jpg', 'jpeg', 'png', 'gif', 'avif', 'heic', 'heif', 'jxl', 'bmp'])) {
             throw new ImageException("The [{$format}] format is not supported.");
         }
 
@@ -374,7 +374,7 @@ class Image implements Responsable, Stringable
      */
     public function storeAs(string $path, ?string $name = null, ?string $disk = null, array $options = []): string|false
     {
-        if (is_null($name)) {
+        if (\is_null($name)) {
             [$path, $name] = ['', $path];
         }
 
@@ -394,7 +394,7 @@ class Image implements Responsable, Stringable
      */
     public function storePubliclyAs(string $path, ?string $name = null, ?string $disk = null, array $options = []): string|false
     {
-        if (is_null($name)) {
+        if (\is_null($name)) {
             [$path, $name] = ['', $path];
         }
 
@@ -495,7 +495,7 @@ class Image implements Responsable, Stringable
             $contents = $this->toBytes();
 
             // getimagesize() misreports HEIC's coded / padded frame size and can't read JXL, so read them via the driver...
-            if (in_array($this->mimeType(), ['image/heic', 'image/heif', 'image/x-heic', 'image/jxl', 'image/x-jxl'], true)) {
+            if (\in_array($this->mimeType(), ['image/heic', 'image/heif', 'image/x-heic', 'image/jxl', 'image/x-jxl'], true)) {
                 try {
                     return $this->resolveDriver()->dimensions($contents);
                 } catch (Throwable) {

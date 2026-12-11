@@ -35,7 +35,7 @@ class PostgresConnection extends Connection
         foreach ($bindings as $key => $value) {
             if ($value instanceof DateTimeInterface) {
                 $bindings[$key] = $value->format($grammar->getDateFormat());
-            } elseif (is_bool($value)) {
+            } elseif (\is_bool($value)) {
                 $bindings[$key] = $this->usesEmulatedPrepares()
                     ? ($value ? 'true' : 'false')
                     : (int) $value;
@@ -170,7 +170,7 @@ class PostgresConnection extends Connection
      */
     public function getSchemaBuilder()
     {
-        if (is_null($this->schemaGrammar)) {
+        if (\is_null($this->schemaGrammar)) {
             $this->useDefaultSchemaGrammar();
         }
 

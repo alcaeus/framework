@@ -29,7 +29,7 @@ class InteractsWithIOTest extends TestCase
             $calledTimes++;
         });
 
-        $this->assertSame(count($iterable), $calledTimes);
+        $this->assertSame(\count($iterable), $calledTimes);
         $this->assertSame($iterable, $result);
     }
 

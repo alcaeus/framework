@@ -142,7 +142,7 @@ class SendQueuedMailable
         if (! method_exists($this->mailable, 'retryUntil') && ! isset($this->mailable->retryUntil)) {
             $retryFor = $this->getAttributeValue($this->mailable, RetryFor::class);
 
-            return is_null($retryFor) ? null : Carbon::now()->addSeconds($retryFor);
+            return \is_null($retryFor) ? null : Carbon::now()->addSeconds($retryFor);
         }
 
         return $this->mailable->retryUntil ?? $this->mailable->retryUntil();

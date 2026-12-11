@@ -44,7 +44,7 @@ class BladeCachedViewsTest extends TestCase
         $compiler = Blade::getFacadeRoot();
         $path = join_paths(__DIR__, 'templates', 'echo-format.blade.php');
 
-        @mkdir(dirname($path), 0777, true);
+        @mkdir(\dirname($path), 0777, true);
         file_put_contents($path, '{{ $value }}');
 
         try {

@@ -64,14 +64,14 @@ class RateLimiter
 
         $limiter = $this->limiters[$resolvedName] ?? null;
 
-        if (! is_callable($limiter)) {
+        if (! \is_callable($limiter)) {
             return;
         }
 
         return function (...$args) use ($limiter) {
             $result = $limiter(...$args);
 
-            if (! is_array($result)) {
+            if (! \is_array($result)) {
                 return $result;
             }
 
@@ -105,7 +105,7 @@ class RateLimiter
             return false;
         }
 
-        if (is_null($result = $callback())) {
+        if (\is_null($result = $callback())) {
             $result = true;
         }
 

@@ -51,7 +51,7 @@ class Message
      */
     public function from($address, $name = null)
     {
-        is_array($address)
+        \is_array($address)
             ? $this->message->from(...$this->ensureAddressesAreSafe($address))
             : $this->message->from($this->createAddress($address, (string) $name));
 
@@ -67,7 +67,7 @@ class Message
      */
     public function sender($address, $name = null)
     {
-        is_array($address)
+        \is_array($address)
             ? $this->message->sender(...$this->ensureAddressesAreSafe($address))
             : $this->message->sender($this->createAddress($address, (string) $name));
 
@@ -100,7 +100,7 @@ class Message
     public function to($address, $name = null, $override = false)
     {
         if ($override) {
-            is_array($address)
+            \is_array($address)
                 ? $this->message->to(...$this->ensureAddressesAreSafe($address))
                 : $this->message->to($this->createAddress($address, (string) $name));
 
@@ -137,7 +137,7 @@ class Message
     public function cc($address, $name = null, $override = false)
     {
         if ($override) {
-            is_array($address)
+            \is_array($address)
                 ? $this->message->cc(...$this->ensureAddressesAreSafe($address))
                 : $this->message->cc($this->createAddress($address, (string) $name));
 
@@ -174,7 +174,7 @@ class Message
     public function bcc($address, $name = null, $override = false)
     {
         if ($override) {
-            is_array($address)
+            \is_array($address)
                 ? $this->message->bcc(...$this->ensureAddressesAreSafe($address))
                 : $this->message->bcc($this->createAddress($address, (string) $name));
 
@@ -222,19 +222,19 @@ class Message
      */
     protected function addAddresses($address, $name, $type)
     {
-        if (is_array($address)) {
+        if (\is_array($address)) {
             $type = lcfirst($type);
 
             $addresses = (new Collection($address))->map(function ($address, $key) {
-                if (is_string($key) && is_string($address)) {
+                if (\is_string($key) && \is_string($address)) {
                     return $this->createAddress($key, $address);
                 }
 
-                if (is_array($address)) {
+                if (\is_array($address)) {
                     return $this->createAddress($address['email'] ?? $address['address'], $address['name'] ?? null);
                 }
 
-                if (is_null($address)) {
+                if (\is_null($address)) {
                     return $this->createAddress($key);
                 }
 
@@ -273,7 +273,7 @@ class Message
     {
         $addressString = $address instanceof Address ? $address->getAddress() : $address;
 
-        if (is_string($addressString) && preg_match('/[\r\n]/', $addressString) > 0) {
+        if (\is_string($addressString) && preg_match('/[\r\n]/', $addressString) > 0) {
             throw new InvalidArgumentException('Email addresses may not contain line break characters.');
         }
 

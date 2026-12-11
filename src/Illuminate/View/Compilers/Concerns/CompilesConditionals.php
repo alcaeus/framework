@@ -392,7 +392,7 @@ trait CompilesConditionals
     {
         $parts = explode(',', $this->stripParentheses($expression));
 
-        if (count($parts) > 2) {
+        if (\count($parts) > 2) {
             $last = array_pop($parts);
 
             $parts = [
@@ -414,7 +414,7 @@ trait CompilesConditionals
     {
         $parts = explode(',', $this->stripParentheses($expression));
 
-        if (count($parts) > 2) {
+        if (\count($parts) > 2) {
             $last = array_pop($parts);
 
             $parts = [

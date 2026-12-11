@@ -38,12 +38,12 @@ trait TransformsToResource
         }
 
         foreach (static::guessResourceName() as $resourceClass) {
-            if (is_string($resourceClass) && class_exists($resourceClass)) {
+            if (\is_string($resourceClass) && class_exists($resourceClass)) {
                 return $resourceClass::make($this);
             }
         }
 
-        throw new LogicException(sprintf('Failed to find resource class for model [%s].', $this::class));
+        throw new LogicException(\sprintf('Failed to find resource class for model [%s].', $this::class));
     }
 
     /**
@@ -65,7 +65,7 @@ trait TransformsToResource
             ? Str::beforeLast($relativeNamespace, '\\'.class_basename($modelClass))
             : '';
 
-        $potentialResource = sprintf(
+        $potentialResource = \sprintf(
             '%s\\Http\\Resources\\%s%s',
             Str::before($modelClass, '\\Models'),
             (string) $relativeNamespace !== '' ? $relativeNamespace.'\\' : '',

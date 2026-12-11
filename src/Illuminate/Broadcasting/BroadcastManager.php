@@ -181,7 +181,7 @@ class BroadcastManager implements FactoryContract
     public function queue($event)
     {
         if ($event instanceof ShouldBroadcastNow ||
-            (is_object($event) &&
+            (\is_object($event) &&
              method_exists($event, 'shouldBroadcastNow') &&
              $event->shouldBroadcastNow()) ||
             $this->broadcastsToSynchronousMercureConnections($event)) {
@@ -293,7 +293,7 @@ class BroadcastManager implements FactoryContract
     {
         $config = $this->getConfig($name);
 
-        if (is_null($config)) {
+        if (\is_null($config)) {
             throw new InvalidArgumentException("Broadcast connection [{$name}] is not defined.");
         }
 
@@ -448,7 +448,7 @@ class BroadcastManager implements FactoryContract
      */
     protected function getConfig($name)
     {
-        if (! is_null($name) && $name !== 'null') {
+        if (! \is_null($name) && $name !== 'null') {
             return $this->app['config']["broadcasting.connections.{$name}"];
         }
 
@@ -518,7 +518,7 @@ class BroadcastManager implements FactoryContract
      */
     protected function rescue(Closure $callback)
     {
-        if (function_exists('rescue')) {
+        if (\function_exists('rescue')) {
             return rescue($callback);
         }
 

@@ -225,7 +225,7 @@ abstract class HasOneOrMany extends Relation
      */
     public function findOrNew($id, $columns = ['*'])
     {
-        if (is_null($instance = $this->find($id, $columns))) {
+        if (\is_null($instance = $this->find($id, $columns))) {
             $instance = $this->related->newInstance();
 
             $this->setForeignAttributesForCreate($instance);
@@ -242,7 +242,7 @@ abstract class HasOneOrMany extends Relation
      */
     public function firstOrNew(array $attributes = [], Closure|array $values = [])
     {
-        if (is_null($instance = $this->where($attributes)->first())) {
+        if (\is_null($instance = $this->where($attributes)->first())) {
             $instance = $this->related->newInstance(array_merge($attributes, value($values)));
 
             $this->setForeignAttributesForCreate($instance);
@@ -259,7 +259,7 @@ abstract class HasOneOrMany extends Relation
      */
     public function firstOrCreate(array $attributes = [], Closure|array $values = [])
     {
-        if (is_null($instance = (clone $this)->where($attributes)->first())) {
+        if (\is_null($instance = (clone $this)->where($attributes)->first())) {
             $instance = $this->createOrFirst($attributes, $values);
         }
 
@@ -355,7 +355,7 @@ abstract class HasOneOrMany extends Relation
      */
     public function upsert(array $values, $uniqueBy, $update = null)
     {
-        if (! empty($values) && ! is_array(array_first($values))) {
+        if (! empty($values) && ! \is_array(array_first($values))) {
             $values = [$values];
         }
 
@@ -535,7 +535,7 @@ abstract class HasOneOrMany extends Relation
         foreach ($this->getQuery()->pendingAttributes as $key => $value) {
             $attributes ??= $model->getAttributes();
 
-            if (! array_key_exists($key, $attributes)) {
+            if (! \array_key_exists($key, $attributes)) {
                 $model->setAttribute($key, $value);
             }
         }

@@ -31,7 +31,7 @@ class AnyOf implements Rule, ValidatorAwareRule
      */
     public function __construct($rules)
     {
-        if (! is_array($rules)) {
+        if (! \is_array($rules)) {
             throw new InvalidArgumentException('The provided value must be an array of validation rules.');
         }
 

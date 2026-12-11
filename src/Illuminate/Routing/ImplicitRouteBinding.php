@@ -47,7 +47,7 @@ class ImplicitRouteBinding
 
             if ($parent instanceof UrlRoutable &&
                 ! $route->preventsScopedBindings() &&
-                ($route->enforcesScopedBindings() || array_key_exists($parameterName, $route->bindingFields()))) {
+                ($route->enforcesScopedBindings() || \array_key_exists($parameterName, $route->bindingFields()))) {
                 $childRouteBindingMethod = $route->allowsTrashedBindings() && $instance::isSoftDeletable()
                     ? 'resolveSoftDeletableChildRouteBinding'
                     : 'resolveChildRouteBinding';
@@ -93,7 +93,7 @@ class ImplicitRouteBinding
                 ? $parameterValue
                 : $backedEnumClass::tryFrom((string) $parameterValue);
 
-            if (is_null($backedEnum)) {
+            if (\is_null($backedEnum)) {
                 throw new BackedEnumCaseNotFoundException($backedEnumClass, $parameterValue);
             }
 
@@ -112,11 +112,11 @@ class ImplicitRouteBinding
      */
     protected static function getParameterName($name, $parameters)
     {
-        if (array_key_exists($name, $parameters)) {
+        if (\array_key_exists($name, $parameters)) {
             return $name;
         }
 
-        if (array_key_exists($snakedName = Str::snake($name), $parameters)) {
+        if (\array_key_exists($snakedName = Str::snake($name), $parameters)) {
             return $snakedName;
         }
     }

@@ -41,7 +41,7 @@ class AsCollection implements Castable
                     throw new InvalidArgumentException('The provided class must extend ['.Collection::class.'].');
                 }
 
-                if (! is_array($data)) {
+                if (! \is_array($data)) {
                     return null;
                 }
 
@@ -51,18 +51,18 @@ class AsCollection implements Castable
                     return $instance;
                 }
 
-                if (is_string($this->arguments[1])) {
+                if (\is_string($this->arguments[1])) {
                     $this->arguments[1] = Str::parseCallback($this->arguments[1]);
                 }
 
-                return is_callable($this->arguments[1])
+                return \is_callable($this->arguments[1])
                     ? $instance->map($this->arguments[1])
                     : $instance->mapInto($this->arguments[1][0]);
             }
 
             public function set($model, $key, $value, $attributes)
             {
-                if (is_null($value) && in_array('nullable', $this->arguments, true)) {
+                if (\is_null($value) && \in_array('nullable', $this->arguments, true)) {
                     return [$key => null];
                 }
 
@@ -95,7 +95,7 @@ class AsCollection implements Castable
      */
     public static function using($class, $map = null)
     {
-        if (is_array($map) && is_callable($map)) {
+        if (\is_array($map) && \is_callable($map)) {
             $map = $map[0].'@'.$map[1];
         }
 
@@ -111,7 +111,7 @@ class AsCollection implements Castable
      */
     public static function nullable($class = null, $map = null)
     {
-        if (is_array($map) && is_callable($map)) {
+        if (\is_array($map) && \is_callable($map)) {
             $map = $map[0].'@'.$map[1];
         }
 

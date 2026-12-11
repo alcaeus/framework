@@ -42,7 +42,7 @@ trait CreatesMercureDrivers
 
         if (str_starts_with($hub->getCookieName(), '__') &&
             parse_url($hub->getPublicUrl(), PHP_URL_SCHEME) === 'http') {
-            throw new InvalidArgumentException(sprintf('The Mercure "%s" cookie requires an "https" hub "public_url". Use HTTPS, or configure a "cookie_name" without the "__Secure-" or "__Host-" prefix for plain-HTTP development.', $hub->getCookieName()));
+            throw new InvalidArgumentException(\sprintf('The Mercure "%s" cookie requires an "https" hub "public_url". Use HTTPS, or configure a "cookie_name" without the "__Secure-" or "__Host-" prefix for plain-HTTP development.', $hub->getCookieName()));
         }
 
         return new MercureBroadcaster(
@@ -185,7 +185,7 @@ trait CreatesMercureDrivers
 
         $key = base64_decode($encodedKey, true);
 
-        if ($key === false || strlen($key) !== 32) {
+        if ($key === false || \strlen($key) !== 32) {
             throw new InvalidArgumentException('The Mercure "encryption_key" configuration value must be a base64-encoded 32-byte key. You may generate one with: php -r "echo base64_encode(random_bytes(32));"');
         }
 
@@ -228,7 +228,7 @@ trait CreatesMercureDrivers
         $secret = ($config[$side.'_secret'] ?? null) ?: ($config['secret'] ?? null);
 
         if (empty($secret)) {
-            throw new InvalidArgumentException(sprintf(
+            throw new InvalidArgumentException(\sprintf(
                 'The Mercure broadcasting connection requires a "secret" (or "%s_secret") configuration value.', $side
             ));
         }
@@ -237,8 +237,8 @@ trait CreatesMercureDrivers
 
         $minimumLength = ['HS256' => 32, 'HS384' => 48, 'HS512' => 64][$algorithm] ?? 0;
 
-        if (strlen($secret) < $minimumLength) {
-            throw new InvalidArgumentException(sprintf(
+        if (\strlen($secret) < $minimumLength) {
+            throw new InvalidArgumentException(\sprintf(
                 'The Mercure "secret" (or "%s_secret") configuration value must be at least %d bytes long to sign %s tokens.',
                 $side, $minimumLength, $algorithm
             ));

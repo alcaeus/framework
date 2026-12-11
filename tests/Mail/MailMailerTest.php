@@ -335,7 +335,7 @@ class MailMailerTest extends TestCase
             $views[] = $view;
         }
 
-        $factory->expects('make')->times(count($views))->returns(...$views);
+        $factory->expects('make')->times(\count($views))->returns(...$views);
 
         return $factory;
     }

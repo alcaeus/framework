@@ -17,7 +17,7 @@ class Argon2IdHasher extends ArgonHasher
      */
     public function check(#[\SensitiveParameter] $value, $hashedValue, array $options = [])
     {
-        if (is_null($hashedValue) || (string) $hashedValue === '') {
+        if (\is_null($hashedValue) || (string) $hashedValue === '') {
             return false;
         }
 

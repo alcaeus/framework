@@ -195,7 +195,7 @@ class DatabaseTruncationTest extends TestCase
         $schema = Double::for($builder ?? Builder::class);
         $schema->expects('getTables')->with($schemas)->returns(empty($schemas)
                 ? $allTables
-                : array_filter($allTables, fn ($table) => in_array($table['schema'], $schemas)));
+                : array_filter($allTables, fn ($table) => \in_array($table['schema'], $schemas)));
         $schema->expects('getCurrentSchemaListing')->returns($schemas);
 
         $connection = Double::for(Connection::class);
@@ -218,7 +218,7 @@ class DatabaseTruncationTest extends TestCase
                 return $query;
             });
             $query->allows('first')->resolves(function () use ($tablesWithRows, &$columns): object {
-                return (object) array_map(fn ($table) => in_array($table, $tablesWithRows), $columns);
+                return (object) array_map(fn ($table) => \in_array($table, $tablesWithRows), $columns);
             });
 
             return $query;
@@ -228,7 +228,7 @@ class DatabaseTruncationTest extends TestCase
             $table->from = $tableName;
             $table->allows('selectRaw')->returns($table);
             $table->allows('limit')->returns($table);
-            $table->allows('exists')->returns(! in_array($tableName, $emptiedTables));
+            $table->allows('exists')->returns(! \in_array($tableName, $emptiedTables));
             $table->allows('truncate')->resolves(function () use (&$actual, $tableName): void {
                 $actual[] = $tableName;
             });

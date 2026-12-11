@@ -92,7 +92,7 @@ class ChannelListCommand extends Command
 
             $dots = empty($dots) ? $dots : " $dots";
 
-            return sprintf(
+            return \sprintf(
                 '  <fg=blue;options=bold>%s</> %s<fg=white>%s</><fg=#6C7280>%s</>',
                 $channelName,
                 $spaces,
@@ -132,9 +132,9 @@ class ChannelListCommand extends Command
      */
     public static function getTerminalWidth()
     {
-        return is_null(static::$terminalWidthResolver)
+        return \is_null(static::$terminalWidthResolver)
             ? (new Terminal)->getWidth()
-            : call_user_func(static::$terminalWidthResolver);
+            : \call_user_func(static::$terminalWidthResolver);
     }
 
     /**

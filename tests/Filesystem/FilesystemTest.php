@@ -151,7 +151,7 @@ class FilesystemTest extends TestCase
         file_put_contents(self::$tempDir.'/file.txt', 'Hello World');
         $files = new Filesystem;
         $files->chmod(self::$tempDir.'/file.txt', 0755);
-        $filePermission = substr(sprintf('%o', fileperms(self::$tempDir.'/file.txt')), -4);
+        $filePermission = substr(\sprintf('%o', fileperms(self::$tempDir.'/file.txt')), -4);
         $expectedPermissions = DIRECTORY_SEPARATOR === '\\' ? '0666' : '0755';
         $this->assertEquals($expectedPermissions, $filePermission);
     }
@@ -627,7 +627,7 @@ class FilesystemTest extends TestCase
                 $files->put(self::$tempDir.'/file.txt', $content, true);
                 $read = $files->get(self::$tempDir.'/file.txt', true);
 
-                terminate($this, strlen($read) === strlen($content) ? 1 : 0);
+                terminate($this, \strlen($read) === \strlen($content) ? 1 : 0);
             }
         }
 
@@ -647,8 +647,8 @@ class FilesystemTest extends TestCase
         $filesystem->requireOnce(self::$tempDir.'/scripts/foo.php');
         file_put_contents(self::$tempDir.'/scripts/foo.php', '<?php function random_function_xyz_changed(){};');
         $filesystem->requireOnce(self::$tempDir.'/scripts/foo.php');
-        $this->assertTrue(function_exists('random_function_xyz'));
-        $this->assertFalse(function_exists('random_function_xyz_changed'));
+        $this->assertTrue(\function_exists('random_function_xyz'));
+        $this->assertFalse(\function_exists('random_function_xyz_changed'));
     }
 
     public function testRequireOnceThrowsExceptionNonexisitingFile()
@@ -747,7 +747,7 @@ class FilesystemTest extends TestCase
     private function getFilePermissions($file)
     {
         $filePerms = fileperms($file);
-        $filePerms = substr(sprintf('%o', $filePerms), -3);
+        $filePerms = substr(\sprintf('%o', $filePerms), -3);
 
         return (int) base_convert($filePerms, 8, 10);
     }
@@ -763,7 +763,7 @@ class FilesystemTest extends TestCase
 
         $this->assertTrue($files->exists($filePath));
         $this->assertSame($testContent, $files->get($filePath));
-        $this->assertEquals(strlen($testContent), $files->size($filePath));
+        $this->assertEquals(\strlen($testContent), $files->size($filePath));
     }
 
     public function testDirectoryOperationsWithSubdirectories()

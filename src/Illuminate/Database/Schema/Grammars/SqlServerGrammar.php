@@ -56,7 +56,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileTableExists($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select (case when object_id(%s, \'U\') is null then 0 else 1 end) as [exists]',
             $this->quoteString($schema ? $schema.'.'.$table : $table)
         );
@@ -105,7 +105,7 @@ class SqlServerGrammar extends Grammar
     protected function compileSchemaWhereClause($schema, $column)
     {
         return match (true) {
-            ! empty($schema) && is_array($schema) => " and $column in (".$this->quoteString($schema).')',
+            ! empty($schema) && \is_array($schema) => " and $column in (".$this->quoteString($schema).')',
             ! empty($schema) => " and $column = ".$this->quoteString($schema),
             default => '',
         };
@@ -120,7 +120,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileColumns($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select col.name, type.name as type_name, '
             .'col.max_length as length, col.precision as precision, col.scale as places, '
             .'col.is_nullable as nullable, def.definition as [default], '
@@ -150,7 +150,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileIndexes($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             "select idx.name as name, string_agg(col.name, ',') within group (order by idxcol.key_ordinal) as columns, "
             .'idx.type_desc as [type], idx.is_unique as [unique], idx.is_primary_key as [primary] '
             .'from sys.indexes as idx '
@@ -174,7 +174,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileForeignKeys($schema, $table)
     {
-        return sprintf(
+        return \sprintf(
             'select fk.name as name, '
             ."string_agg(lc.name, ',') within group (order by fkc.constraint_column_id) as columns, "
             .'fs.name as foreign_schema, ft.name as foreign_table, '
@@ -203,7 +203,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileCreate(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('create table %s (%s)',
+        return \sprintf('create table %s (%s)',
             $this->wrapTable($blueprint, $blueprint->temporary ? '#'.$this->connection->getTablePrefix() : null),
             implode(', ', $this->getColumns($blueprint))
         );
@@ -216,7 +216,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileAdd(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('alter table %s add %s',
+        return \sprintf('alter table %s add %s',
             $this->wrapTable($blueprint),
             $this->getColumn($blueprint, $command->column)
         );
@@ -225,7 +225,7 @@ class SqlServerGrammar extends Grammar
     /** @inheritDoc */
     public function compileRenameColumn(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf("sp_rename %s, %s, N'COLUMN'",
+        return \sprintf("sp_rename %s, %s, N'COLUMN'",
             $this->quoteString($this->wrapTable($blueprint).'.'.$this->wrap($command->from)),
             $this->wrap($command->to)
         );
@@ -236,7 +236,7 @@ class SqlServerGrammar extends Grammar
     {
         return [
             $this->compileDropDefaultConstraint($blueprint, $command),
-            sprintf('alter table %s alter column %s',
+            \sprintf('alter table %s alter column %s',
                 $this->wrapTable($blueprint),
                 $this->getColumn($blueprint, $command->column),
             ),
@@ -250,7 +250,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compilePrimary(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('alter table %s add constraint %s primary key (%s)',
+        return \sprintf('alter table %s add constraint %s primary key (%s)',
             $this->wrapTable($blueprint),
             $this->wrap($command->index),
             $this->columnize($command->columns)
@@ -264,7 +264,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileUnique(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('create unique index %s on %s (%s)%s',
+        return \sprintf('create unique index %s on %s (%s)%s',
             $this->wrap($command->index),
             $this->wrapTable($blueprint),
             $this->columnize($command->columns),
@@ -279,7 +279,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileIndex(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('create index %s on %s (%s)%s',
+        return \sprintf('create index %s on %s (%s)%s',
             $this->wrap($command->index),
             $this->wrapTable($blueprint),
             $this->columnize($command->columns),
@@ -294,7 +294,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileSpatialIndex(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('create spatial index %s on %s (%s)',
+        return \sprintf('create spatial index %s on %s (%s)',
             $this->wrap($command->index),
             $this->wrapTable($blueprint),
             $this->columnize($command->columns)
@@ -308,8 +308,8 @@ class SqlServerGrammar extends Grammar
      */
     public function compileDefault(Blueprint $blueprint, Fluent $command)
     {
-        if ($command->column->change && ! is_null($command->column->default)) {
-            return sprintf('alter table %s add default %s for %s',
+        if ($command->column->change && ! \is_null($command->column->default)) {
+            return \sprintf('alter table %s add default %s for %s',
                 $this->wrapTable($blueprint),
                 $this->getDefaultValue($command->column->default),
                 $this->wrap($command->column)
@@ -334,7 +334,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileDropIfExists(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('if object_id(%s, \'U\') is not null drop table %s',
+        return \sprintf('if object_id(%s, \'U\') is not null drop table %s',
             $this->quoteString($this->wrapTable($blueprint)),
             $this->wrapTable($blueprint)
         );
@@ -459,7 +459,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileRename(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('sp_rename %s, %s',
+        return \sprintf('sp_rename %s, %s',
             $this->quoteString($this->wrapTable($blueprint)),
             $this->wrapTable($command->to)
         );
@@ -472,7 +472,7 @@ class SqlServerGrammar extends Grammar
      */
     public function compileRenameIndex(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf("sp_rename %s, %s, N'INDEX'",
+        return \sprintf("sp_rename %s, %s, N'INDEX'",
             $this->quoteString($this->wrapTable($blueprint).'.'.$this->wrap($command->from)),
             $this->wrap($command->to)
         );
@@ -689,7 +689,7 @@ class SqlServerGrammar extends Grammar
      */
     protected function typeEnum(Fluent $column)
     {
-        return sprintf(
+        return \sprintf(
             'nvarchar(255) check ("%s" in (%s))',
             $column->name,
             $this->quoteString($column->allowed)
@@ -895,7 +895,7 @@ class SqlServerGrammar extends Grammar
      */
     protected function modifyCollate(Blueprint $blueprint, Fluent $column)
     {
-        if (! is_null($column->collation)) {
+        if (! \is_null($column->collation)) {
             return ' collate '.$column->collation;
         }
     }
@@ -919,7 +919,7 @@ class SqlServerGrammar extends Grammar
      */
     protected function modifyDefault(Blueprint $blueprint, Fluent $column)
     {
-        if (! $column->change && ! is_null($column->default)) {
+        if (! $column->change && ! \is_null($column->default)) {
             return ' default '.$this->getDefaultValue($column->default);
         }
     }
@@ -931,7 +931,7 @@ class SqlServerGrammar extends Grammar
      */
     protected function modifyIncrement(Blueprint $blueprint, Fluent $column)
     {
-        if (! $column->change && in_array($column->type, $this->serials) && $column->autoIncrement) {
+        if (! $column->change && \in_array($column->type, $this->serials) && $column->autoIncrement) {
             return $this->hasCommand($blueprint, 'primary') ? ' identity' : ' identity primary key';
         }
     }
@@ -964,7 +964,7 @@ class SqlServerGrammar extends Grammar
      */
     public function quoteString($value)
     {
-        if (is_array($value)) {
+        if (\is_array($value)) {
             return implode(', ', array_map([$this, __FUNCTION__], $value));
         }
 

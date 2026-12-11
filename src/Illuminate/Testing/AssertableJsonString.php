@@ -43,7 +43,7 @@ class AssertableJsonString implements ArrayAccess, Countable
             $this->decoded = $jsonable->jsonSerialize();
         } elseif ($jsonable instanceof Jsonable) {
             $this->decoded = json_decode($jsonable->toJson(), true);
-        } elseif (is_array($jsonable)) {
+        } elseif (\is_array($jsonable)) {
             $this->decoded = $jsonable;
         } else {
             $this->decoded = json_decode($jsonable, true);
@@ -69,7 +69,7 @@ class AssertableJsonString implements ArrayAccess, Countable
      */
     public function assertCount(int $count, $key = null)
     {
-        if (! is_null($key)) {
+        if (! \is_null($key)) {
             PHPUnit::assertCount(
                 $count, data_get($this->decoded, $key),
                 "Failed to assert that the response count matched the expected {$count}"
@@ -277,18 +277,18 @@ class AssertableJsonString implements ArrayAccess, Countable
      */
     public function assertStructure(?array $structure = null, $responseData = null, bool $exact = false)
     {
-        if (is_null($structure)) {
+        if (\is_null($structure)) {
             return $this->assertSimilar($this->decoded);
         }
 
-        if (! is_null($responseData)) {
+        if (! \is_null($responseData)) {
             return (new static($responseData))->assertStructure($structure, null, $exact);
         }
 
         if ($exact) {
             PHPUnit::assertIsArray($this->decoded);
 
-            $keys = (new Collection($structure))->map(fn ($value, $key) => is_array($value) ? $key : $value)->values();
+            $keys = (new Collection($structure))->map(fn ($value, $key) => \is_array($value) ? $key : $value)->values();
 
             if ($keys->all() !== ['*']) {
                 PHPUnit::assertEquals($keys->sort()->values()->all(), (new Collection($this->decoded))->keys()->sort()->values()->all());
@@ -296,13 +296,13 @@ class AssertableJsonString implements ArrayAccess, Countable
         }
 
         foreach ($structure as $key => $value) {
-            if (is_array($value) && $key === '*') {
+            if (\is_array($value) && $key === '*') {
                 PHPUnit::assertIsArray($this->decoded);
 
                 foreach ($this->decoded as $responseDataItem) {
                     $this->assertStructure($structure['*'], $responseDataItem, $exact);
                 }
-            } elseif (is_array($value)) {
+            } elseif (\is_array($value)) {
                 PHPUnit::assertArrayHasKey($key, $this->decoded);
 
                 $this->assertStructure($structure[$key], $this->decoded[$key], $exact);
@@ -388,7 +388,7 @@ class AssertableJsonString implements ArrayAccess, Countable
      */
     public function count(): int
     {
-        return count($this->decoded);
+        return \count($this->decoded);
     }
 
     /**

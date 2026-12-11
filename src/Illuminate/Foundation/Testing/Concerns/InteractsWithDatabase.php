@@ -33,7 +33,7 @@ trait InteractsWithDatabase
             return $this;
         }
 
-        if ($data !== [] && array_is_list($data) && array_all($data, fn ($row) => is_array($row))) {
+        if ($data !== [] && array_is_list($data) && array_all($data, fn ($row) => \is_array($row))) {
             foreach ($data as $row) {
                 $this->assertDatabaseHas($table, $row, $connection);
             }
@@ -73,7 +73,7 @@ trait InteractsWithDatabase
             return $this;
         }
 
-        if ($data !== [] && array_is_list($data) && array_all($data, fn ($row) => is_array($row))) {
+        if ($data !== [] && array_is_list($data) && array_all($data, fn ($row) => \is_array($row))) {
             foreach ($data as $row) {
                 $this->assertDatabaseMissing($table, $row, $connection);
             }
@@ -173,7 +173,7 @@ trait InteractsWithDatabase
             );
         }
 
-        if ($data !== [] && array_is_list($data) && array_all($data, fn ($row) => is_array($row))) {
+        if ($data !== [] && array_is_list($data) && array_all($data, fn ($row) => \is_array($row))) {
             foreach ($data as $row) {
                 $this->assertSoftDeleted($table, $row, $connection, $deletedAtColumn);
             }
@@ -221,7 +221,7 @@ trait InteractsWithDatabase
             );
         }
 
-        if ($data !== [] && array_is_list($data) && array_all($data, fn ($row) => is_array($row))) {
+        if ($data !== [] && array_is_list($data) && array_all($data, fn ($row) => \is_array($row))) {
             foreach ($data as $row) {
                 $this->assertNotSoftDeleted($table, $row, $connection, $deletedAtColumn);
             }
@@ -277,7 +277,7 @@ trait InteractsWithDatabase
         $actual = 0;
 
         $connectionInstance->listen(function (QueryExecuted $event) use (&$actual, $connectionInstance, $connection): void {
-            if (is_null($connection) || $connectionInstance === $event->connection) {
+            if (\is_null($connection) || $connectionInstance === $event->connection) {
                 $actual++;
             }
         });
@@ -315,7 +315,7 @@ trait InteractsWithDatabase
     {
         if ($value instanceof Jsonable) {
             $value = $value->toJson();
-        } elseif (is_array($value) || is_object($value)) {
+        } elseif (\is_array($value) || \is_object($value)) {
             $value = json_encode($value);
         }
 

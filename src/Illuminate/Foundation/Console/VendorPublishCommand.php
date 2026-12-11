@@ -147,7 +147,7 @@ class VendorPublishCommand extends Command
                 scroll: 15,
             );
 
-        if ($choice == $choices[0] || is_null($choice)) {
+        if ($choice == $choices[0] || \is_null($choice)) {
             return;
         }
 
@@ -195,8 +195,8 @@ class VendorPublishCommand extends Command
     {
         $pathsToPublish = $this->pathsToPublish($tag);
 
-        if ($publishing = count($pathsToPublish) > 0) {
-            $this->components->info(sprintf(
+        if ($publishing = \count($pathsToPublish) > 0) {
+            $this->components->info(\sprintf(
                 'Publishing %sassets',
                 $tag ? "[$tag] " : '',
             ));
@@ -259,19 +259,19 @@ class VendorPublishCommand extends Command
             || ($this->option('existing') && $this->files->exists($to))) {
             $to = $this->ensureMigrationNameIsUpToDate($from, $to);
 
-            $this->createParentDirectory(dirname($to));
+            $this->createParentDirectory(\dirname($to));
 
             $this->files->copy($from, $to);
 
             $this->status($from, $to, 'file');
         } else {
             if ($this->option('existing')) {
-                $this->components->twoColumnDetail(sprintf(
+                $this->components->twoColumnDetail(\sprintf(
                     'File [%s] does not exist',
                     str_replace(base_path().'/', '', $to),
                 ), '<fg=yellow;options=bold>SKIPPED</>');
             } else {
-                $this->components->twoColumnDetail(sprintf(
+                $this->components->twoColumnDetail(\sprintf(
                     'File [%s] already exists',
                     str_replace(base_path().'/', '', realpath($to)),
                 ), '<fg=yellow;options=bold>SKIPPED</>');
@@ -383,7 +383,7 @@ class VendorPublishCommand extends Command
 
         $to = str_replace(base_path().'/', '', realpath($to));
 
-        $this->components->task(sprintf(
+        $this->components->task(\sprintf(
             'Copying %s [%s] to [%s]',
             $type,
             $from,

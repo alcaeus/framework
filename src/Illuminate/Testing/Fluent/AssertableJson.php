@@ -38,7 +38,7 @@ class AssertableJson implements Arrayable
      */
     protected function dotPath(string $key = ''): string
     {
-        if (is_null($this->path)) {
+        if (\is_null($this->path)) {
             return $key;
         }
 
@@ -65,7 +65,7 @@ class AssertableJson implements Arrayable
         $props = $this->prop($key);
         $path = $this->dotPath($key);
 
-        PHPUnit::assertIsArray($props, sprintf('Property [%s] is not scopeable.', $path));
+        PHPUnit::assertIsArray($props, \sprintf('Property [%s] is not scopeable.', $path));
 
         $scope = new static($props, $path);
         $callback($scope);
@@ -87,7 +87,7 @@ class AssertableJson implements Arrayable
 
         PHPUnit::assertNotEmpty($props, $path === ''
             ? 'Cannot scope directly onto the first element of the root level because it is empty.'
-            : sprintf('Cannot scope directly onto the first element of property [%s] because it is empty.', $path)
+            : \sprintf('Cannot scope directly onto the first element of property [%s] because it is empty.', $path)
         );
 
         $key = array_keys($props)[0];
@@ -110,7 +110,7 @@ class AssertableJson implements Arrayable
 
         PHPUnit::assertNotEmpty($props, $path === ''
             ? 'Cannot scope directly onto each element of the root level because it is empty.'
-            : sprintf('Cannot scope directly onto each element of property [%s] because it is empty.', $path)
+            : \sprintf('Cannot scope directly onto each element of property [%s] because it is empty.', $path)
         );
 
         foreach (array_keys($props) as $key) {

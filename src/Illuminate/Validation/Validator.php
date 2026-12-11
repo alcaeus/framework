@@ -382,7 +382,7 @@ class Validator implements ValidatorContract
         $newData = [];
 
         foreach ($data as $key => $value) {
-            if (is_array($value)) {
+            if (\is_array($value)) {
                 $value = $this->parseData($value);
             }
 
@@ -409,7 +409,7 @@ class Validator implements ValidatorContract
         $originalData = [];
 
         foreach ($data as $key => $value) {
-            $originalData[$this->replacePlaceholderInString($key)] = is_array($value)
+            $originalData[$this->replacePlaceholderInString($key)] = \is_array($value)
                 ? $this->replacePlaceholders($value)
                 : $value;
         }
@@ -451,7 +451,7 @@ class Validator implements ValidatorContract
      */
     public function after($callback)
     {
-        if (is_array($callback) && ! is_callable($callback)) {
+        if (\is_array($callback) && ! \is_callable($callback)) {
             foreach ($callback as $rule) {
                 $this->after(method_exists($rule, 'after') ? $rule->after(...) : $rule);
             }
@@ -613,7 +613,7 @@ class Validator implements ValidatorContract
     public function validate()
     {
         if ($this->fails()) {
-            throw is_string($this->exception) ? new $this->exception($this) : $this->exception;
+            throw \is_string($this->exception) ? new $this->exception($this) : $this->exception;
         }
 
         return $this->validated();
@@ -647,7 +647,7 @@ class Validator implements ValidatorContract
      */
     public function safe(?array $keys = null)
     {
-        return is_array($keys)
+        return \is_array($keys)
             ? (new ValidatedInput($this->validated()))->only($keys)
             : new ValidatedInput($this->validated());
     }
@@ -666,7 +666,7 @@ class Validator implements ValidatorContract
         }
 
         if ($this->messages->isNotEmpty()) {
-            throw is_string($this->exception) ? new $this->exception($this) : $this->exception;
+            throw \is_string($this->exception) ? new $this->exception($this) : $this->exception;
         }
 
         $results = [];
@@ -679,7 +679,7 @@ class Validator implements ValidatorContract
             $value = data_get($this->getData(), $key, $missingValue);
 
             if ($this->excludeUnvalidatedArrayKeys &&
-                (in_array('array', $rules) || in_array('list', $rules)) &&
+                (\in_array('array', $rules) || \in_array('list', $rules)) &&
                 $value !== null &&
                 isset($parentKeys[$key])) {
                 continue;
@@ -780,7 +780,7 @@ class Validator implements ValidatorContract
      */
     protected function dependsOnOtherFields($rule)
     {
-        return in_array($rule, $this->dependentRules);
+        return \in_array($rule, $this->dependentRules);
     }
 
     /**
@@ -819,11 +819,11 @@ class Validator implements ValidatorContract
                 $this->implicitAttributeKeys[$unparsed] = [];
 
                 foreach ($parsed as $expanded) {
-                    $this->implicitAttributeKeys[$unparsed][gettype($expanded)][$expanded] = true;
+                    $this->implicitAttributeKeys[$unparsed][\gettype($expanded)][$expanded] = true;
                 }
             }
 
-            if (isset($this->implicitAttributeKeys[$unparsed][gettype($attribute)][$attribute])) {
+            if (isset($this->implicitAttributeKeys[$unparsed][\gettype($attribute)][$attribute])) {
                 return $unparsed;
             }
         }
@@ -865,7 +865,7 @@ class Validator implements ValidatorContract
      */
     protected function isValidatable($rule, $attribute, $value)
     {
-        if (in_array($rule, $this->excludeRules)) {
+        if (\in_array($rule, $this->excludeRules)) {
             return true;
         }
 
@@ -885,7 +885,7 @@ class Validator implements ValidatorContract
      */
     protected function presentOrRuleIsImplicit($rule, $attribute, $value)
     {
-        if (is_string($value) && trim($value) === '') {
+        if (\is_string($value) && trim($value) === '') {
             return $this->isImplicit($rule);
         }
 
@@ -902,7 +902,7 @@ class Validator implements ValidatorContract
     protected function isImplicit($rule)
     {
         return $rule instanceof ImplicitRule ||
-               in_array($rule, $this->implicitRules);
+               \in_array($rule, $this->implicitRules);
     }
 
     /**
@@ -919,8 +919,8 @@ class Validator implements ValidatorContract
 
         $data = ValidationData::initializeAndGatherData($attribute, $this->data);
 
-        return array_key_exists($attribute, $data)
-            || array_key_exists($attribute, $this->data);
+        return \array_key_exists($attribute, $data)
+            || \array_key_exists($attribute, $this->data);
     }
 
     /**
@@ -936,7 +936,7 @@ class Validator implements ValidatorContract
             return true;
         }
 
-        return ! is_null(Arr::get($this->data, $attribute, 0));
+        return ! \is_null(Arr::get($this->data, $attribute, 0));
     }
 
     /**
@@ -950,7 +950,7 @@ class Validator implements ValidatorContract
      */
     protected function hasNotFailedPreviousRuleIfPresenceRule($rule, $attribute)
     {
-        return in_array($rule, ['Unique', 'Exists']) ? ! $this->messages->has($attribute) : true;
+        return \in_array($rule, ['Unique', 'Exists']) ? ! $this->messages->has($attribute) : true;
     }
 
     /**
@@ -972,7 +972,7 @@ class Validator implements ValidatorContract
             default => $originalAttribute,
         };
 
-        $value = is_array($value) ? $this->replacePlaceholders($value) : $value;
+        $value = \is_array($value) ? $this->replacePlaceholders($value) : $value;
 
         if ($rule instanceof ValidatorAwareRule) {
             if ($attribute !== $originalAttribute) {
@@ -990,7 +990,7 @@ class Validator implements ValidatorContract
 
         if (! $rule->passes($attribute, $value)) {
             $ruleClass = $rule instanceof InvokableValidationRule ?
-                get_class($rule->invokable()) :
+                \get_class($rule->invokable()) :
                 $rule::class;
 
             $this->failedRules[$originalAttribute][$ruleClass] = [];
@@ -1000,7 +1000,7 @@ class Validator implements ValidatorContract
             $messages = $messages ? (array) $messages : [$ruleClass];
 
             foreach ($messages as $key => $message) {
-                $key = is_string($key) ? $key : $originalAttribute;
+                $key = \is_string($key) ? $key : $originalAttribute;
 
                 $this->messages->add($key, $this->makeReplacements(
                     $message, $key, $ruleClass, []
@@ -1024,7 +1024,7 @@ class Validator implements ValidatorContract
         }
 
         if (isset($this->failedRules[$cleanedAttribute]) &&
-            array_key_exists('uploaded', $this->failedRules[$cleanedAttribute])) {
+            \array_key_exists('uploaded', $this->failedRules[$cleanedAttribute])) {
             return true;
         }
 
@@ -1054,7 +1054,7 @@ class Validator implements ValidatorContract
 
         $attribute = $this->replacePlaceholderInString($attribute);
 
-        if (in_array($rule, $this->excludeRules)) {
+        if (\in_array($rule, $this->excludeRules)) {
             return $this->excludeAttribute($attributeWithPlaceholders);
         }
 
@@ -1188,7 +1188,7 @@ class Validator implements ValidatorContract
      */
     public function hasRule($attribute, $rules)
     {
-        return ! is_null($this->getRule($attribute, $rules));
+        return ! \is_null($this->getRule($attribute, $rules));
     }
 
     /**
@@ -1200,7 +1200,7 @@ class Validator implements ValidatorContract
      */
     protected function getRule($attribute, $rules)
     {
-        if (! array_key_exists($attribute, $this->rules)) {
+        if (! \array_key_exists($attribute, $this->rules)) {
             return;
         }
 
@@ -1209,7 +1209,7 @@ class Validator implements ValidatorContract
         foreach ($this->rules[$attribute] as $rule) {
             [$rule, $parameters] = ValidationRuleParser::parse($rule);
 
-            if (in_array($rule, $rules)) {
+            if (\in_array($rule, $rules)) {
                 return [$rule, $parameters];
             }
         }
@@ -1327,7 +1327,7 @@ class Validator implements ValidatorContract
     {
         $rules = (new Collection($rules))
             ->map(function ($value) {
-                return is_string($value) ? explode('|', $value) : $value;
+                return \is_string($value) ? explode('|', $value) : $value;
             })
             ->all();
 
@@ -1402,7 +1402,7 @@ class Validator implements ValidatorContract
             ? Str::replaceLast($lastSegmentOfAttribute, '', $attribute)
             : $attribute;
 
-        return is_array($data = data_get($this->data, $attribute))
+        return \is_array($data = data_get($this->data, $attribute))
             ? new Fluent($data)
             : $data;
     }
@@ -1667,7 +1667,7 @@ class Validator implements ValidatorContract
     {
         if (! is_a($exception, ValidationException::class, true)) {
             throw new InvalidArgumentException(
-                sprintf('Exception [%s] is invalid. It must extend [%s].', $exception, ValidationException::class)
+                \sprintf('Exception [%s] is invalid. It must extend [%s].', $exception, ValidationException::class)
             );
         }
 
@@ -1730,9 +1730,9 @@ class Validator implements ValidatorContract
     {
         $callback = $this->extensions[$rule];
 
-        if (is_callable($callback)) {
+        if (\is_callable($callback)) {
             return $callback(...array_values($parameters));
-        } elseif (is_string($callback)) {
+        } elseif (\is_string($callback)) {
             return $this->callClassBasedExtension($callback, $parameters);
         }
     }
@@ -1810,7 +1810,7 @@ class Validator implements ValidatorContract
             return $this->callExtension($rule, $parameters);
         }
 
-        throw new BadMethodCallException(sprintf(
+        throw new BadMethodCallException(\sprintf(
             'Method %s::%s does not exist.', static::class, $method
         ));
     }

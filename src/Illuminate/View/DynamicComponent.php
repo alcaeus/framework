@@ -131,7 +131,7 @@ EOF;
             [$data] = $this->compiler()->partitionDataAndAttributes($class, $attributes);
 
             foreach ($this->boundAttributes as $key) {
-                if (array_key_exists($key, $attributes) && ! $data->has($key)) {
+                if (\array_key_exists($key, $attributes) && ! $data->has($key)) {
                     $attributes[$key] = BladeCompiler::sanitizeComponentAttribute($attributes[$key]);
                 }
             }

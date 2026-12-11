@@ -291,7 +291,7 @@ class PostObserver
 {
     public function saving(Post $post)
     {
-        $post->slug = sprintf('%s-Test', $post->title);
+        $post->slug = \sprintf('%s-Test', $post->title);
     }
 }
 

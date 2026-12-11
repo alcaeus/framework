@@ -20,17 +20,17 @@ class SetCacheHeaders
      */
     public static function using($options)
     {
-        if (is_string($options)) {
+        if (\is_string($options)) {
             return static::class.':'.$options;
         }
 
         return (new Collection($options))
             ->map(function ($value, $key) {
-                if (is_bool($value)) {
+                if (\is_bool($value)) {
                     return $value ? $key : null;
                 }
 
-                return is_int($key) ? $value : "{$key}={$value}";
+                return \is_int($key) ? $value : "{$key}={$value}";
             })
             ->filter()
             ->map(fn ($value) => Str::finish($value, ';'))
@@ -54,7 +54,7 @@ class SetCacheHeaders
             return $response;
         }
 
-        if (is_string($options)) {
+        if (\is_string($options)) {
             $options = $this->parseOptions($options);
         }
 

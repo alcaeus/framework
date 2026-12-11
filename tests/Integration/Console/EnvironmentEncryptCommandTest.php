@@ -114,7 +114,7 @@ class EnvironmentEncryptCommandTest extends TestCase
         $encryptedOutput = $this->filesystem->files[base_path('.env.encrypted')];
 
         $encrypter = new Encrypter($key, 'AES-256-CBC');
-        $this->assertSame('1', $encrypter->decryptString(substr(rtrim($encryptedOutput), strlen('DB_PASSWORD='))));
+        $this->assertSame('1', $encrypter->decryptString(substr(rtrim($encryptedOutput), \strlen('DB_PASSWORD='))));
     }
 
     public function testItEncryptsWithGivenKeyAndDisplaysIt(): void
@@ -203,8 +203,8 @@ ENV;
         $this->assertTrue(str_starts_with($lines[1], 'APP_TEST_2='));
 
         // Round-trip: decrypt and verify original values
-        $encryptedValue1 = substr($lines[0], strlen('APP_TEST_1='));
-        $encryptedValue2 = substr($lines[1], strlen('APP_TEST_2='));
+        $encryptedValue1 = substr($lines[0], \strlen('APP_TEST_1='));
+        $encryptedValue2 = substr($lines[1], \strlen('APP_TEST_2='));
 
         // Quotes are preserved, accented characters are preserved
         $this->assertSame("\"line1\nline2\nline3\"", $encrypter->decryptString($encryptedValue1));
@@ -236,8 +236,8 @@ ENV;
         $this->assertTrue(str_starts_with($lines[1], 'APP_TEST_2='));
 
         // Round-trip: decrypt and verify values preserve variable reference syntax
-        $encryptedValue1 = substr($lines[0], strlen('APP_TEST_1='));
-        $encryptedValue2 = substr($lines[1], strlen('APP_TEST_2='));
+        $encryptedValue1 = substr($lines[0], \strlen('APP_TEST_1='));
+        $encryptedValue2 = substr($lines[1], \strlen('APP_TEST_2='));
 
         // Unquoted value preserved as-is, quoted value includes quotes
         $this->assertSame('${APP_TEST}', $encrypter->decryptString($encryptedValue1));
@@ -270,8 +270,8 @@ ENV;
         $this->assertTrue(str_starts_with($lines[1], 'APP_TEST_3='));
 
         // Round-trip: decrypt and verify values
-        $encryptedValue1 = substr($lines[0], strlen('APP_TEST_1='));
-        $encryptedValue3 = substr($lines[1], strlen('APP_TEST_3='));
+        $encryptedValue1 = substr($lines[0], \strlen('APP_TEST_1='));
+        $encryptedValue3 = substr($lines[1], \strlen('APP_TEST_3='));
 
         $this->assertSame('valid', $encrypter->decryptString($encryptedValue1));
         $this->assertSame('also_valid', $encrypter->decryptString($encryptedValue3));
@@ -304,9 +304,9 @@ ENV;
         $this->assertTrue(str_starts_with($lines[2], 'NAME_3='));
 
         // Round-trip: decrypt and verify special characters are preserved
-        $encryptedValue1 = substr($lines[0], strlen('NAME_1='));
-        $encryptedValue2 = substr($lines[1], strlen('NAME_2='));
-        $encryptedValue3 = substr($lines[2], strlen('NAME_3='));
+        $encryptedValue1 = substr($lines[0], \strlen('NAME_1='));
+        $encryptedValue2 = substr($lines[1], \strlen('NAME_2='));
+        $encryptedValue3 = substr($lines[2], \strlen('NAME_3='));
 
         // Quoted values include the quotes, unquoted values are as-is
         $this->assertSame('"Máximus"', $encrypter->decryptString($encryptedValue1));

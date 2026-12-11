@@ -937,7 +937,7 @@ class DatabaseEloquentIntegrationTest extends TestCase
         $events->listen('eloquent.*', function ($event) use ($log): void {
             $name = strstr($event, ':', true);
 
-            if (! in_array($name, ['eloquent.booting', 'eloquent.booted'])) {
+            if (! \in_array($name, ['eloquent.booting', 'eloquent.booted'])) {
                 $log[] = $name;
             }
         });
@@ -2327,7 +2327,7 @@ class DatabaseEloquentIntegrationTest extends TestCase
 
         $query = EloquentTestUser::has('postWithPhotos');
 
-        $bindingsCount = count($query->getBindings());
+        $bindingsCount = \count($query->getBindings());
         $questionMarksCount = substr_count($query->toSql(), '?');
 
         $this->assertEquals($questionMarksCount, $bindingsCount);

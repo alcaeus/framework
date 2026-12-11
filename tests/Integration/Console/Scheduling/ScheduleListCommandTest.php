@@ -507,7 +507,7 @@ class ScheduleListCommandTest extends TestCase
 
         $data = json_decode($output, true);
 
-        $this->assertCount(count($expectedExpressions), $data);
+        $this->assertCount(\count($expectedExpressions), $data);
 
         foreach ($expectedExpressions as $index => $expected) {
             $this->assertSame($expected, $data[$index]['expression']);

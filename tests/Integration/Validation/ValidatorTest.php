@@ -111,7 +111,7 @@ class ValidatorTest extends DatabaseTestCase
         $validator->setImplicitAttributesFormatter(function ($attribute) {
             [$line, $attribute] = explode('.', $attribute);
 
-            return sprintf('%s at line %d', $attribute, $line + 1);
+            return \sprintf('%s at line %d', $attribute, $line + 1);
         });
 
         $validator->passes();

@@ -89,7 +89,7 @@ abstract class Lock implements LockContract
     {
         $result = $this->acquire();
 
-        if ($result && is_callable($callback)) {
+        if ($result && \is_callable($callback)) {
             try {
                 return $callback();
             } finally {
@@ -125,7 +125,7 @@ abstract class Lock implements LockContract
             Sleep::usleep($this->sleepMilliseconds * 1000);
         }
 
-        if (is_callable($callback)) {
+        if (\is_callable($callback)) {
             try {
                 return $callback();
             } finally {

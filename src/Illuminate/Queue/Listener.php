@@ -152,7 +152,7 @@ class Listener
             "--tries={$options->maxTries}",
             $options->force ? '--force' : null,
         ], function ($value): bool {
-            return ! is_null($value);
+            return ! \is_null($value);
         });
     }
 
@@ -186,7 +186,7 @@ class Listener
     protected function handleWorkerOutput($type, $line)
     {
         if (isset($this->outputHandler)) {
-            call_user_func($this->outputHandler, $type, $line);
+            \call_user_func($this->outputHandler, $type, $line);
         }
     }
 

@@ -22,7 +22,7 @@ class SQLiteProcessor extends Processor
                 $matches
             ) === 1 ? strtolower($matches[1]) : null;
 
-            $isGenerated = in_array($result->extra, [2, 3]);
+            $isGenerated = \in_array($result->extra, [2, 3]);
 
             $expression = $isGenerated && preg_match(
                 '/\b'.$safeName.'\b[^,]+\s+as\s+\(((?:[^()]+|\((?:[^()]+|\([^()]*\))*\))*)\)/i',

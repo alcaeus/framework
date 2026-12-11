@@ -272,15 +272,15 @@ class Handler implements ExceptionHandlerContract
      */
     public function map($from, $to = null)
     {
-        if (is_string($to)) {
+        if (\is_string($to)) {
             $to = fn ($exception) => new $to('', 0, $exception);
         }
 
-        if (is_callable($from) && is_null($to)) {
+        if (\is_callable($from) && \is_null($to)) {
             $from = $this->firstClosureParameterType($to = $from);
         }
 
-        if (! is_string($from) || ! $to instanceof Closure) {
+        if (! \is_string($from) || ! $to instanceof Closure) {
             throw new InvalidArgumentException('Invalid exception mapping.');
         }
 
@@ -370,7 +370,7 @@ class Handler implements ExceptionHandlerContract
      */
     public function shouldStopRetries(Throwable $e)
     {
-        if (! is_null(Arr::first($this->dontRetry, fn ($type): bool => $e instanceof $type))) {
+        if (! \is_null(Arr::first($this->dontRetry, fn ($type): bool => $e instanceof $type))) {
             return true;
         }
 
@@ -502,7 +502,7 @@ class Handler implements ExceptionHandlerContract
 
         $dontReport = array_merge($this->dontReport, $this->internalDontReport);
 
-        if (! is_null(Arr::first($dontReport, fn ($type): bool => $e instanceof $type))) {
+        if (! \is_null(Arr::first($dontReport, fn ($type): bool => $e instanceof $type))) {
             return true;
         }
 
@@ -542,7 +542,7 @@ class Handler implements ExceptionHandlerContract
                 if (is_a($e, $type)) {
                     $response = $throttleCallback($e);
 
-                    if (! is_null($response)) {
+                    if (! \is_null($response)) {
                         return $response;
                     }
                 }
@@ -720,7 +720,7 @@ class Handler implements ExceptionHandlerContract
     protected function finalizeRenderedResponse($request, $response, Throwable $e)
     {
         return $this->finalizeResponseCallback
-            ? call_user_func($this->finalizeResponseCallback, $response, $e, $request)
+            ? \call_user_func($this->finalizeResponseCallback, $response, $e, $request)
             : $response;
     }
 
@@ -796,7 +796,7 @@ class Handler implements ExceptionHandlerContract
                 if (is_a($e, $type)) {
                     $response = $renderCallback($e, $request);
 
-                    if (! is_null($response)) {
+                    if (! \is_null($response)) {
                         return $response;
                     }
                 }
@@ -867,7 +867,7 @@ class Handler implements ExceptionHandlerContract
 
         return redirect($exception->redirectTo ?? url()->previous())
             ->withInput(Arr::except($request->input(), $this->dontFlash))
-            ->withErrors($exception->errors(), is_string($errorBag) ? $errorBag : $exception->errorBag);
+            ->withErrors($exception->errors(), \is_string($errorBag) ? $errorBag : $exception->errorBag);
     }
 
     /**
@@ -893,7 +893,7 @@ class Handler implements ExceptionHandlerContract
     protected function shouldReturnJson($request, Throwable $e)
     {
         return $this->shouldRenderJsonWhenCallback
-            ? call_user_func($this->shouldRenderJsonWhenCallback, $request, $e)
+            ? \call_user_func($this->shouldRenderJsonWhenCallback, $request, $e)
             : $request->expectsJson();
     }
 

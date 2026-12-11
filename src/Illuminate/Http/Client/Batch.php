@@ -263,7 +263,7 @@ class Batch
         $this->inProgress = true;
 
         if ($this->beforeCallback !== null) {
-            call_user_func($this->beforeCallback, $this);
+            \call_user_func($this->beforeCallback, $this);
         }
 
         $results = [];
@@ -277,7 +277,7 @@ class Batch
 
                     if ($result instanceof Response && $result->successful()) {
                         if ($this->progressCallback !== null) {
-                            call_user_func($this->progressCallback, $this, $key, $result);
+                            \call_user_func($this->progressCallback, $this, $key, $result);
                         }
 
                         return $result;
@@ -292,7 +292,7 @@ class Batch
                         $this->incrementFailedRequests();
 
                         if ($this->catchCallback !== null) {
-                            call_user_func($this->catchCallback, $this, $key, $result);
+                            \call_user_func($this->catchCallback, $this, $key, $result);
                         }
                     }
 
@@ -309,7 +309,7 @@ class Batch
                         $this->incrementFailedRequests();
 
                         if ($this->catchCallback !== null) {
-                            call_user_func($this->catchCallback, $this, $key, $reason);
+                            \call_user_func($this->catchCallback, $this, $key, $reason);
                         }
                     }
 
@@ -342,11 +342,11 @@ class Batch
         });
 
         if (! $this->hasFailures() && $this->thenCallback !== null) {
-            call_user_func($this->thenCallback, $this, $results);
+            \call_user_func($this->thenCallback, $this, $results);
         }
 
         if ($this->finallyCallback !== null) {
-            call_user_func($this->finallyCallback, $this, $results);
+            \call_user_func($this->finallyCallback, $this, $results);
         }
 
         $this->finishedAt = new CarbonImmutable;
@@ -380,7 +380,7 @@ class Batch
      */
     public function finished(): bool
     {
-        return ! is_null($this->finishedAt);
+        return ! \is_null($this->finishedAt);
     }
 
     /**

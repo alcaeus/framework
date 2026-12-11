@@ -87,31 +87,31 @@ class MySqlConnector extends Connector implements ConnectorInterface
     protected function configureConnection(PDO $connection, array $config)
     {
         if (isset($config['isolation_level'])) {
-            $connection->exec(sprintf('SET SESSION TRANSACTION ISOLATION LEVEL %s;', $config['isolation_level']));
+            $connection->exec(\sprintf('SET SESSION TRANSACTION ISOLATION LEVEL %s;', $config['isolation_level']));
         }
 
         $statements = [];
 
         if (isset($config['charset'])) {
             if (isset($config['collation'])) {
-                $statements[] = sprintf("NAMES '%s' COLLATE '%s'", $config['charset'], $config['collation']);
+                $statements[] = \sprintf("NAMES '%s' COLLATE '%s'", $config['charset'], $config['collation']);
             } else {
-                $statements[] = sprintf("NAMES '%s'", $config['charset']);
+                $statements[] = \sprintf("NAMES '%s'", $config['charset']);
             }
         }
 
         if (isset($config['timezone'])) {
-            $statements[] = sprintf("time_zone='%s'", $config['timezone']);
+            $statements[] = \sprintf("time_zone='%s'", $config['timezone']);
         }
 
         $sqlMode = $this->getSqlMode($connection, $config);
 
         if ($sqlMode !== null) {
-            $statements[] = sprintf("SESSION sql_mode='%s'", $sqlMode);
+            $statements[] = \sprintf("SESSION sql_mode='%s'", $sqlMode);
         }
 
         if ($statements !== []) {
-            $connection->exec(sprintf('SET %s;', implode(', ', $statements)));
+            $connection->exec(\sprintf('SET %s;', implode(', ', $statements)));
         }
     }
 

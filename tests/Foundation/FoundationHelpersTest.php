@@ -266,7 +266,7 @@ class FoundationHelpersTest extends TestCase
             abort($code = new SymfonyResponse());
 
             $this->fail(
-                sprintf('abort function must throw %s when receiving code as Symfony Response instance.', HttpResponseException::class)
+                \sprintf('abort function must throw %s when receiving code as Symfony Response instance.', HttpResponseException::class)
             );
         } catch (HttpResponseException $ex) {
             $this->assertSame($code, $ex->getResponse());
@@ -291,7 +291,7 @@ class FoundationHelpersTest extends TestCase
             });
 
             $this->fail(
-                sprintf('abort function must throw %s when receiving code as Responable implementation.', HttpResponseException::class)
+                \sprintf('abort function must throw %s when receiving code as Responable implementation.', HttpResponseException::class)
             );
         } catch (HttpResponseException) {
             $this->assertSame($request, $code->request);

@@ -199,7 +199,7 @@ class RouteUrlGenerator
 
         // Named parameters that don't have route parameters will be used for query string...
         foreach ($parameters as $key => $value) {
-            if (is_string($key)) {
+            if (\is_string($key)) {
                 $namedQueryParameters[$key] = $value;
 
                 unset($parameters[$key]);
@@ -207,9 +207,9 @@ class RouteUrlGenerator
         }
 
         // Match positional parameters to the route parameters that didn't have a value in order...
-        if (count($parameters) == count($requiredRouteParametersWithoutDefaultsOrNamedParameters)) {
+        if (\count($parameters) == \count($requiredRouteParametersWithoutDefaultsOrNamedParameters)) {
             foreach (array_reverse($requiredRouteParametersWithoutDefaultsOrNamedParameters) as $name) {
-                if (count($parameters) === 0) {
+                if (\count($parameters) === 0) {
                     break;
                 }
 
@@ -221,12 +221,12 @@ class RouteUrlGenerator
         $emptyParameters = array_filter($namedParameters, static fn ($val): bool => $val === '');
 
         if ($requiredRouteParametersWithoutDefaultsOrNamedParameters !== [] &&
-            count($parameters) !== count($emptyParameters)) {
+            \count($parameters) !== \count($emptyParameters)) {
             // Find the index of the first required parameter...
             $offset = array_search($requiredRouteParametersWithoutDefaultsOrNamedParameters[0], array_keys($namedParameters));
 
             // If more empty parameters remain, adjust the offset...
-            $remaining = count($emptyParameters) - $offset - count($parameters);
+            $remaining = \count($emptyParameters) - $offset - \count($parameters);
 
             if ($remaining < 0) {
                 // Effectively subtract the remaining count since it's negative...
@@ -237,12 +237,12 @@ class RouteUrlGenerator
             if ($offset < 0) {
                 $offset = 0;
             }
-        } elseif ($requiredRouteParametersWithoutDefaultsOrNamedParameters === [] && count($parameters) !== 0) {
+        } elseif ($requiredRouteParametersWithoutDefaultsOrNamedParameters === [] && \count($parameters) !== 0) {
             // Handle the case where all passed parameters are for parameters that have default values...
-            $remainingCount = count($parameters);
+            $remainingCount = \count($parameters);
 
             // Loop over empty parameters backwards and stop when we run out of passed parameters...
-            for ($i = count($namedParameters) - 1; $i >= 0; $i--) {
+            for ($i = \count($namedParameters) - 1; $i >= 0; $i--) {
                 if ($namedParameters[array_keys($namedParameters)[$i]] === '') {
                     $offset = $i;
                     $remainingCount--;
@@ -256,7 +256,7 @@ class RouteUrlGenerator
         }
 
         // Starting from the offset, match any passed parameters from left to right...
-        for ($i = $offset; $i < count($namedParameters); $i++) {
+        for ($i = $offset; $i < \count($namedParameters); $i++) {
             $key = array_keys($namedParameters)[$i];
 
             if ($namedParameters[$key] !== '') {
@@ -367,7 +367,7 @@ class RouteUrlGenerator
             return $value->value();
         }
 
-        return is_string($value) || $value instanceof Stringable
+        return \is_string($value) || $value instanceof Stringable
             ? strtr((string) $value, ['%' => '%25', '?' => '%3F', '#' => '%23'])
             : $value;
     }
@@ -383,13 +383,13 @@ class RouteUrlGenerator
         // If the URI has a fragment we will move it to the end of this URI since it will
         // need to come after any query string that may be added to the URL else it is
         // not going to be available. We will remove it then append it back on here.
-        if (! is_null($fragment = parse_url($uri, PHP_URL_FRAGMENT))) {
+        if (! \is_null($fragment = parse_url($uri, PHP_URL_FRAGMENT))) {
             $uri = preg_replace('/#.*/', '', $uri);
         }
 
         $uri .= $this->getRouteQueryString($parameters);
 
-        return is_null($fragment) ? $uri : $uri."#{$fragment}";
+        return \is_null($fragment) ? $uri : $uri."#{$fragment}";
     }
 
     /**
@@ -413,7 +413,7 @@ class RouteUrlGenerator
         // Lastly, if there are still parameters remaining, we will fetch the numeric
         // parameters that are in the array and add them to the query string or we
         // will make the initial query string if it wasn't started with strings.
-        if (count($keyed) < count($parameters)) {
+        if (\count($keyed) < \count($parameters)) {
             $query .= '&'.implode(
                 '&', array_map(
                     fn ($value) => $value instanceof EncodedParameter

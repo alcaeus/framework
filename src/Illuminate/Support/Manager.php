@@ -68,8 +68,8 @@ abstract class Manager
     {
         $driver = enum_value($driver) ?: enum_value($this->getDefaultDriver());
 
-        if (is_null($driver)) {
-            throw new InvalidArgumentException(sprintf(
+        if (\is_null($driver)) {
+            throw new InvalidArgumentException(\sprintf(
                 'Unable to resolve NULL driver for [%s].', static::class
             ));
         }

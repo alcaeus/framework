@@ -127,7 +127,7 @@ trait HasRelationships
      */
     public function hasRelationAutoloadCallback()
     {
-        return ! is_null($this->relationAutoloadCallback);
+        return ! \is_null($this->relationAutoloadCallback);
     }
 
     /**
@@ -181,7 +181,7 @@ trait HasRelationships
     {
         $tuples = array_merge([[$key, $this::class]], $tuples);
 
-        call_user_func($this->relationAutoloadCallback, $tuples);
+        \call_user_func($this->relationAutoloadCallback, $tuples);
     }
 
     /**
@@ -421,7 +421,7 @@ trait HasRelationships
         // If the type value is null it is probably safe to assume we're eager loading
         // the relationship. In this case we'll just pass in a dummy query where we
         // need to remove any eager loads that may already be defined on a model.
-        return is_null($class = $this->getAttributeFromArray($type)) || $class === ''
+        return \is_null($class = $this->getAttributeFromArray($type)) || $class === ''
             ? $this->morphEagerTo($name, $type, $id, $ownerKey)
             : $this->morphInstanceTo($class, $name, $type, $id, $ownerKey);
     }
@@ -494,7 +494,7 @@ trait HasRelationships
     {
         $morphMap = Relation::morphMap() ?: [];
 
-        if (array_key_exists($class, $morphMap)) {
+        if (\array_key_exists($class, $morphMap)) {
             return $morphMap[$class];
         }
 
@@ -535,7 +535,7 @@ trait HasRelationships
      */
     public function through($relationship)
     {
-        if (is_string($relationship)) {
+        if (\is_string($relationship)) {
             $relationship = $this->{$relationship}();
         }
 
@@ -925,7 +925,7 @@ trait HasRelationships
     protected function guessBelongsToManyRelation()
     {
         $caller = Arr::first(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS), function ($trace): bool {
-            return ! in_array(
+            return ! \in_array(
                 $trace['function'],
                 array_merge(static::$manyMethods, ['guessBelongsToManyRelation'])
             );
@@ -979,7 +979,7 @@ trait HasRelationships
      */
     public function touches($relation)
     {
-        return in_array($relation, $this->getTouchedRelations());
+        return \in_array($relation, $this->getTouchedRelations());
     }
 
     /**
@@ -1028,7 +1028,7 @@ trait HasRelationships
     {
         $morphMap = Relation::morphMap();
 
-        if (! empty($morphMap) && in_array(static::class, $morphMap)) {
+        if (! empty($morphMap) && \in_array(static::class, $morphMap)) {
             return array_search(static::class, $morphMap, true);
         }
 
@@ -1102,7 +1102,7 @@ trait HasRelationships
      */
     public function relationLoaded($key)
     {
-        return array_key_exists($key, $this->relations);
+        return \array_key_exists($key, $this->relations);
     }
 
     /**

@@ -423,7 +423,7 @@ class BelongsToMany extends Relation
             return $this;
         }
 
-        if (func_num_args() === 2) {
+        if (\func_num_args() === 2) {
             [$value, $operator] = [$operator, '='];
         }
 
@@ -442,7 +442,7 @@ class BelongsToMany extends Relation
      */
     public function wherePivotBetween($column, array $values, $boolean = 'and', $not = false)
     {
-        $this->pivotWhereBetweens[] = func_get_args();
+        $this->pivotWhereBetweens[] = \func_get_args();
 
         return $this->whereBetween($this->qualifyPivotColumn($column), $values, $boolean, $not);
     }
@@ -492,7 +492,7 @@ class BelongsToMany extends Relation
      */
     public function wherePivotIn($column, $values, $boolean = 'and', $not = false)
     {
-        $this->pivotWhereIns[] = func_get_args();
+        $this->pivotWhereIns[] = \func_get_args();
 
         return $this->whereIn($this->qualifyPivotColumn($column), $values, $boolean, $not);
     }
@@ -507,7 +507,7 @@ class BelongsToMany extends Relation
      */
     public function orWherePivot($column, $operator = null, $value = null)
     {
-        if (func_num_args() === 2) {
+        if (\func_num_args() === 2) {
             [$value, $operator] = [$operator, '='];
         }
 
@@ -527,7 +527,7 @@ class BelongsToMany extends Relation
      */
     public function withPivotValue($column, $value = null)
     {
-        if (is_array($column)) {
+        if (\is_array($column)) {
             foreach ($column as $name => $value) {
                 $this->withPivotValue($name, $value);
             }
@@ -535,7 +535,7 @@ class BelongsToMany extends Relation
             return $this;
         }
 
-        if (is_null($value)) {
+        if (\is_null($value)) {
             throw new InvalidArgumentException('The provided value may not be null.');
         }
 
@@ -591,7 +591,7 @@ class BelongsToMany extends Relation
      */
     public function wherePivotNull($column, $boolean = 'and', $not = false)
     {
-        $this->pivotWhereNulls[] = func_get_args();
+        $this->pivotWhereNulls[] = \func_get_args();
 
         return $this->whereNull($this->qualifyPivotColumn($column), $boolean, $not);
     }
@@ -667,7 +667,7 @@ class BelongsToMany extends Relation
      */
     public function findOrNew($id, $columns = ['*'])
     {
-        if (is_null($instance = $this->find($id, $columns))) {
+        if (\is_null($instance = $this->find($id, $columns))) {
             $instance = $this->related->newInstance();
         }
 
@@ -682,7 +682,7 @@ class BelongsToMany extends Relation
      */
     public function firstOrNew(array $attributes = [], Closure|array $values = [])
     {
-        if (is_null($instance = $this->related->where($attributes)->first())) {
+        if (\is_null($instance = $this->related->where($attributes)->first())) {
             $instance = $this->related->newInstance(array_merge($attributes, value($values)));
         }
 
@@ -698,8 +698,8 @@ class BelongsToMany extends Relation
      */
     public function firstOrCreate(array $attributes = [], Closure|array $values = [], array $joining = [], $touch = true)
     {
-        if (is_null($instance = (clone $this)->where($attributes)->first())) {
-            if (is_null($instance = $this->related->newQuery()->withoutGlobalScopes($this->query->removedScopes())->where($attributes)->first())) {
+        if (\is_null($instance = (clone $this)->where($attributes)->first())) {
+            if (\is_null($instance = $this->related->newQuery()->withoutGlobalScopes($this->query->removedScopes())->where($attributes)->first())) {
                 $instance = $this->createOrFirst($attributes, $values, $joining, $touch);
             } else {
                 try {
@@ -820,7 +820,7 @@ class BelongsToMany extends Relation
      */
     public function find($id, $columns = ['*'])
     {
-        if (! $id instanceof Model && (is_array($id) || $id instanceof Arrayable)) {
+        if (! $id instanceof Model && (\is_array($id) || $id instanceof Arrayable)) {
             return $this->findMany($id, $columns);
         }
 
@@ -885,13 +885,13 @@ class BelongsToMany extends Relation
 
         $id = $id instanceof Arrayable ? $id->toArray() : $id;
 
-        if (is_array($id)) {
+        if (\is_array($id)) {
             $id = array_map(enum_value(...), $id);
 
-            if (count($result) === count(array_unique($id))) {
+            if (\count($result) === \count(array_unique($id))) {
                 return $result;
             }
-        } elseif (! is_null($result)) {
+        } elseif (! \is_null($result)) {
             return $result;
         }
 
@@ -924,13 +924,13 @@ class BelongsToMany extends Relation
 
         $id = $id instanceof Arrayable ? $id->toArray() : $id;
 
-        if (is_array($id)) {
+        if (\is_array($id)) {
             $id = array_map(enum_value(...), $id);
 
-            if (count($result) === count(array_unique($id))) {
+            if (\count($result) === \count(array_unique($id))) {
                 return $result;
             }
-        } elseif (! is_null($result)) {
+        } elseif (! \is_null($result)) {
             return $result;
         }
 
@@ -948,7 +948,7 @@ class BelongsToMany extends Relation
      */
     public function firstWhere($column, $operator = null, $value = null, $boolean = 'and')
     {
-        if (func_num_args() === 2) {
+        if (\func_num_args() === 2) {
             [$value, $operator] = [$operator, '='];
         }
 
@@ -965,7 +965,7 @@ class BelongsToMany extends Relation
     {
         $results = $this->limit(1)->get($columns);
 
-        return count($results) > 0 ? $results->first() : null;
+        return \count($results) > 0 ? $results->first() : null;
     }
 
     /**
@@ -978,7 +978,7 @@ class BelongsToMany extends Relation
      */
     public function firstOrFail($columns = ['*'])
     {
-        if (! is_null($model = $this->first($columns))) {
+        if (! \is_null($model = $this->first($columns))) {
             return $model;
         }
 
@@ -1002,7 +1002,7 @@ class BelongsToMany extends Relation
             $columns = ['*'];
         }
 
-        if (! is_null($model = $this->first($columns))) {
+        if (! \is_null($model = $this->first($columns))) {
             return $model;
         }
 
@@ -1016,7 +1016,7 @@ class BelongsToMany extends Relation
      */
     public function getResults()
     {
-        return ! is_null($this->parent->{$this->parentKey})
+        return ! \is_null($this->parent->{$this->parentKey})
             ? $this->get()
             : $this->related->newCollection();
     }
@@ -1045,7 +1045,7 @@ class BelongsToMany extends Relation
         // If we actually found models we will also eager load any relationships that
         // have been specified as needing to be eager loaded. This will solve the
         // n + 1 query problem for the developer and also increase performance.
-        if (count($models) > 0) {
+        if (\count($models) > 0) {
             $models = $builder->eagerLoadRelations($models);
         }
 
@@ -1449,7 +1449,7 @@ class BelongsToMany extends Relation
         // If we actually have IDs for the relation, we will run the query to update all
         // the related model's timestamps, to make sure these all reflect the changes
         // to the parent models. This will help us keep any caching synced up here.
-        if (count($ids = $this->allRelatedIds()) > 0) {
+        if (\count($ids = $this->allRelatedIds()) > 0) {
             $this->getRelated()->newQueryWithoutRelationships()->whereIn($this->getQualifiedRelatedKeyName(), $ids)->update($columns);
         }
     }
@@ -1876,7 +1876,7 @@ class BelongsToMany extends Relation
             }
 
             foreach (['column', 'first', 'second'] as $key) {
-                if (isset($where[$key]) && is_string($where[$key])) {
+                if (isset($where[$key]) && \is_string($where[$key])) {
                     $where[$key] = $this->qualifyPivotColumn($where[$key]);
                 }
             }

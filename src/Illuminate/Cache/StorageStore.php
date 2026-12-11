@@ -90,7 +90,7 @@ class StorageStore implements Store
      */
     public function add($key, $value, $seconds)
     {
-        if (! is_null($this->get($key))) {
+        if (! \is_null($this->get($key))) {
             return false;
         }
 
@@ -148,7 +148,7 @@ class StorageStore implements Store
     {
         $payload = $this->getPayload($key);
 
-        if (is_null($payload['data'])) {
+        if (\is_null($payload['data'])) {
             return false;
         }
 
@@ -200,7 +200,7 @@ class StorageStore implements Store
         $path = $this->path($key);
 
         try {
-            if (is_null($contents = $this->disk->get($path))) {
+            if (\is_null($contents = $this->disk->get($path))) {
                 return $this->emptyPayload();
             }
 
@@ -260,7 +260,7 @@ class StorageStore implements Store
      */
     public function path($key)
     {
-        $parts = array_slice(str_split($hash = sha1($this->prefix.$key), 2), 0, 2);
+        $parts = \array_slice(str_split($hash = sha1($this->prefix.$key), 2), 0, 2);
 
         return trim($this->directory.'/'.implode('/', $parts).'/'.$hash, '/');
     }

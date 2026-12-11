@@ -53,7 +53,7 @@ trait InteractsWithData
      */
     public function has($key)
     {
-        $keys = is_array($key) ? $key : func_get_args();
+        $keys = \is_array($key) ? $key : \func_get_args();
 
         $data = $this->all();
 
@@ -68,7 +68,7 @@ trait InteractsWithData
      */
     public function hasAny($keys)
     {
-        $keys = is_array($keys) ? $keys : func_get_args();
+        $keys = \is_array($keys) ? $keys : \func_get_args();
 
         $data = $this->all();
 
@@ -107,7 +107,7 @@ trait InteractsWithData
      */
     public function filled($key)
     {
-        $keys = is_array($key) ? $key : func_get_args();
+        $keys = \is_array($key) ? $key : \func_get_args();
 
         return array_all($keys, fn ($value): bool => ! $this->isEmptyString($value));
     }
@@ -120,7 +120,7 @@ trait InteractsWithData
      */
     public function isNotFilled($key)
     {
-        $keys = is_array($key) ? $key : func_get_args();
+        $keys = \is_array($key) ? $key : \func_get_args();
 
         return array_all($keys, fn ($value) => $this->isEmptyString($value));
     }
@@ -133,7 +133,7 @@ trait InteractsWithData
      */
     public function anyFilled($keys)
     {
-        $keys = is_array($keys) ? $keys : func_get_args();
+        $keys = \is_array($keys) ? $keys : \func_get_args();
 
         return array_any($keys, fn ($key) => $this->filled($key));
     }
@@ -200,7 +200,7 @@ trait InteractsWithData
      */
     public function missing($key)
     {
-        $keys = is_array($key) ? $key : func_get_args();
+        $keys = \is_array($key) ? $key : \func_get_args();
 
         return ! $this->has($keys);
     }
@@ -239,7 +239,7 @@ trait InteractsWithData
     {
         $value = $this->data($key);
 
-        return ! is_bool($value) && ! is_array($value) && trim((string) $value) === '';
+        return ! \is_bool($value) && ! \is_array($value) && trim((string) $value) === '';
     }
 
     /**
@@ -269,7 +269,7 @@ trait InteractsWithData
     {
         $value = $this->data($key, $default);
 
-        if ($strict && ! is_string($value) && ! is_int($value) && ! is_float($value) && ! $value instanceof \Stringable) {
+        if ($strict && ! \is_string($value) && ! \is_int($value) && ! \is_float($value) && ! $value instanceof \Stringable) {
             $value = value($default);
         }
 
@@ -313,7 +313,7 @@ trait InteractsWithData
         $value = $this->data($key, $default);
 
         // FILTER_VALIDATE_INT returns 1 for true, but false for false, so we need to check for a bool first
-        if ($strict && (is_bool($value) || filter_var($value, FILTER_VALIDATE_INT) === false)) {
+        if ($strict && (\is_bool($value) || filter_var($value, FILTER_VALIDATE_INT) === false)) {
             return value($default);
         }
 
@@ -334,7 +334,7 @@ trait InteractsWithData
     {
         $value = $this->data($key, $default);
 
-        if ($strict && (is_bool($value) || filter_var($value, FILTER_VALIDATE_FLOAT) === false)) {
+        if ($strict && (\is_bool($value) || filter_var($value, FILTER_VALIDATE_FLOAT) === false)) {
             return value($default);
         }
 
@@ -379,7 +379,7 @@ trait InteractsWithData
             return null;
         }
 
-        if (is_null($format)) {
+        if (\is_null($format)) {
             return Date::parse($this->data($key), $tz);
         }
 
@@ -401,7 +401,7 @@ trait InteractsWithData
 
         $value = $this->data($key);
 
-        if (is_null($unit)) {
+        if (\is_null($unit)) {
             return CarbonInterval::make($value);
         }
 
@@ -504,9 +504,9 @@ trait InteractsWithData
      */
     public function array($key = null)
     {
-        $value = is_array($key) ? $this->only($key) : $this->data($key);
+        $value = \is_array($key) ? $this->only($key) : $this->data($key);
 
-        return is_object($value) ? Arr::from($value) : (array) $value;
+        return \is_object($value) ? Arr::from($value) : (array) $value;
     }
 
     /**
@@ -517,7 +517,7 @@ trait InteractsWithData
      */
     public function collect($key = null)
     {
-        return new Collection(is_array($key) ? $this->only($key) : $this->data($key));
+        return new Collection(\is_array($key) ? $this->only($key) : $this->data($key));
     }
 
     /**
@@ -534,7 +534,7 @@ trait InteractsWithData
 
         $placeholder = new stdClass;
 
-        foreach (is_array($keys) ? $keys : func_get_args() as $key) {
+        foreach (\is_array($keys) ? $keys : \func_get_args() as $key) {
             $value = data_get($data, $key, $placeholder);
 
             if ($value !== $placeholder) {
@@ -553,7 +553,7 @@ trait InteractsWithData
      */
     public function except($keys)
     {
-        $keys = is_array($keys) ? $keys : func_get_args();
+        $keys = \is_array($keys) ? $keys : \func_get_args();
 
         $results = $this->all();
 

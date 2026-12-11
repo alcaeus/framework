@@ -43,7 +43,7 @@ class Ably2Broadcaster extends AblyBroadcaster
             }
         } catch (AblyException $e) {
             throw new BroadcastException(
-                sprintf('Ably error: %s', $e->getMessage())
+                \sprintf('Ably error: %s', $e->getMessage())
             );
         }
     }

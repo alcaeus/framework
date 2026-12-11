@@ -76,7 +76,7 @@ class LocalFilesystemAdapter extends FilesystemAdapter
             throw new RuntimeException('This driver does not support creating temporary URLs.');
         }
 
-        $url = call_user_func($this->urlGeneratorResolver);
+        $url = \call_user_func($this->urlGeneratorResolver);
 
         return $url->to($url->temporarySignedRoute(
             'storage.'.$this->disk,
@@ -107,7 +107,7 @@ class LocalFilesystemAdapter extends FilesystemAdapter
             throw new RuntimeException('This driver does not support creating temporary upload URLs.');
         }
 
-        $url = call_user_func($this->urlGeneratorResolver);
+        $url = \call_user_func($this->urlGeneratorResolver);
 
         return [
             'url' => $url->to($url->temporarySignedRoute(

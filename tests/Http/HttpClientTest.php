@@ -1025,7 +1025,7 @@ class HttpClientTest extends TestCase
             return $request->url() === 'http://foo.com/file'
                 && $request->isMultipart()
                 && $request[0]['name'] === 'file'
-                && array_key_exists('contents', $request[0])
+                && \array_key_exists('contents', $request[0])
                 && $request[0]['contents'] === '';
         });
     }
@@ -1244,7 +1244,7 @@ class HttpClientTest extends TestCase
             $userAgent = $request->header('User-Agent');
 
             return $request->url() === 'http://foo.com/json' &&
-                count($userAgent) === 1 &&
+                \count($userAgent) === 1 &&
                 $userAgent[0] === 'FooBar';
         });
     }
@@ -2871,7 +2871,7 @@ class HttpClientTest extends TestCase
         $this->factory->fake(function (Request $request) use (&$bodies) {
             $bodies[] = $request->toPsrRequest()->getBody()->getContents();
 
-            return count($bodies) < 3
+            return \count($bodies) < 3
                 ? ($this->factory::failedConnection())($request)
                 : $this->factory::response(['ok' => true]);
         });
@@ -2904,7 +2904,7 @@ class HttpClientTest extends TestCase
         $this->factory->fake(function (Request $request) use (&$bodies) {
             $bodies[] = $request->toPsrRequest()->getBody()->getContents();
 
-            return count($bodies) < 3
+            return \count($bodies) < 3
                 ? ($this->factory::failedConnection())($request)
                 : $this->factory::response(['ok' => true]);
         });
@@ -4394,7 +4394,7 @@ class HttpClientTest extends TestCase
         $this->factory->fake();
 
         $this->factory->beforeSending(function (Request $request) {
-            $requestLine = sprintf(
+            $requestLine = \sprintf(
                 '%s %s HTTP/%s',
                 $request->toPsrRequest()->getMethod(),
                 $request->toPsrRequest()->getUri()->withScheme('')->withHost(''),
@@ -4499,7 +4499,7 @@ class HttpClientTest extends TestCase
         $this->factory->fake(function ($r) use (&$requests) {
             $requests[] = $r;
 
-            Carbon::setTestNow(Carbon::now()->addSeconds(6 * count($requests)));
+            Carbon::setTestNow(Carbon::now()->addSeconds(6 * \count($requests)));
 
             return $this->factory::response('expected content');
         });
@@ -4512,7 +4512,7 @@ class HttpClientTest extends TestCase
                 ->withAddedHeader('list', ['item-3']);
         }))->globalMiddleware(Middleware::mapResponse(function ($response) use (&$requests) {
             // Test adding headers in incoming response..
-            return $response->withHeader('X-Count', (string) count($requests));
+            return $response->withHeader('X-Count', (string) \count($requests));
         }))->globalMiddleware(function ($handler) {
             // Test wrapping request in timing function...
             return function ($request, $options) use ($handler) {

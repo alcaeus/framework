@@ -60,7 +60,7 @@ class HasInDatabase extends Constraint
      */
     public function failureDescription($table): string
     {
-        return sprintf(
+        return \sprintf(
             "a row in the table [%s] matches the attributes %s.\n\n%s",
             $table, $this->toString(JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), $this->getAdditionalInfo($table)
         );
@@ -96,7 +96,7 @@ class HasInDatabase extends Constraint
         }
 
         if ($query->count() > $this->show) {
-            $description .= sprintf(' and %s others', $query->count() - $this->show);
+            $description .= \sprintf(' and %s others', $query->count() - $this->show);
         }
 
         return $description;

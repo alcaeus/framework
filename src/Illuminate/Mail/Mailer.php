@@ -156,7 +156,7 @@ class Mailer implements MailerContract, MailQueueContract
      */
     public function to($users, $name = null)
     {
-        if (! is_null($name) && is_string($users)) {
+        if (! \is_null($name) && \is_string($users)) {
             $users = new Address($users, $name);
         }
 
@@ -172,7 +172,7 @@ class Mailer implements MailerContract, MailQueueContract
      */
     public function cc($users, $name = null)
     {
-        if (! is_null($name) && is_string($users)) {
+        if (! \is_null($name) && \is_string($users)) {
             $users = new Address($users, $name);
         }
 
@@ -188,7 +188,7 @@ class Mailer implements MailerContract, MailQueueContract
      */
     public function bcc($users, $name = null)
     {
-        if (! is_null($name) && is_string($users)) {
+        if (! \is_null($name) && \is_string($users)) {
             $users = new Address($users, $name);
         }
 
@@ -302,7 +302,7 @@ class Mailer implements MailerContract, MailQueueContract
 
         $this->addContent($message, $view, $plain, $raw, $data);
 
-        if (! is_null($callback)) {
+        if (! \is_null($callback)) {
             $callback($message);
         }
 
@@ -368,21 +368,21 @@ class Mailer implements MailerContract, MailQueueContract
      */
     protected function parseView($view)
     {
-        if (is_string($view) || $view instanceof Closure) {
+        if (\is_string($view) || $view instanceof Closure) {
             return [$view, null, null];
         }
 
         // If the given view is an array with numeric keys, we will just assume that
         // both a "pretty" and "plain" view were provided, so we will return this
         // array as is, since it should contain both views with numerical keys.
-        if (is_array($view) && isset($view[0])) {
+        if (\is_array($view) && isset($view[0])) {
             return [$view[0], $view[1], null];
         }
 
         // If this view is an array but doesn't contain numeric keys, we will assume
         // the views are being explicitly specified and will extract them via the
         // named keys instead, allowing the developers to use one or the other.
-        if (is_array($view)) {
+        if (\is_array($view)) {
             return [
                 $view['html'] ?? null,
                 $view['text'] ?? null,
@@ -465,7 +465,7 @@ class Mailer implements MailerContract, MailQueueContract
             throw new InvalidArgumentException('Only mailables may be queued.');
         }
 
-        if (is_string($queue) || $queue instanceof BackedEnum) {
+        if (\is_string($queue) || $queue instanceof BackedEnum) {
             $view->onQueue($queue);
         }
 
@@ -514,7 +514,7 @@ class Mailer implements MailerContract, MailQueueContract
             throw new InvalidArgumentException('Only mailables may be queued.');
         }
 
-        if (! is_null($queue)) {
+        if (! \is_null($queue)) {
             $view->onQueue($queue);
         }
 

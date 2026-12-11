@@ -106,11 +106,11 @@ class ThrottlesExceptions
 
             $this->limiter->clear($jobKey);
         } catch (Throwable $throwable) {
-            if ($this->whenCallback && ! call_user_func($this->whenCallback, $throwable, $this->limiter)) {
+            if ($this->whenCallback && ! \call_user_func($this->whenCallback, $throwable, $this->limiter)) {
                 throw $throwable;
             }
 
-            if ($this->reportCallback && call_user_func($this->reportCallback, $throwable, $this->limiter)) {
+            if ($this->reportCallback && \call_user_func($this->reportCallback, $throwable, $this->limiter)) {
                 report($throwable);
             }
 
@@ -147,7 +147,7 @@ class ThrottlesExceptions
      */
     public function deleteWhen(callable|string $callback)
     {
-        $this->deleteWhenCallbacks[] = is_string($callback)
+        $this->deleteWhenCallbacks[] = \is_string($callback)
             ? fn (Throwable $e): bool => $e instanceof $callback
             : $callback;
 
@@ -161,7 +161,7 @@ class ThrottlesExceptions
      */
     public function failWhen(callable|string $callback)
     {
-        $this->failWhenCallbacks[] = is_string($callback)
+        $this->failWhenCallbacks[] = \is_string($callback)
             ? fn (Throwable $e): bool => $e instanceof $callback
             : $callback;
 
@@ -173,7 +173,7 @@ class ThrottlesExceptions
      */
     protected function shouldDelete(Throwable $throwable): bool
     {
-        return array_any($this->deleteWhenCallbacks, fn ($callback) => call_user_func($callback, $throwable));
+        return array_any($this->deleteWhenCallbacks, fn ($callback) => \call_user_func($callback, $throwable));
     }
 
     /**
@@ -181,7 +181,7 @@ class ThrottlesExceptions
      */
     protected function shouldFail(Throwable $throwable): bool
     {
-        return array_any($this->failWhenCallbacks, fn ($callback) => call_user_func($callback, $throwable));
+        return array_any($this->failWhenCallbacks, fn ($callback) => \call_user_func($callback, $throwable));
     }
 
     /**
@@ -217,7 +217,7 @@ class ThrottlesExceptions
     protected function getTimeUntilNextRetryAfterException(Throwable $throwable)
     {
         $backoff = $this->retryAfterMinutes instanceof Closure
-            ? call_user_func($this->retryAfterMinutes, $throwable)
+            ? \call_user_func($this->retryAfterMinutes, $throwable)
             : $this->retryAfterMinutes;
 
         return $backoff * 60;

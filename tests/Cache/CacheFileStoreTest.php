@@ -55,7 +55,7 @@ class CacheFileStoreTest extends TestCase
         $contents = '0000000000';
         $full_dir = __DIR__.'/'.substr($hash, 0, 2).'/'.substr($hash, 2, 2);
         $files->expects($this->once())->method('makeDirectory')->with($full_dir, 0777, true);
-        $files->expects($this->once())->method('put')->with($full_dir.'/'.$hash)->willReturn(strlen($contents));
+        $files->expects($this->once())->method('put')->with($full_dir.'/'.$hash)->willReturn(\strlen($contents));
         $store = new FileStore($files, __DIR__);
         $result = $store->put('foo', $contents, 0);
         $this->assertTrue($result);
@@ -75,7 +75,7 @@ class CacheFileStoreTest extends TestCase
             $filePath,
             $fileContents,
             $exclusiveLock // Ensure we do lock the file while putting.
-        )->willReturn(strlen($fileContents));
+        )->willReturn(\strlen($fileContents));
 
         (new FileStore($files, __DIR__))->put('O--L / key', 'gold', 0);
     }
@@ -101,7 +101,7 @@ class CacheFileStoreTest extends TestCase
     {
         $store = new FileStore(new Filesystem, self::$tempDir);
         $path = $store->path('foo');
-        (new Filesystem)->makeDirectory(dirname($path), 0777, true, true);
+        (new Filesystem)->makeDirectory(\dirname($path), 0777, true, true);
         file_put_contents($path, '0000000000');
 
         $value = $store->get('foo');
@@ -126,7 +126,7 @@ class CacheFileStoreTest extends TestCase
         $contents = '1111111111'.serialize('Hello World');
         $hash = sha1('foo');
         $cache_dir = substr($hash, 0, 2).'/'.substr($hash, 2, 2);
-        $files->expects($this->once())->method('put')->with(__DIR__.'/'.$cache_dir.'/'.$hash, $contents)->willReturn(strlen($contents));
+        $files->expects($this->once())->method('put')->with(__DIR__.'/'.$cache_dir.'/'.$hash, $contents)->willReturn(\strlen($contents));
         $result = $store->put('foo', 'Hello World', 10);
         $this->assertTrue($result);
     }
@@ -139,7 +139,7 @@ class CacheFileStoreTest extends TestCase
         $contents = '0990464403'.serialize('Hello World');
         $hash = sha1('foo');
         $cache_dir = substr($hash, 0, 2).'/'.substr($hash, 2, 2);
-        $files->expects($this->once())->method('put')->with(__DIR__.'/'.$cache_dir.'/'.$hash, $contents)->willReturn(strlen($contents));
+        $files->expects($this->once())->method('put')->with(__DIR__.'/'.$cache_dir.'/'.$hash, $contents)->willReturn(\strlen($contents));
         $result = $store->put('foo', 'Hello World', 3);
         $this->assertTrue($result);
     }
@@ -150,7 +150,7 @@ class CacheFileStoreTest extends TestCase
 
         $store = new FileStore(new Filesystem, self::$tempDir);
         $path = $store->path('foo');
-        (new Filesystem)->makeDirectory(dirname($path), 0777, true, true);
+        (new Filesystem)->makeDirectory(\dirname($path), 0777, true, true);
         file_put_contents($path, '0990464403'.serialize('Hello World'));
 
         $this->assertSame('Hello World', $store->get('foo'));
@@ -197,7 +197,7 @@ class CacheFileStoreTest extends TestCase
         $hash = sha1('foo');
         $cache_dir = substr($hash, 0, 2).'/'.substr($hash, 2, 2);
         $files->expects('put')->times(3)->with(__DIR__.'/'.$cache_dir.'/'.$hash, Argument::any(), Argument::any())->resolves(function ($name, $value) {
-            return strlen($value);
+            return \strlen($value);
         });
         $files->allows('exists')->returns(true);
         $files->expects('chmod')->with(__DIR__.'/'.$cache_dir.'/'.$hash)->returns('0600', '0644')->times(3);
@@ -220,7 +220,7 @@ class CacheFileStoreTest extends TestCase
         $cache_dir = $cache_parent_dir.'/'.substr($hash, 2, 2);
 
         $files->expects('put')->with(__DIR__.'/'.$cache_dir.'/'.$hash, Argument::any(), Argument::any())->resolves(function ($name, $value) {
-            return strlen($value);
+            return \strlen($value);
         });
 
         $files->expects('exists')->with(__DIR__.'/'.$cache_dir)->returns(false);
@@ -241,7 +241,7 @@ class CacheFileStoreTest extends TestCase
         $contents = '9999999999'.serialize('Hello World');
         $hash = sha1('foo');
         $cache_dir = substr($hash, 0, 2).'/'.substr($hash, 2, 2);
-        $files->expects($this->once())->method('put')->with(__DIR__.'/'.$cache_dir.'/'.$hash, $contents)->willReturn(strlen($contents));
+        $files->expects($this->once())->method('put')->with(__DIR__.'/'.$cache_dir.'/'.$hash, $contents)->willReturn(\strlen($contents));
         $store = new FileStore($files, __DIR__);
         $result = $store->forever('foo', 'Hello World', 10);
         $this->assertTrue($result);

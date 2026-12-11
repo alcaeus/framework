@@ -48,7 +48,7 @@ class Repository implements ArrayAccess, ConfigContract
      */
     public function get($key, $default = null)
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             return $this->getMany($key);
         }
 
@@ -87,9 +87,9 @@ class Repository implements ArrayAccess, ConfigContract
     {
         $value = $this->get($key, $default);
 
-        if (! is_string($value)) {
+        if (! \is_string($value)) {
             throw new InvalidArgumentException(
-                sprintf('Configuration value for key [%s] must be a string, %s given.', $key, gettype($value))
+                \sprintf('Configuration value for key [%s] must be a string, %s given.', $key, \gettype($value))
             );
         }
 
@@ -107,9 +107,9 @@ class Repository implements ArrayAccess, ConfigContract
     {
         $value = $this->get($key, $default);
 
-        if (! is_int($value)) {
+        if (! \is_int($value)) {
             throw new InvalidArgumentException(
-                sprintf('Configuration value for key [%s] must be an integer, %s given.', $key, gettype($value))
+                \sprintf('Configuration value for key [%s] must be an integer, %s given.', $key, \gettype($value))
             );
         }
 
@@ -127,9 +127,9 @@ class Repository implements ArrayAccess, ConfigContract
     {
         $value = $this->get($key, $default);
 
-        if (! is_float($value)) {
+        if (! \is_float($value)) {
             throw new InvalidArgumentException(
-                sprintf('Configuration value for key [%s] must be a float, %s given.', $key, gettype($value))
+                \sprintf('Configuration value for key [%s] must be a float, %s given.', $key, \gettype($value))
             );
         }
 
@@ -147,9 +147,9 @@ class Repository implements ArrayAccess, ConfigContract
     {
         $value = $this->get($key, $default);
 
-        if (! is_bool($value)) {
+        if (! \is_bool($value)) {
             throw new InvalidArgumentException(
-                sprintf('Configuration value for key [%s] must be a boolean, %s given.', $key, gettype($value))
+                \sprintf('Configuration value for key [%s] must be a boolean, %s given.', $key, \gettype($value))
             );
         }
 
@@ -168,9 +168,9 @@ class Repository implements ArrayAccess, ConfigContract
     {
         $value = $this->get($key, $default);
 
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             throw new InvalidArgumentException(
-                sprintf('Configuration value for key [%s] must be an array, %s given.', $key, gettype($value))
+                \sprintf('Configuration value for key [%s] must be an array, %s given.', $key, \gettype($value))
             );
         }
 
@@ -197,7 +197,7 @@ class Repository implements ArrayAccess, ConfigContract
      */
     public function set($key, $value = null)
     {
-        $keys = is_array($key) ? $key : [$key => $value];
+        $keys = \is_array($key) ? $key : [$key => $value];
 
         foreach ($keys as $key => $value) {
             Arr::set($this->items, $key, $value);

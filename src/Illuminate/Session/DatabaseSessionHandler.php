@@ -94,7 +94,7 @@ class DatabaseSessionHandler implements ExistenceAwareInterface, SessionHandlerI
      */
     public function validateId($id): bool
     {
-        return ! is_null($this->getQuery()->find($id));
+        return ! \is_null($this->getQuery()->find($id));
     }
 
     /**

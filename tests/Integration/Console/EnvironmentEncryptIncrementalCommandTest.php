@@ -60,7 +60,7 @@ ENV;
         $this->assertSame("DB_HOST=$host", $lines[0]);
         $this->assertSame("APP_ENV=$app", $lines[2]);
         $this->assertSame('', $lines[3]);
-        $payload = substr($lines[1], strlen('DB_PASSWORD='));
+        $payload = substr($lines[1], \strlen('DB_PASSWORD='));
         $this->assertNotSame($password, $payload);
         $this->assertSame('2', $encrypter->decryptString($payload));
         $this->assertSame([], $this->filesystem->deletes);
@@ -135,9 +135,9 @@ ENV;
 
         $lines = explode("\n", $encryptedOutput);
         $this->assertCount(4, $lines);
-        $this->assertSame('3', $encrypter->decryptString(substr($lines[0], strlen('NEW='))));
+        $this->assertSame('3', $encrypter->decryptString(substr($lines[0], \strlen('NEW='))));
         $this->assertSame("DUP=$first", $lines[1]);
-        $this->assertSame('changed', $encrypter->decryptString(substr($lines[2], strlen('DUP='))));
+        $this->assertSame('changed', $encrypter->decryptString(substr($lines[2], \strlen('DUP='))));
         $this->assertStringNotContainsString('REMOVED=', $encryptedOutput);
     }
 
@@ -166,7 +166,7 @@ ENV;
         $encryptedOutput = $this->filesystem->files[base_path('.env.production.encrypted')];
 
         $encrypter = new Encrypter($this->key, 'AES-256-CBC');
-        $this->assertSame('1', $encrypter->decryptString(substr(rtrim($encryptedOutput), strlen('DB_PASSWORD='))));
+        $this->assertSame('1', $encrypter->decryptString(substr(rtrim($encryptedOutput), \strlen('DB_PASSWORD='))));
     }
 
     public function testItTreatsQuoteChangesAsRawValueChanges(): void
@@ -179,7 +179,7 @@ ENV;
 
         $encryptedOutput = $this->filesystem->files[base_path('.env.encrypted')];
 
-        $this->assertSame('"1"', $encrypter->decryptString(substr(rtrim($encryptedOutput), strlen('DB_PASSWORD='))));
+        $this->assertSame('"1"', $encrypter->decryptString(substr(rtrim($encryptedOutput), \strlen('DB_PASSWORD='))));
     }
 
     public function testItCanDeleteAllEntries(): void
@@ -253,8 +253,8 @@ ENV;
         $encrypter = new Encrypter($key, $cipher);
         $this->assertNotSame("FIRST=$first", $lines[0]);
         $this->assertNotSame("SECOND=$second", $lines[1]);
-        $this->assertSame('1', $encrypter->decryptString(substr($lines[0], strlen('FIRST='))));
-        $this->assertSame('2', $encrypter->decryptString(substr($lines[1], strlen('SECOND='))));
+        $this->assertSame('1', $encrypter->decryptString(substr($lines[0], \strlen('FIRST='))));
+        $this->assertSame('2', $encrypter->decryptString(substr($lines[1], \strlen('SECOND='))));
     }
 
     public static function forcedBaselines(): array
@@ -283,7 +283,7 @@ ENV;
 
         $encryptedOutput = $this->filesystem->files[base_path('.env.encrypted')];
 
-        $this->assertSame('1', $encrypter->decryptString(substr(rtrim($encryptedOutput), strlen('DB_PASSWORD='))));
+        $this->assertSame('1', $encrypter->decryptString(substr(rtrim($encryptedOutput), \strlen('DB_PASSWORD='))));
     }
 
     public function testItRejectsAMissingSource(): void
@@ -402,7 +402,7 @@ ENV;
         $lines = explode("\n", $encryptedOutput);
         $this->assertCount(3, $lines);
         $this->assertSame("FIRST=$first", $lines[0]);
-        $this->assertSame('3', $encrypter->decryptString(substr($lines[1], strlen('SECOND='))));
+        $this->assertSame('3', $encrypter->decryptString(substr($lines[1], \strlen('SECOND='))));
     }
 
     public function testItRejectsCorruptionAfterIgnorableBaselineLines(): void

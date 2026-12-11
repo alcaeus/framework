@@ -188,7 +188,7 @@ class Logger implements LoggerInterface
      */
     public function withoutContext(?array $keys = null)
     {
-        if (is_array($keys)) {
+        if (\is_array($keys)) {
             $this->context = array_diff_key($this->context, array_flip($keys));
         } else {
             $this->context = [];
@@ -243,7 +243,7 @@ class Logger implements LoggerInterface
     protected function formatMessage($message)
     {
         return match (true) {
-            is_array($message) => var_export($message, true),
+            \is_array($message) => var_export($message, true),
             $message instanceof Jsonable => $message->toJson(),
             $message instanceof Arrayable => var_export($message->toArray(), true),
             default => (string) $message,

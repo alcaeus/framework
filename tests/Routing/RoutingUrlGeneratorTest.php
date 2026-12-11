@@ -918,7 +918,7 @@ class RoutingUrlGeneratorTest extends TestCase
 
         try {
             $request = Request::create('http://www.foo.com/foo');
-            $request->server->set($serverKey, sprintf('expires=%d', $now->copy()->addMinutes(10)->timestamp));
+            $request->server->set($serverKey, \sprintf('expires=%d', $now->copy()->addMinutes(10)->timestamp));
 
             $url = new UrlGenerator(new RouteCollection, $request);
 

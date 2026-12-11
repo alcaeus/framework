@@ -19,11 +19,11 @@ trait InteractsWithDictionary
      */
     protected function getDictionaryKey($attribute)
     {
-        if (is_null($attribute) || is_string($attribute) || is_int($attribute)) {
+        if (\is_null($attribute) || \is_string($attribute) || \is_int($attribute)) {
             return $attribute;
         }
 
-        if (is_object($attribute)) {
+        if (\is_object($attribute)) {
             if (method_exists($attribute, '__toString')) {
                 return $attribute->__toString();
             }

@@ -33,7 +33,7 @@ trait CollectsResources
             return $resource;
         }
 
-        if (is_array($resource)) {
+        if (\is_array($resource)) {
             $resource = new Collection($resource);
         }
 
@@ -59,7 +59,7 @@ trait CollectsResources
     {
         $collects = null;
 
-        if (! array_key_exists(static::class, static::$cachedCollectsAttributes)) {
+        if (! \array_key_exists(static::class, static::$cachedCollectsAttributes)) {
             $attribute = (new ReflectionClass($this))->getAttributes(Collects::class);
 
             static::$cachedCollectsAttributes[static::class] = $attribute !== []

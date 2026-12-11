@@ -273,10 +273,10 @@ class RouteListCommand extends Command
         if ($route->action['uses'] instanceof Closure) {
             $path = (new ReflectionFunction($route->action['uses']))
                 ->getFileName();
-        } elseif (is_string($route->action['uses']) &&
+        } elseif (\is_string($route->action['uses']) &&
                   str_contains($route->action['uses'], 'SerializableClosure')) {
             return false;
-        } elseif (is_string($route->action['uses'])) {
+        } elseif (\is_string($route->action['uses'])) {
             if ($this->isFrameworkController($route)) {
                 return false;
             }
@@ -297,7 +297,7 @@ class RouteListCommand extends Command
      */
     protected function isFrameworkController(Route $route)
     {
-        return in_array($route->getControllerClass(), [
+        return \in_array($route->getControllerClass(), [
             '\\'.RedirectController::class,
             '\\'.ViewController::class,
         ], true);
@@ -311,7 +311,7 @@ class RouteListCommand extends Command
     protected function filterRoute(array $route)
     {
         if (($this->option('name') && ! Str::contains((string) $route['name'], $this->option('name'))) ||
-            ($this->option('action') && isset($route['action']) && is_string($route['action']) && ! Str::contains($route['action'], $this->option('action'))) ||
+            ($this->option('action') && isset($route['action']) && \is_string($route['action']) && ! Str::contains($route['action'], $this->option('action'))) ||
             ($this->option('path') && ! Str::contains($route['uri'], $this->option('path'))) ||
             ($this->option('method') && ! Str::contains($route['method'], strtoupper($this->option('method')))) ||
             ($this->option('domain') && ! Str::contains((string) $route['domain'], $this->option('domain'))) ||
@@ -423,7 +423,7 @@ class RouteListCommand extends Command
 
             $middleware = (new Stringable($middleware))->explode("\n")->filter()->whenNotEmpty(
                 fn ($collection) => $collection->map(
-                    fn ($middleware) => sprintf('         %s⇂ %s', str_repeat(' ', $maxMethod), $middleware)
+                    fn ($middleware) => \sprintf('         %s⇂ %s', str_repeat(' ', $maxMethod), $middleware)
                 )
             )->implode("\n");
 
@@ -440,10 +440,10 @@ class RouteListCommand extends Command
             }
 
             $method = (new Stringable($method))->explode('|')->map(
-                fn ($method) => sprintf('<fg=%s>%s</>', $this->verbColors[$method] ?? 'default', $method),
+                fn ($method) => \sprintf('<fg=%s>%s</>', $this->verbColors[$method] ?? 'default', $method),
             )->implode('<fg=#6C7280>|</>');
 
-            return [sprintf(
+            return [\sprintf(
                 '  <fg=white;options=bold>%s</> %s<fg=white>%s</><fg=#6C7280>%s %s</>',
                 $method,
                 $spaces,
@@ -524,9 +524,9 @@ class RouteListCommand extends Command
      */
     public static function getTerminalWidth()
     {
-        return is_null(static::$terminalWidthResolver)
+        return \is_null(static::$terminalWidthResolver)
             ? (new Terminal)->getWidth()
-            : call_user_func(static::$terminalWidthResolver);
+            : \call_user_func(static::$terminalWidthResolver);
     }
 
     /**

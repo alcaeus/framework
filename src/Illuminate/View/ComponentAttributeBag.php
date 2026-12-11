@@ -46,7 +46,7 @@ class ComponentAttributeBag implements Arrayable, ArrayAccess, IteratorAggregate
      */
     public function all($keys = null)
     {
-        if (is_null($keys)) {
+        if (\is_null($keys)) {
             return $this->attributes;
         }
 
@@ -85,7 +85,7 @@ class ComponentAttributeBag implements Arrayable, ArrayAccess, IteratorAggregate
      */
     protected function data($key = null, $default = null)
     {
-        if (is_null($key)) {
+        if (\is_null($key)) {
             return $this->attributes;
         }
 
@@ -100,7 +100,7 @@ class ComponentAttributeBag implements Arrayable, ArrayAccess, IteratorAggregate
      */
     public function only($keys)
     {
-        if (is_null($keys)) {
+        if (\is_null($keys)) {
             $values = $this->attributes;
         } else {
             $keys = Arr::wrap($keys);
@@ -119,7 +119,7 @@ class ComponentAttributeBag implements Arrayable, ArrayAccess, IteratorAggregate
      */
     public function except($keys)
     {
-        if (is_null($keys)) {
+        if (\is_null($keys)) {
             $values = $this->attributes;
         } else {
             $keys = Arr::wrap($keys);
@@ -260,7 +260,7 @@ class ComponentAttributeBag implements Arrayable, ArrayAccess, IteratorAggregate
             if ($key === 'style') {
                 $value = Str::finish($value, ';');
 
-                if (is_string($defaultsValue) && $defaultsValue !== '') {
+                if (\is_string($defaultsValue) && $defaultsValue !== '') {
                     $defaultsValue = Str::finish($defaultsValue, ';');
                 }
             }
@@ -290,7 +290,7 @@ class ComponentAttributeBag implements Arrayable, ArrayAccess, IteratorAggregate
             return false;
         }
 
-        if (is_null($value) || is_bool($value)) {
+        if (\is_null($value) || \is_bool($value)) {
             return false;
         }
 
@@ -496,7 +496,7 @@ class ComponentAttributeBag implements Arrayable, ArrayAccess, IteratorAggregate
         $string = '';
 
         foreach ($this->attributes as $key => $value) {
-            if ($value === false || is_null($value)) {
+            if ($value === false || \is_null($value)) {
                 continue;
             }
 

@@ -45,7 +45,7 @@ abstract class Grammar extends BaseGrammar
      */
     public function compileCreateDatabase($name)
     {
-        return sprintf('create database %s',
+        return \sprintf('create database %s',
             $this->wrapValue($name),
         );
     }
@@ -58,7 +58,7 @@ abstract class Grammar extends BaseGrammar
      */
     public function compileDropDatabaseIfExists($name)
     {
-        return sprintf('drop database if exists %s',
+        return \sprintf('drop database if exists %s',
             $this->wrapValue($name)
         );
     }
@@ -199,7 +199,7 @@ abstract class Grammar extends BaseGrammar
      */
     public function compileRenameColumn(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf('alter table %s rename column %s to %s',
+        return \sprintf('alter table %s rename column %s to %s',
             $this->wrapTable($blueprint),
             $this->wrap($command->from),
             $this->wrap($command->to)
@@ -252,7 +252,7 @@ abstract class Grammar extends BaseGrammar
         // We need to prepare several of the elements of the foreign key definition
         // before we can create the SQL, such as wrapping the tables and convert
         // an array of columns to comma-delimited strings for the SQL queries.
-        $sql = sprintf('alter table %s add constraint %s ',
+        $sql = \sprintf('alter table %s add constraint %s ',
             $this->wrapTable($blueprint),
             $this->wrap($command->index)
         );
@@ -260,7 +260,7 @@ abstract class Grammar extends BaseGrammar
         // Once we have the initial portion of the SQL statement we will add on the
         // key name, table name, and referenced columns. These will complete the
         // main portion of the SQL statement and this SQL will almost be done.
-        $sql .= sprintf('foreign key (%s) references %s (%s)',
+        $sql .= \sprintf('foreign key (%s) references %s (%s)',
             $this->columnize($command->columns),
             $this->wrapTable($command->on),
             $this->columnize((array) $command->references)
@@ -269,11 +269,11 @@ abstract class Grammar extends BaseGrammar
         // Once we have the basic foreign key creation statement constructed we can
         // build out the syntax for what should happen on an update or delete of
         // the affected columns, which will get something like "cascade", etc.
-        if (! is_null($command->onDelete)) {
+        if (! \is_null($command->onDelete)) {
             $sql .= " on delete {$command->onDelete}";
         }
 
-        if (! is_null($command->onUpdate)) {
+        if (! \is_null($command->onUpdate)) {
             $sql .= " on update {$command->onUpdate}";
         }
 
@@ -407,7 +407,7 @@ abstract class Grammar extends BaseGrammar
     {
         $commands = $this->getCommandsByName($blueprint, $name);
 
-        if (count($commands) > 0) {
+        if (\count($commands) > 0) {
             return array_first($commands);
         }
     }
@@ -500,7 +500,7 @@ abstract class Grammar extends BaseGrammar
             return "'".str_replace("'", "''", enum_value($value))."'";
         }
 
-        return is_bool($value)
+        return \is_bool($value)
             ? "'".(int) $value."'"
             : "'".str_replace("'", "''", $value)."'";
     }

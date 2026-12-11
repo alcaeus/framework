@@ -27,7 +27,7 @@ class HasOneThrough extends HasOneOrManyThrough implements SupportsPartialRelati
     /** @inheritDoc */
     public function getResults()
     {
-        if (is_null($this->getParentKey())) {
+        if (\is_null($this->getParentKey())) {
             return $this->getDefaultFor($this->farParent);
         }
 
@@ -142,8 +142,8 @@ class HasOneThrough extends HasOneOrManyThrough implements SupportsPartialRelati
     /** @inheritDoc */
     public function is($model)
     {
-        return ! is_null($model) &&
-               ! is_null($this->getParentKey()) &&
+        return ! \is_null($model) &&
+               ! \is_null($this->getParentKey()) &&
                $this->related->getTable() === $model->getTable() &&
                $this->related->getConnectionName() === $model->getConnectionName() &&
                (clone $this->query)->whereKey($model->getKey())->exists();

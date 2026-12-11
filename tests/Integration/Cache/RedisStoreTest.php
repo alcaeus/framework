@@ -714,13 +714,13 @@ class RedisStoreTest extends TestCase
         $connection->setEventDispatcher($this->app['events']);
         $connection->listen(function (CommandExecuted $event) use (&$calls): void {
             if ($event->command === 'eval') {
-                [$numberOfKeys, $arguments] = is_array($event->parameters[1])
+                [$numberOfKeys, $arguments] = \is_array($event->parameters[1])
                     ? [$event->parameters[2], $event->parameters[1]]
-                    : [$event->parameters[1], array_slice($event->parameters, 2)];
+                    : [$event->parameters[1], \array_slice($event->parameters, 2)];
 
                 $calls[] = [
-                    'keys' => array_map(fn ($key) => Str::afterLast($key, ':'), array_slice($arguments, 0, $numberOfKeys)),
-                    'tags' => array_slice($arguments, $numberOfKeys + 1),
+                    'keys' => array_map(fn ($key) => Str::afterLast($key, ':'), \array_slice($arguments, 0, $numberOfKeys)),
+                    'tags' => \array_slice($arguments, $numberOfKeys + 1),
                 ];
             }
         });

@@ -52,7 +52,7 @@ class BcryptHasher extends AbstractHasher implements HasherContract
     public function make(#[\SensitiveParameter] $value, array $options = [])
     {
         try {
-            if ($this->limit && strlen($value) > $this->limit) {
+            if ($this->limit && \strlen($value) > $this->limit) {
                 throw new InvalidArgumentException('Value is too long to hash. Value must be less than '.$this->limit.' bytes.');
             }
 
@@ -77,7 +77,7 @@ class BcryptHasher extends AbstractHasher implements HasherContract
      */
     public function check(#[\SensitiveParameter] $value, $hashedValue, array $options = [])
     {
-        if (is_null($hashedValue) || (string) $hashedValue === '') {
+        if (\is_null($hashedValue) || (string) $hashedValue === '') {
             return false;
         }
 
@@ -132,7 +132,7 @@ class BcryptHasher extends AbstractHasher implements HasherContract
     {
         ['options' => $options] = $this->info($hashedValue);
 
-        if (! is_int($options['cost'] ?? null)) {
+        if (! \is_int($options['cost'] ?? null)) {
             return false;
         }
 

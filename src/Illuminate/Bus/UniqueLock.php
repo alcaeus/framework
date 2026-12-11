@@ -72,7 +72,7 @@ class UniqueLock
             ? ($job->uniqueLockOwner ?? '')
             : '';
 
-        if (is_string($owner) && $owner !== '') {
+        if (\is_string($owner) && $owner !== '') {
             if ($cache->getStore() instanceof LockProvider) {
                 $cache->restoreLock(self::getKey($job), $owner)->release();
             }

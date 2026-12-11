@@ -365,7 +365,7 @@ class DatabaseQueue extends Queue implements QueueContract, ClearableQueue
 
             $result = $this->database->table($this->table)->insert((new Collection($immediate))->map(
                 function ($job) use ($queue, $data, $now) {
-                    $delay = is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
+                    $delay = \is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
 
                     return $this->buildDatabaseRecord(
                         $queue,
@@ -382,7 +382,7 @@ class DatabaseQueue extends Queue implements QueueContract, ClearableQueue
             }
 
             $jobs = (new Collection($afterCommit))->map(function ($job) use ($queue, $data): array {
-                $delay = is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
+                $delay = \is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
 
                 return [
                     'payload' => $this->createPayload($job, $this->getQueue($queue), $data),

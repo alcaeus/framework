@@ -63,7 +63,7 @@ class SocketHandlerTest extends TestCase
             $handler->closeSocket();
 
             foreach ([$first, $second, $server] as $socket) {
-                if (is_resource($socket)) {
+                if (\is_resource($socket)) {
                     fclose($socket);
                 }
             }

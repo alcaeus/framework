@@ -63,12 +63,12 @@ class FoundationAuthenticationTest extends TestCase
 
             public function check()
             {
-                return ! is_null($this->user);
+                return ! \is_null($this->user);
             }
 
             public function guest()
             {
-                return is_null($this->user);
+                return \is_null($this->user);
             }
 
             public function user()
@@ -88,7 +88,7 @@ class FoundationAuthenticationTest extends TestCase
 
             public function hasUser()
             {
-                return ! is_null($this->user);
+                return ! \is_null($this->user);
             }
 
             public function setUser(Authenticatable $user)

@@ -87,8 +87,8 @@ class RouteGroup
      */
     protected static function mergableMetadata($old, $new)
     {
-        return is_array($old) &&
-            is_array($new) &&
+        return \is_array($old) &&
+            \is_array($new) &&
             Arr::isAssoc($old) &&
             Arr::isAssoc($new);
     }

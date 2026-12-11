@@ -106,12 +106,12 @@ class ShowModelCommand extends DatabaseInspectionCommand implements PromptsForMi
         );
 
         foreach ($modelData->attributes as $attribute) {
-            $first = trim(sprintf(
+            $first = trim(\sprintf(
                 '%s %s',
                 $attribute['name'],
                 (new Collection(['increments', 'unique', 'nullable', 'fillable', 'hidden', 'appended']))
                     ->filter(fn ($property) => $attribute[$property])
-                    ->map(fn ($property) => sprintf('<fg=gray>%s</>', $property))
+                    ->map(fn ($property) => \sprintf('<fg=gray>%s</>', $property))
                     ->implode('<fg=gray>,</> ')
             ));
 
@@ -124,7 +124,7 @@ class ShowModelCommand extends DatabaseInspectionCommand implements PromptsForMi
 
             if ($attribute['default'] !== null) {
                 $this->components->bulletList(
-                    [sprintf('default: %s', $attribute['default'])],
+                    [\sprintf('default: %s', $attribute['default'])],
                     OutputInterface::VERBOSITY_VERBOSE
                 );
             }
@@ -136,7 +136,7 @@ class ShowModelCommand extends DatabaseInspectionCommand implements PromptsForMi
 
         foreach ($modelData->relations as $relation) {
             $this->components->twoColumnDetail(
-                sprintf('%s <fg=gray>%s</>', $relation['name'], $relation['type']),
+                \sprintf('%s <fg=gray>%s</>', $relation['name'], $relation['type']),
                 $relation['related']
             );
         }
@@ -148,8 +148,8 @@ class ShowModelCommand extends DatabaseInspectionCommand implements PromptsForMi
         if ($modelData->events->isNotEmpty()) {
             foreach ($modelData->events as $event) {
                 $this->components->twoColumnDetail(
-                    sprintf('%s', $event['event']),
-                    sprintf('%s', $event['class']),
+                    \sprintf('%s', $event['event']),
+                    \sprintf('%s', $event['class']),
                 );
             }
         }
@@ -161,7 +161,7 @@ class ShowModelCommand extends DatabaseInspectionCommand implements PromptsForMi
         if ($modelData->observers->isNotEmpty()) {
             foreach ($modelData->observers as $observer) {
                 $this->components->twoColumnDetail(
-                    sprintf('%s', $observer['event']),
+                    \sprintf('%s', $observer['event']),
                     implode(', ', $observer['observer'])
                 );
             }

@@ -63,7 +63,7 @@ class Repository
      */
     public function has($key)
     {
-        return array_key_exists($key, $this->data);
+        return \array_key_exists($key, $this->data);
     }
 
     /**
@@ -85,7 +85,7 @@ class Repository
      */
     public function hasHidden($key)
     {
-        return array_key_exists($key, $this->hidden);
+        return \array_key_exists($key, $this->hidden);
     }
 
     /**
@@ -226,7 +226,7 @@ class Repository
     {
         $this->data = array_merge(
             $this->data,
-            is_array($key) ? $key : [$key => $value]
+            \is_array($key) ? $key : [$key => $value]
         );
 
         return $this;
@@ -243,7 +243,7 @@ class Repository
     {
         $this->hidden = array_merge(
             $this->hidden,
-            is_array($key) ? $key : [$key => $value]
+            \is_array($key) ? $key : [$key => $value]
         );
 
         return $this;
@@ -463,7 +463,7 @@ class Repository
             throw new RuntimeException("Given key [{$key}] is not a stack.");
         }
 
-        if (! array_key_exists($key, $this->data)) {
+        if (! \array_key_exists($key, $this->data)) {
             return false;
         }
 
@@ -471,7 +471,7 @@ class Repository
             return (new Collection($this->data[$key]))->contains($value);
         }
 
-        return in_array($value, $this->data[$key], $strict);
+        return \in_array($value, $this->data[$key], $strict);
     }
 
     /**
@@ -485,7 +485,7 @@ class Repository
             throw new RuntimeException("Given key [{$key}] is not a stack.");
         }
 
-        if (! array_key_exists($key, $this->hidden)) {
+        if (! \array_key_exists($key, $this->hidden)) {
             return false;
         }
 
@@ -493,7 +493,7 @@ class Repository
             return (new Collection($this->hidden[$key]))->contains($value);
         }
 
-        return in_array($value, $this->hidden[$key], $strict);
+        return \in_array($value, $this->hidden[$key], $strict);
     }
 
     /**
@@ -505,7 +505,7 @@ class Repository
     protected function isStackable($key)
     {
         return ! $this->has($key) ||
-            (is_array($this->data[$key]) && array_is_list($this->data[$key]));
+            (\is_array($this->data[$key]) && array_is_list($this->data[$key]));
     }
 
     /**
@@ -517,7 +517,7 @@ class Repository
     protected function isHiddenStackable($key)
     {
         return ! $this->hasHidden($key) ||
-            (is_array($this->hidden[$key]) && array_is_list($this->hidden[$key]));
+            (\is_array($this->hidden[$key]) && array_is_list($this->hidden[$key]));
     }
 
     /**
@@ -663,7 +663,7 @@ class Repository
                 }
 
                 if ($e instanceof ModelNotFoundException) {
-                    if (function_exists('report')) {
+                    if (\function_exists('report')) {
                         report($e);
                     }
 

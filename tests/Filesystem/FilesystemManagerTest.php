@@ -483,7 +483,7 @@ class FilesystemManagerTest extends TestCase
         $fallback->put('preferred.txt', 'fallback version');
 
         $this->assertTrue($readThrough->exists('fallback.txt'));
-        $this->assertSame(strlen('fallback contents'), $readThrough->size('fallback.txt'));
+        $this->assertSame(\strlen('fallback contents'), $readThrough->size('fallback.txt'));
         $this->assertTrue($primary->missing('fallback.txt'));
         $this->assertSame(['preferred.txt', 'primary.txt'], $readThrough->files());
 

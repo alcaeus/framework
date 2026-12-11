@@ -230,7 +230,7 @@ class CallQueuedHandler
     {
         return $job->attempts() <= 1 ||
             (isset(class_uses_recursive($command)[Queueable::class]) &&
-             is_string($command->uniqueLockOwner ?? null) &&
+             \is_string($command->uniqueLockOwner ?? null) &&
              $command->uniqueLockOwner !== '');
     }
 
@@ -266,7 +266,7 @@ class CallQueuedHandler
         $currentOwner = $lock->getCurrentOwner($command);
 
         // Fail-open: if the lock no longer exists (cache eviction, TTL expiry), let the job execute...
-        if (is_null($currentOwner)) {
+        if (\is_null($currentOwner)) {
             return false;
         }
 
@@ -353,9 +353,9 @@ class CallQueuedHandler
         if ($store && $key) {
             $cache = $this->container->make(CacheFactory::class)->store($store);
 
-            if (is_string($owner) && $owner !== '' && $cache->getStore() instanceof LockProvider) {
+            if (\is_string($owner) && $owner !== '' && $cache->getStore() instanceof LockProvider) {
                 $cache->restoreLock($key, $owner)->release();
-            } elseif (is_null($owner) || $owner === '') {
+            } elseif (\is_null($owner) || $owner === '') {
                 $cache->lock($key)->forceRelease();
             }
         }
@@ -378,8 +378,8 @@ class CallQueuedHandler
 
         $batchId = $job->payload()['data']['batchId'] ?? null;
 
-        if ((! is_string($batchId) || $batchId === '') ||
-             ! is_string($job->uuid()) || $job->uuid() === '') {
+        if ((! \is_string($batchId) || $batchId === '') ||
+             ! \is_string($job->uuid()) || $job->uuid() === '') {
             return;
         }
 
@@ -406,7 +406,7 @@ class CallQueuedHandler
             throw $exception;
         }
 
-        if (! is_null($job)) {
+        if (! \is_null($job)) {
             $command = $this->setJobInstanceIfNecessary($job, $command);
         }
 
@@ -458,7 +458,7 @@ class CallQueuedHandler
 
         $batchId = $data['batchId'] ?? null;
 
-        if ((! is_string($batchId) || $batchId === '') || $uuid === '') {
+        if ((! \is_string($batchId) || $batchId === '') || $uuid === '') {
             return;
         }
 

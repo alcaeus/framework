@@ -197,7 +197,7 @@ class SendQueuedNotifications implements ShouldQueue
         if (! method_exists($this->notification, 'retryUntil') && ! isset($this->notification->retryUntil)) {
             $retryFor = $this->getAttributeValue($this->notification, RetryFor::class);
 
-            return is_null($retryFor) ? null : Carbon::now()->addSeconds($retryFor);
+            return \is_null($retryFor) ? null : Carbon::now()->addSeconds($retryFor);
         }
 
         return $this->notification->retryUntil ?? $this->notification->retryUntil();

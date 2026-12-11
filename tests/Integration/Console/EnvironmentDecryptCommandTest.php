@@ -258,7 +258,7 @@ class EnvironmentDecryptCommandTest extends TestCase
         $encryptedContent = $encrypter->encrypt($originalContent);
 
         // Insert a newline in the middle of the base64 string
-        $midpoint = (int) (strlen($encryptedContent) / 2);
+        $midpoint = (int) (\strlen($encryptedContent) / 2);
         $encryptedContentWithNewline = substr($encryptedContent, 0, $midpoint)."\n".substr($encryptedContent, $midpoint);
 
         $this->filesystem->files[base_path('.env.encrypted')] = $encryptedContentWithNewline;

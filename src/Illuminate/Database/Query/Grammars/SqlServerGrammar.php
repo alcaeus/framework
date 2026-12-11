@@ -65,7 +65,7 @@ class SqlServerGrammar extends Grammar
      */
     protected function compileColumns(Builder $query, $columns)
     {
-        if (! is_null($query->aggregate)) {
+        if (! \is_null($query->aggregate)) {
             return;
         }
 
@@ -91,11 +91,11 @@ class SqlServerGrammar extends Grammar
     {
         $from = parent::compileFrom($query, $table);
 
-        if (is_string($query->lock)) {
+        if (\is_string($query->lock)) {
             return $from.' '.$query->lock;
         }
 
-        if (! is_null($query->lock)) {
+        if (! \is_null($query->lock)) {
             return $from.' with(rowlock,'.($query->lock ? 'updlock,' : '').'holdlock)';
         }
 
@@ -199,7 +199,7 @@ class SqlServerGrammar extends Grammar
      */
     public function prepareBindingForJsonContains($binding)
     {
-        return is_bool($binding) ? json_encode($binding) : $binding;
+        return \is_bool($binding) ? json_encode($binding) : $binding;
     }
 
     /**
@@ -291,7 +291,7 @@ class SqlServerGrammar extends Grammar
      */
     protected function compileDeleteWithoutJoins(Builder $query, $table, $where)
     {
-        if (! is_null($query->limit) && $query->limit > 0 && $query->offset <= 0 && ! empty($query->orders)) {
+        if (! \is_null($query->limit) && $query->limit > 0 && $query->offset <= 0 && ! empty($query->orders)) {
             $alias = last(explode(' as ', $table));
 
             return "delete {$alias} from ({$this->compileTopSubquery($query, $table, $where)}) as {$alias}";
@@ -299,7 +299,7 @@ class SqlServerGrammar extends Grammar
 
         $sql = parent::compileDeleteWithoutJoins($query, $table, $where);
 
-        return ! is_null($query->limit) && $query->limit > 0 && $query->offset <= 0
+        return ! \is_null($query->limit) && $query->limit > 0 && $query->offset <= 0
             ? Str::replaceFirst('delete', 'delete top ('.$query->limit.')', $sql)
             : $sql;
     }
@@ -422,7 +422,7 @@ class SqlServerGrammar extends Grammar
      */
     protected function compileUpdateWithoutJoins(Builder $query, $table, $columns, $where)
     {
-        if (! is_null($query->limit) && $query->limit > 0 && $query->offset <= 0 && ! empty($query->orders)) {
+        if (! \is_null($query->limit) && $query->limit > 0 && $query->offset <= 0 && ! empty($query->orders)) {
             $alias = last(explode(' as ', $table));
 
             return "update {$alias} set {$columns} from ({$this->compileTopSubquery($query, $table, $where)}) as {$alias}";
@@ -430,7 +430,7 @@ class SqlServerGrammar extends Grammar
 
         $sql = parent::compileUpdateWithoutJoins($query, $table, $columns, $where);
 
-        return ! is_null($query->limit) && $query->limit > 0 && $query->offset <= 0
+        return ! \is_null($query->limit) && $query->limit > 0 && $query->offset <= 0
             ? Str::replaceFirst('update', 'update top ('.$query->limit.')', $sql)
             : $sql;
     }

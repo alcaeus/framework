@@ -123,7 +123,7 @@ class MorphPivot extends Pivot
             return $this->getKey();
         }
 
-        return sprintf(
+        return \sprintf(
             '%s:%s:%s:%s:%s:%s',
             $this->foreignKey, $this->getAttribute($this->foreignKey),
             $this->relatedKey, $this->getAttribute($this->relatedKey),
@@ -139,7 +139,7 @@ class MorphPivot extends Pivot
      */
     public function newQueryForRestoration($ids)
     {
-        if (is_array($ids)) {
+        if (\is_array($ids)) {
             return $this->newQueryForCollectionRestoration($ids);
         }
 

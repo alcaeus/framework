@@ -19,6 +19,6 @@ class Visible
      */
     public function __construct(array|string ...$columns)
     {
-        $this->columns = is_array($columns[0]) ? $columns[0] : $columns;
+        $this->columns = \is_array($columns[0]) ? $columns[0] : $columns;
     }
 }

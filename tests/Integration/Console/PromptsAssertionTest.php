@@ -307,7 +307,7 @@ class PromptsAssertionTest extends TestCase
                         required: true
                     );
 
-                    $this->line(sprintf('You like %s.', implode(', ', $names)));
+                    $this->line(\sprintf('You like %s.', implode(', ', $names)));
                 }
             }
         );
@@ -335,7 +335,7 @@ class PromptsAssertionTest extends TestCase
                     if (empty($names)) {
                         $this->line('You like nobody.');
                     } else {
-                        $this->line(sprintf('You like %s.', implode(', ', $names)));
+                        $this->line(\sprintf('You like %s.', implode(', ', $names)));
                     }
                 }
             }
@@ -402,7 +402,7 @@ class PromptsAssertionTest extends TestCase
                     if (empty($names)) {
                         $this->line('You like nobody.');
                     } else {
-                        $this->line(sprintf('You like %s.', implode(', ', $names)));
+                        $this->line(\sprintf('You like %s.', implode(', ', $names)));
                     }
                 }
             }

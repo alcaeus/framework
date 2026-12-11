@@ -1257,7 +1257,7 @@ class FoundationViteFontsTest extends TestCase
 
         $path ??= public_path('hot');
 
-        $dir = dirname($path);
+        $dir = \dirname($path);
 
         if (! file_exists($dir)) {
             mkdir($dir, 0755, true);
@@ -1291,7 +1291,7 @@ class FoundationViteFontsTest extends TestCase
 
         $assetsDir = public_path("{$buildDir}/assets");
 
-        if (is_dir($assetsDir) && count(glob("{$assetsDir}/*")) === 0) {
+        if (is_dir($assetsDir) && \count(glob("{$assetsDir}/*")) === 0) {
             rmdir($assetsDir);
         }
 
@@ -1303,7 +1303,7 @@ class FoundationViteFontsTest extends TestCase
 
         $dir = public_path($buildDir);
 
-        if (is_dir($dir) && count(glob("{$dir}/*")) === 0) {
+        if (is_dir($dir) && \count(glob("{$dir}/*")) === 0) {
             rmdir($dir);
         }
     }
@@ -1318,7 +1318,7 @@ class FoundationViteFontsTest extends TestCase
             unlink($path);
         }
 
-        if ($dir !== __DIR__ && is_dir($dir) && count(glob("{$dir}/*")) === 0) {
+        if ($dir !== __DIR__ && is_dir($dir) && \count(glob("{$dir}/*")) === 0) {
             rmdir($dir);
         }
     }
@@ -1331,9 +1331,9 @@ class FoundationViteFontsTest extends TestCase
             unlink($path);
         }
 
-        $dir = dirname($path);
+        $dir = \dirname($path);
 
-        if ($dir !== __DIR__ && is_dir($dir) && count(glob("{$dir}/*")) === 0) {
+        if ($dir !== __DIR__ && is_dir($dir) && \count(glob("{$dir}/*")) === 0) {
             rmdir($dir);
         }
     }

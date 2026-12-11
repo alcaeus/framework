@@ -27,7 +27,7 @@ class ArrayKeys implements Stringable
             $keys = $keys->toArray();
         }
 
-        $this->keys = is_array($keys) ? $keys : func_get_args();
+        $this->keys = \is_array($keys) ? $keys : \func_get_args();
     }
 
     /**

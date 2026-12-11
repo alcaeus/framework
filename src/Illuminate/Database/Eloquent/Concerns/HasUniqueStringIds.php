@@ -52,11 +52,11 @@ trait HasUniqueStringIds
      */
     public function resolveRouteBindingQuery($query, $value, $field = null)
     {
-        if ($field && in_array($field, $this->uniqueIds()) && ! $this->isValidUniqueId($value)) {
+        if ($field && \in_array($field, $this->uniqueIds()) && ! $this->isValidUniqueId($value)) {
             $this->handleInvalidUniqueId($value, $field);
         }
 
-        if (! $field && in_array($this->getRouteKeyName(), $this->uniqueIds()) && ! $this->isValidUniqueId($value)) {
+        if (! $field && \in_array($this->getRouteKeyName(), $this->uniqueIds()) && ! $this->isValidUniqueId($value)) {
             $this->handleInvalidUniqueId($value, $field);
         }
 
@@ -70,7 +70,7 @@ trait HasUniqueStringIds
      */
     public function getKeyType()
     {
-        if (in_array($this->getKeyName(), $this->uniqueIds())) {
+        if (\in_array($this->getKeyName(), $this->uniqueIds())) {
             return 'string';
         }
 
@@ -84,7 +84,7 @@ trait HasUniqueStringIds
      */
     public function getIncrementing()
     {
-        if (in_array($this->getKeyName(), $this->uniqueIds())) {
+        if (\in_array($this->getKeyName(), $this->uniqueIds())) {
             return false;
         }
 

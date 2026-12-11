@@ -103,7 +103,7 @@ class FilesystemManager implements FactoryContract
      */
     public function build($config)
     {
-        return $this->resolve('ondemand', is_array($config) ? $config : [
+        return $this->resolve('ondemand', \is_array($config) ? $config : [
             'driver' => 'local',
             'root' => $config,
         ]);
@@ -278,11 +278,11 @@ class FilesystemManager implements FactoryContract
             throw new InvalidArgumentException("Read-through disk [{$name}] cannot reference itself.");
         }
 
-        $primary = is_array($config['primary'])
+        $primary = \is_array($config['primary'])
             ? $this->build($config['primary'])
             : $this->disk($config['primary']);
 
-        $fallback = is_array($config['fallback'])
+        $fallback = \is_array($config['fallback'])
             ? $this->build($config['fallback'])
             : $this->disk($config['fallback']);
 
@@ -315,10 +315,10 @@ class FilesystemManager implements FactoryContract
 
         $credentials = $config['credentials'] ?? null;
 
-        $provider = is_array($credentials) ? ($credentials['provider'] ?? null) : $credentials;
+        $provider = \is_array($credentials) ? ($credentials['provider'] ?? null) : $credentials;
 
-        if (is_string($provider)) {
-            $options = is_array($credentials) ? Arr::except($credentials, ['provider']) : [];
+        if (\is_string($provider)) {
+            $options = \is_array($credentials) ? Arr::except($credentials, ['provider']) : [];
 
             $provider = CredentialProvider::memoize(match ($provider) {
                 'ecs' => CredentialProvider::ecsCredentials($options),
@@ -358,7 +358,7 @@ class FilesystemManager implements FactoryContract
         }
 
         return $this->build(tap(
-            is_string($config['disk']) ? $this->getConfig($config['disk']) : $config['disk'],
+            \is_string($config['disk']) ? $this->getConfig($config['disk']) : $config['disk'],
             function (&$parent) use ($config): void {
                 if (empty($parent['prefix'])) {
                     $parent['prefix'] = $config['prefix'];

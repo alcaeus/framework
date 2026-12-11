@@ -126,7 +126,7 @@ class ValidationEmailRuleTest extends TestCase
             $v = new Validator(
                 $translator,
                 [self::ATTRIBUTE => $value],
-                [self::ATTRIBUTE => is_object($rule) ? clone $rule : $rule],
+                [self::ATTRIBUTE => \is_object($rule) ? clone $rule : $rule],
                 $customValidationMessage ? [self::ATTRIBUTE.'.email' => $customValidationMessage] : []
             );
 

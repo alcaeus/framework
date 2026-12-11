@@ -38,7 +38,7 @@ class Serializer
             }
 
             return array_filter($attributes, static function (mixed $value, string $key): bool {
-                if (in_array($key, static::$ignore, true)) {
+                if (\in_array($key, static::$ignore, true)) {
                     return false;
                 }
 
@@ -62,13 +62,13 @@ class Serializer
         $nullable = static::isNullable($type);
 
         if ($nullable) {
-            $attributes['type'] = is_array($attributes['type'])
+            $attributes['type'] = \is_array($attributes['type'])
                 ? [...$attributes['type'], 'null']
                 : [$attributes['type'], 'null'];
         }
 
         $attributes = array_filter($attributes, static function (mixed $value, string $key): bool {
-            if (in_array($key, static::$ignore, true)) {
+            if (\in_array($key, static::$ignore, true)) {
                 return false;
             }
 
@@ -76,7 +76,7 @@ class Serializer
         }, ARRAY_FILTER_USE_BOTH);
 
         if ($type instanceof Types\ObjectType) {
-            if (count($attributes['properties']) === 0) {
+            if (\count($attributes['properties']) === 0) {
                 unset($attributes['properties']);
             } else {
                 $required = array_map(

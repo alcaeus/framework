@@ -183,7 +183,7 @@ class UrlGenerator implements UrlGeneratorContract
     {
         $previousPath = parse_url($this->previous($fallback), PHP_URL_PATH);
 
-        if (! is_string($previousPath) || $previousPath === '') {
+        if (! \is_string($previousPath) || $previousPath === '') {
             return '/';
         }
 
@@ -340,7 +340,7 @@ class UrlGenerator implements UrlGeneratorContract
      */
     public function formatScheme($secure = null)
     {
-        if (! is_null($secure)) {
+        if (! \is_null($secure)) {
             return $secure ? 'https://' : 'http://';
         }
 
@@ -372,13 +372,13 @@ class UrlGenerator implements UrlGeneratorContract
 
         ksort($parameters);
 
-        $key = call_user_func($this->keyResolver);
+        $key = \call_user_func($this->keyResolver);
 
         return $this->route($name, $parameters + [
             'signature' => hash_hmac(
                 'sha256',
                 $this->route($name, $parameters, $absolute),
-                is_array($key) ? $key[0] : $key
+                \is_array($key) ? $key[0] : $key
             ),
         ], $absolute);
     }
@@ -393,13 +393,13 @@ class UrlGenerator implements UrlGeneratorContract
      */
     protected function ensureSignedRouteParametersAreNotReserved($parameters)
     {
-        if (array_key_exists('signature', $parameters)) {
+        if (\array_key_exists('signature', $parameters)) {
             throw new InvalidArgumentException(
                 '"Signature" is a reserved parameter when generating signed routes. Please rename your route parameter.'
             );
         }
 
-        if (array_key_exists('expires', $parameters)) {
+        if (\array_key_exists('expires', $parameters)) {
             throw new InvalidArgumentException(
                 '"Expires" is a reserved parameter when generating signed routes. Please rename your route parameter.'
             );
@@ -452,7 +452,7 @@ class UrlGenerator implements UrlGeneratorContract
     {
         $signature = $request->query('signature');
 
-        if (! is_string($signature)) {
+        if (! \is_string($signature)) {
             return false;
         }
 
@@ -472,15 +472,15 @@ class UrlGenerator implements UrlGeneratorContract
                     return $ignoreQuery($parameter);
                 }
 
-                return in_array($parameter, $ignoreQuery);
+                return \in_array($parameter, $ignoreQuery);
             })
             ->join('&');
 
         $original = rtrim($url.'?'.$queryString, '?');
 
-        $keys = call_user_func($this->keyResolver);
+        $keys = \call_user_func($this->keyResolver);
 
-        $keys = is_array($keys) ? $keys : [$keys];
+        $keys = \is_array($keys) ? $keys : [$keys];
 
         return array_any($keys, fn ($key) => hash_equals(
             hash_hmac('sha256', $original, $key),
@@ -497,7 +497,7 @@ class UrlGenerator implements UrlGeneratorContract
     {
         $expires = $request->query('expires');
 
-        if (is_null($expires)) {
+        if (\is_null($expires)) {
             $queries = HeaderUtils::parseQuery(match (true) {
                 $request->server->has('VAPOR_RAW_QUERY_STRING') => $request->server->get('VAPOR_RAW_QUERY_STRING'),
                 default => $request->getQueryString() ?? '',
@@ -508,7 +508,7 @@ class UrlGenerator implements UrlGeneratorContract
             }
         }
 
-        if ($expires !== null && ! is_string($expires)) {
+        if ($expires !== null && ! \is_string($expires)) {
             return false;
         }
 
@@ -527,16 +527,16 @@ class UrlGenerator implements UrlGeneratorContract
      */
     public function route($name, $parameters = [], $absolute = true)
     {
-        if ($name instanceof BackedEnum && ! is_string($name = $name->value)) {
+        if ($name instanceof BackedEnum && ! \is_string($name = $name->value)) {
             throw new InvalidArgumentException('Attribute [name] expects a string backed enum.');
         }
 
-        if (! is_null($route = $this->routes->getByName($name))) {
+        if (! \is_null($route = $this->routes->getByName($name))) {
             return $this->toRoute($route, $parameters, $absolute);
         }
 
-        if (! is_null($this->missingNamedRouteResolver) &&
-            ! is_null($url = call_user_func($this->missingNamedRouteResolver, $name, $parameters, $absolute))) {
+        if (! \is_null($this->missingNamedRouteResolver) &&
+            ! \is_null($url = \call_user_func($this->missingNamedRouteResolver, $name, $parameters, $absolute))) {
             return $url;
         }
 
@@ -572,7 +572,7 @@ class UrlGenerator implements UrlGeneratorContract
      */
     public function action($action, $parameters = [], $absolute = true)
     {
-        if (is_null($route = $this->routes->getByAction($action = $this->formatAction($action)))) {
+        if (\is_null($route = $this->routes->getByAction($action = $this->formatAction($action)))) {
             throw new InvalidArgumentException("Action {$action} not defined.");
         }
 
@@ -587,7 +587,7 @@ class UrlGenerator implements UrlGeneratorContract
      */
     protected function formatAction($action)
     {
-        if (is_array($action)) {
+        if (\is_array($action)) {
             $action = '\\'.implode('@', $action);
         }
 
@@ -644,7 +644,7 @@ class UrlGenerator implements UrlGeneratorContract
      */
     public function formatRoot($scheme, $root = null)
     {
-        if (is_null($root)) {
+        if (\is_null($root)) {
             $this->cachedRoot ??= $this->forcedRoot ?: $this->request->root();
 
             $root = $this->cachedRoot;
@@ -668,11 +668,11 @@ class UrlGenerator implements UrlGeneratorContract
         $path = '/'.trim($path, '/');
 
         if ($this->formatHostUsing) {
-            $root = call_user_func($this->formatHostUsing, $root, $route);
+            $root = \call_user_func($this->formatHostUsing, $root, $route);
         }
 
         if ($this->formatPathUsing) {
-            $path = call_user_func($this->formatPathUsing, $path, $route);
+            $path = \call_user_func($this->formatPathUsing, $path, $route);
         }
 
         return trim($root.$path, '/');
@@ -875,7 +875,7 @@ class UrlGenerator implements UrlGeneratorContract
     protected function getSession()
     {
         if ($this->sessionResolver) {
-            return call_user_func($this->sessionResolver);
+            return \call_user_func($this->sessionResolver);
         }
     }
 

@@ -366,7 +366,7 @@ class BroadcastingInstallCommand extends Command
         $variables['MERCURE_JWT_SECRET'] = password(
             'Mercure JWT Secret',
             'Leave empty to generate a random secret',
-            validate: fn ($value): ?string => $value === '' || strlen($value) >= 32
+            validate: fn ($value): ?string => $value === '' || \strlen($value) >= 32
                 ? null
                 : 'The secret must be at least 32 bytes long.',
             hint: 'Signs the tokens that let your app publish and browsers subscribe.',
@@ -436,7 +436,7 @@ class BroadcastingInstallCommand extends Command
             $positionOfLastImport = strrpos($contents, $lastImport);
 
             if ($positionOfLastImport !== false) {
-                $insertPosition = $positionOfLastImport + strlen($lastImport);
+                $insertPosition = $positionOfLastImport + \strlen($lastImport);
                 $newContents = substr($contents, 0, $insertPosition).PHP_EOL.$echoCode.substr($contents, $insertPosition);
 
                 file_put_contents($filePath, $newContents);

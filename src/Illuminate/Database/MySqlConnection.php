@@ -99,7 +99,7 @@ class MySqlConnection extends Connection
             $this->getPdo()->exec($query);
 
             if ($this->readPdo instanceof Closure) {
-                $this->readPdo = call_user_func($this->readPdo);
+                $this->readPdo = \call_user_func($this->readPdo);
             }
 
             $this->readPdo?->exec($query);
@@ -254,7 +254,7 @@ class MySqlConnection extends Connection
      */
     public function getSchemaBuilder()
     {
-        if (is_null($this->schemaGrammar)) {
+        if (\is_null($this->schemaGrammar)) {
             $this->useDefaultSchemaGrammar();
         }
 

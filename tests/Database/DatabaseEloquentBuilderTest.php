@@ -528,7 +528,7 @@ class DatabaseEloquentBuilderTest extends TestCase
         $builder->chunkById(2, function ($results) use (&$chunks): bool {
             $chunks[] = $results->pluck('id')->all();
 
-            return count($chunks) < 3;
+            return \count($chunks) < 3;
         });
 
         $this->assertSame([[$ids[0], $ids[1]], [$ids[2]]], $chunks);
@@ -2843,7 +2843,7 @@ class DatabaseEloquentBuilderTest extends TestCase
         $query->expects('from')->with('foo_table');
         $query->from = 'foo_table';
         $query->expects('incrementEach')->with(Argument::all(function ($columns, $extra): bool {
-            return $columns === ['votes' => 5] && array_key_exists('foo_table.updated_at', $extra);
+            return $columns === ['votes' => 5] && \array_key_exists('foo_table.updated_at', $extra);
         }))->returns(1);
 
         $builder = new Builder($query);
@@ -2866,7 +2866,7 @@ class DatabaseEloquentBuilderTest extends TestCase
         $query->expects('from')->with('foo_table');
         $query->from = 'foo_table';
         $query->expects('decrementEach')->with(Argument::all(function ($columns, $extra): bool {
-            return $columns === ['votes' => 3] && array_key_exists('foo_table.updated_at', $extra);
+            return $columns === ['votes' => 3] && \array_key_exists('foo_table.updated_at', $extra);
         }))->returns(1);
 
         $builder = new Builder($query);

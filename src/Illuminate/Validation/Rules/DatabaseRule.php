@@ -88,7 +88,7 @@ trait DatabaseRule
      */
     public function where($column, $value = null)
     {
-        if ($value instanceof Arrayable || is_array($value)) {
+        if ($value instanceof Arrayable || \is_array($value)) {
             return $this->whereIn($column, $value);
         }
 
@@ -96,7 +96,7 @@ trait DatabaseRule
             return $this->using($column);
         }
 
-        if (is_null($value)) {
+        if (\is_null($value)) {
             return $this->whereNull($column);
         }
 
@@ -120,7 +120,7 @@ trait DatabaseRule
      */
     public function whereNot($column, $value)
     {
-        if ($value instanceof Arrayable || is_array($value)) {
+        if ($value instanceof Arrayable || \is_array($value)) {
             return $this->whereNotIn($column, $value);
         }
 
@@ -249,7 +249,7 @@ trait DatabaseRule
         foreach ($this->wheres as ['column' => $column, 'operator' => $operator, 'value' => $value]) {
             if ($operator === '=' && ($value === 'NULL' || $value === 'NOT_NULL' || str_starts_with($value, '!'))) {
                 $conditions[] = fn ($query) => $query->where($column, '=', $value);
-            } elseif (array_key_exists($column, $conditions)) {
+            } elseif (\array_key_exists($column, $conditions)) {
                 $conditions[] = fn ($query) => match ($operator) {
                     'NULL' => $query->whereNull($column),
                     'NOT_NULL' => $query->whereNotNull($column),

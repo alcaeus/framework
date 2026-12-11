@@ -419,7 +419,7 @@ class Sleep
      */
     public static function assertSleptTimes($expected)
     {
-        PHPUnit::assertSame($expected, $count = count(static::$sequence), "Expected [{$expected}] sleeps but found [{$count}].");
+        PHPUnit::assertSame($expected, $count = \count(static::$sequence), "Expected [{$expected}] sleeps but found [{$count}].");
     }
 
     /**
@@ -431,7 +431,7 @@ class Sleep
     public static function assertSequence($sequence)
     {
         try {
-            static::assertSleptTimes(count($sequence));
+            static::assertSleptTimes(\count($sequence));
 
             (new Collection($sequence))
                 ->zip(static::$sequence)

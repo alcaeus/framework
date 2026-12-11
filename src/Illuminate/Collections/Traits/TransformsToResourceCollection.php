@@ -40,7 +40,7 @@ trait TransformsToResourceCollection
 
         $model = $this->first();
 
-        if (! is_object($model)) {
+        if (! \is_object($model)) {
             throw new LogicException('Resource collection guesser expects the collection to contain objects.');
         }
 
@@ -48,7 +48,7 @@ trait TransformsToResourceCollection
         $className = $model::class;
 
         if (! method_exists($className, 'guessResourceName')) {
-            throw new LogicException(sprintf('Expected class %s to implement guessResourceName method. Make sure the model uses the TransformsToResource trait.', $className));
+            throw new LogicException(\sprintf('Expected class %s to implement guessResourceName method. Make sure the model uses the TransformsToResource trait.', $className));
         }
 
         $useResourceCollection = $this->resolveResourceCollectionFromAttribute($className);
@@ -68,18 +68,18 @@ trait TransformsToResourceCollection
         foreach ($resourceClasses as $resourceClass) {
             $resourceCollection = $resourceClass.'Collection';
 
-            if (is_string($resourceCollection) && class_exists($resourceCollection)) {
+            if (\is_string($resourceCollection) && class_exists($resourceCollection)) {
                 return new $resourceCollection($this);
             }
         }
 
         foreach ($resourceClasses as $resourceClass) {
-            if (is_string($resourceClass) && class_exists($resourceClass)) {
+            if (\is_string($resourceClass) && class_exists($resourceClass)) {
                 return $resourceClass::collection($this);
             }
         }
 
-        throw new LogicException(sprintf('Failed to find resource class for model [%s].', $className));
+        throw new LogicException(\sprintf('Failed to find resource class for model [%s].', $className));
     }
 
     /**

@@ -30,7 +30,7 @@ class CronExpressionTimezoneConverter
 
         $segments = preg_split("/\s+/", trim($event->expression));
 
-        if (count($segments) !== 5) {
+        if (\count($segments) !== 5) {
             return [$event->expression];
         }
 
@@ -85,7 +85,7 @@ class CronExpressionTimezoneConverter
             mergeCarries: $daysAreWildcard && static::expand($segments[1], 0, 23) === range(0, 23),
         );
 
-        if (is_null($minuteGroups)) {
+        if (\is_null($minuteGroups)) {
             return null;
         }
 
@@ -96,7 +96,7 @@ class CronExpressionTimezoneConverter
                 $segments[1], $hourOffset + $minuteCarry, 0, 23, mergeCarries: $daysAreWildcard,
             );
 
-            if (is_null($hourGroups)) {
+            if (\is_null($hourGroups)) {
                 return null;
             }
 
@@ -105,7 +105,7 @@ class CronExpressionTimezoneConverter
                 $parts[0] = $minuteValues;
                 $parts[1] = $hourValues;
 
-                if (is_null($carried = static::expressionsForHourCarry($segments, $parts, $hourCarry))) {
+                if (\is_null($carried = static::expressionsForHourCarry($segments, $parts, $hourCarry))) {
                     return null;
                 }
 
@@ -135,7 +135,7 @@ class CronExpressionTimezoneConverter
                 return null;
             }
 
-            if (is_null($days = static::expand($segments[4], 0, 7))) {
+            if (\is_null($days = static::expand($segments[4], 0, 7))) {
                 return null;
             }
 
@@ -148,7 +148,7 @@ class CronExpressionTimezoneConverter
             return [implode(' ', $parts)];
         }
 
-        if (is_null($dayGroups = static::shiftDaysOfMonth($segments[2], $segments[3], $hourCarry))) {
+        if (\is_null($dayGroups = static::shiftDaysOfMonth($segments[2], $segments[3], $hourCarry))) {
             return null;
         }
 
@@ -169,7 +169,7 @@ class CronExpressionTimezoneConverter
         $months = $monthField === '*' ? range(1, 12) : static::expand($monthField, 1, 12);
         $days = $domField === '*' ? range(1, 31) : static::expand($domField, 1, 31);
 
-        if (is_null($months) || is_null($days)) {
+        if (\is_null($months) || \is_null($days)) {
             return null;
         }
 
@@ -255,13 +255,13 @@ class CronExpressionTimezoneConverter
             return [0 => $field];
         }
 
-        if (is_null($values = static::expand($field, $min, $max))) {
+        if (\is_null($values = static::expand($field, $min, $max))) {
             return null;
         }
 
         $groups = static::shiftAndGroupValues($values, $offset, $max - $min + 1, $min);
 
-        if ($mergeCarries && count($groups) > 1) {
+        if ($mergeCarries && \count($groups) > 1) {
             $groups = [0 => static::mergeGroups($groups)];
         }
 
@@ -297,7 +297,7 @@ class CronExpressionTimezoneConverter
             } elseif (str_contains($matches[1], '-')) {
                 [$start, $end] = array_map(intval(...), explode('-', $matches[1]));
             } else {
-                [$start, $end] = [(int) $matches[1], is_null($step) ? (int) $matches[1] : $max];
+                [$start, $end] = [(int) $matches[1], \is_null($step) ? (int) $matches[1] : $max];
             }
 
             if ($start < $min || $end > $max || $start > $end) {
@@ -383,7 +383,7 @@ class CronExpressionTimezoneConverter
             return '*';
         }
 
-        if (count($values) === 1) {
+        if (\count($values) === 1) {
             return (string) $values[0];
         }
 
@@ -392,7 +392,7 @@ class CronExpressionTimezoneConverter
             ->map(fn ($pair) => $pair->last() - $pair->first())
             ->unique();
 
-        if (count($values) < 3 || $steps->count() > 1) {
+        if (\count($values) < 3 || $steps->count() > 1) {
             return static::collapseRuns($values);
         }
 

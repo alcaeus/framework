@@ -89,7 +89,7 @@ class Js implements Htmlable, Stringable
 
         $json = static::encode($data, $flags, $depth);
 
-        if (is_string($data)) {
+        if (\is_string($data)) {
             return "'".substr($json, 1, -1)."'";
         }
 

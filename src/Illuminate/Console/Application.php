@@ -106,7 +106,7 @@ class Application extends SymfonyApplication implements ApplicationContract
      */
     public static function formatCommandString($string)
     {
-        return sprintf('%s %s %s', static::phpBinary(), static::artisanBinary(), $string);
+        return \sprintf('%s %s %s', static::phpBinary(), static::artisanBinary(), $string);
     }
 
     /**
@@ -156,7 +156,7 @@ class Application extends SymfonyApplication implements ApplicationContract
         [$command, $input] = $this->parseCommand($command, $parameters);
 
         if (! $this->has($command)) {
-            throw new CommandNotFoundException(sprintf('The command "%s" does not exist.', $command));
+            throw new CommandNotFoundException(\sprintf('The command "%s" does not exist.', $command));
         }
 
         return $this->run(
@@ -176,7 +176,7 @@ class Application extends SymfonyApplication implements ApplicationContract
         if (is_subclass_of($command, SymfonyCommand::class)) {
             $callingClass = true;
 
-            if (is_object($command)) {
+            if (\is_object($command)) {
                 $command = $command::class;
             }
 
@@ -256,7 +256,7 @@ class Application extends SymfonyApplication implements ApplicationContract
 
             $commandName = ! empty($attribute) ? $attribute[0]->newInstance()->name : null;
 
-            if (! is_null($commandName)) {
+            if (! \is_null($commandName)) {
                 foreach (explode('|', $commandName) as $name) {
                     $this->commandMap[$name] = $command;
                 }
@@ -280,7 +280,7 @@ class Application extends SymfonyApplication implements ApplicationContract
      */
     public function resolveCommands($commands)
     {
-        $commands = is_array($commands) ? $commands : func_get_args();
+        $commands = \is_array($commands) ? $commands : \func_get_args();
 
         foreach ($commands as $command) {
             $this->resolve($command);

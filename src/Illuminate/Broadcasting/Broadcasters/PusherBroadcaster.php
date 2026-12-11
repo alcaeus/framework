@@ -79,7 +79,7 @@ class PusherBroadcaster extends Broadcaster
      */
     public function auth($request)
     {
-        if (! is_string($request->channel_name)) {
+        if (! \is_string($request->channel_name)) {
             throw new AccessDeniedHttpException;
         }
 
@@ -174,7 +174,7 @@ class PusherBroadcaster extends Broadcaster
             });
         } catch (ApiErrorException $e) {
             throw new BroadcastException(
-                sprintf('Pusher error: %s.', $e->getMessage())
+                \sprintf('Pusher error: %s.', $e->getMessage())
             );
         }
     }

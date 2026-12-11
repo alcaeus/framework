@@ -16,7 +16,7 @@ class RedisTagSet extends TagSet
      */
     public function addEntry(string $key, ?int $ttl = null, $updateWhen = null)
     {
-        $ttl = is_null($ttl) ? -1 : Carbon::now()->addSeconds($ttl)->getTimestamp();
+        $ttl = \is_null($ttl) ? -1 : Carbon::now()->addSeconds($ttl)->getTimestamp();
 
         $connection = $this->store->connection();
         $prefix = $this->store->getPrefix();
@@ -57,13 +57,13 @@ class RedisTagSet extends TagSet
                         ['match' => '*', 'count' => 1000]
                     );
 
-                    if (! is_array($results)) {
+                    if (! \is_array($results)) {
                         break;
                     }
 
                     [$cursor, $entries] = $results;
 
-                    if (! is_array($entries)) {
+                    if (! \is_array($entries)) {
                         break;
                     }
 

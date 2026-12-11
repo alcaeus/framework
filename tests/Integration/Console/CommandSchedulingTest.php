@@ -136,7 +136,7 @@ class CommandSchedulingTest extends TestCase
         // blocks replacing or removing it until that process has fully exited.
         do {
             try {
-                if (is_null($this->originalArtisan)) {
+                if (\is_null($this->originalArtisan)) {
                     $this->fs->delete($path);
                 } else {
                     $this->fs->put($path, $this->originalArtisan);

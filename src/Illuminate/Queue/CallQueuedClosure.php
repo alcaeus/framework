@@ -106,7 +106,7 @@ class CallQueuedClosure implements ShouldQueue
 
         $reflection = new ReflectionFunction($closure);
 
-        $prefix = is_null($this->name) ? '' : "{$this->name} - ";
+        $prefix = \is_null($this->name) ? '' : "{$this->name} - ";
 
         return $prefix.'Closure ('.basename($reflection->getFileName()).':'.$reflection->getStartLine().')';
     }

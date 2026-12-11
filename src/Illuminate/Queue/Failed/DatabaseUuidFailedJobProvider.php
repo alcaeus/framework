@@ -74,7 +74,7 @@ class DatabaseUuidFailedJobProvider implements CountableFailedJobProvider, Faile
     public function ids($queue = null)
     {
         return $this->getTable()
-            ->when(! is_null($queue), fn ($query) => $query->where('queue', $queue))
+            ->when(! \is_null($queue), fn ($query) => $query->where('queue', $queue))
             ->orderBy('id', 'desc')
             ->pluck('uuid')
             ->all();
@@ -133,7 +133,7 @@ class DatabaseUuidFailedJobProvider implements CountableFailedJobProvider, Faile
     {
         $this->getTable()->when($hours, function ($query, $hours): void {
             $query->where('failed_at', '<=', Date::now()->subHours($hours));
-        })->when(! is_null($queue), function ($query) use ($queue): void {
+        })->when(! \is_null($queue), function ($query) use ($queue): void {
             $query->where('queue', $queue);
         })->delete();
     }

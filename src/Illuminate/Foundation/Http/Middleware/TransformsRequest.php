@@ -72,10 +72,10 @@ class TransformsRequest
      */
     protected function cleanArray(array $data, $keyPrefix = '')
     {
-        $prefixLength = strlen($keyPrefix);
+        $prefixLength = \strlen($keyPrefix);
 
         foreach ($data as $key => $value) {
-            $this->keyBytes += $prefixLength + strlen((string) $key);
+            $this->keyBytes += $prefixLength + \strlen((string) $key);
 
             if ($this->keyBytes > $this->maxKeyBytes) {
                 throw new PostTooLargeException('The cumulative size of the input keys is too large.');
@@ -101,7 +101,7 @@ class TransformsRequest
      */
     protected function cleanValue($key, $value)
     {
-        if (is_array($value)) {
+        if (\is_array($value)) {
             return $this->cleanArray($value, $key.'.');
         }
 

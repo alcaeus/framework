@@ -194,7 +194,7 @@ abstract class GeneratorCommand extends Command implements PromptsForMissingInpu
             $path = str_replace('/', '\\', $path);
         }
 
-        $this->components->info(sprintf('%s [%s] created successfully.', $info, $path));
+        $this->components->info(\sprintf('%s [%s] created successfully.', $info, $path));
     }
 
     /**
@@ -317,8 +317,8 @@ abstract class GeneratorCommand extends Command implements PromptsForMissingInpu
      */
     protected function makeDirectory($path)
     {
-        if (! $this->files->isDirectory(dirname($path))) {
-            $this->files->makeDirectory(dirname($path), 0777, true, true);
+        if (! $this->files->isDirectory(\dirname($path))) {
+            $this->files->makeDirectory(\dirname($path), 0777, true, true);
         }
 
         return $path;
@@ -373,7 +373,7 @@ abstract class GeneratorCommand extends Command implements PromptsForMissingInpu
      */
     protected function getNamespace($name)
     {
-        return trim(implode('\\', array_slice(explode('\\', $name), 0, -1)), '\\');
+        return trim(implode('\\', \array_slice(explode('\\', $name), 0, -1)), '\\');
     }
 
     /**

@@ -54,7 +54,7 @@ class ScheduleTestCommandTest extends TestCase
 
         $this->artisan(ScheduleTestCommand::class, ['--name' => BarJobStub::class])
             ->assertSuccessful()
-            ->expectsOutputToContain(sprintf('Running [%s]', BarJobStub::class));
+            ->expectsOutputToContain(\sprintf('Running [%s]', BarJobStub::class));
 
         $this->artisan(ScheduleTestCommand::class, ['--name' => 'callback'])
             ->assertSuccessful()

@@ -358,7 +358,7 @@ class DatabaseEloquentBuilderCreateOrFirstTest extends TestCase
 
     protected function seedReplica(array $attributes): void
     {
-        DB::connection('replicated')->getReadPdo()->exec(sprintf(
+        DB::connection('replicated')->getReadPdo()->exec(\sprintf(
             'insert into "records" ("attr", "val", "created_at", "updated_at") values (%s)',
             implode(', ', array_map(fn ($value): string => "'{$value}'", [$attributes['attr'], $attributes['val'], '2023-01-01 00:00:00', '2023-01-01 00:00:00']))
         ));

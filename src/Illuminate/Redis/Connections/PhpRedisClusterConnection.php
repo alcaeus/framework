@@ -46,7 +46,7 @@ class PhpRedisClusterConnection extends PhpRedisConnection
         }
 
         // Restore the active node and its untouched phpredis cursor between calls...
-        if (is_string($cursor) && str_starts_with($cursor, 'laravel:')) {
+        if (\is_string($cursor) && str_starts_with($cursor, 'laravel:')) {
             [$scanned, $node, $cursor, $initialCursor] = json_decode(
                 base64_decode(substr($cursor, 8), true), true, flags: JSON_THROW_ON_ERROR
             );
@@ -57,7 +57,7 @@ class PhpRedisClusterConnection extends PhpRedisConnection
         }
 
         // Continue with an unscanned master if the active node disappeared during a failover...
-        if ($node !== null && ! in_array($node, $masters, true)) {
+        if ($node !== null && ! \in_array($node, $masters, true)) {
             $node = null;
             $cursor = $initialCursor;
         }
@@ -65,7 +65,7 @@ class PhpRedisClusterConnection extends PhpRedisConnection
         while (true) {
             // Advance to the next unscanned master and start its node-local cursor...
             if ($node === null) {
-                $node = current(array_filter($masters, fn ($master): bool => ! in_array($master, $scanned, true)));
+                $node = current(array_filter($masters, fn ($master): bool => ! \in_array($master, $scanned, true)));
 
                 if ($node === false) {
                     return false;
@@ -86,7 +86,7 @@ class PhpRedisClusterConnection extends PhpRedisConnection
             }
 
             if (! empty($result)) {
-                $remainingMasters = array_filter($masters, fn ($master): bool => ! in_array($master, $scanned, true));
+                $remainingMasters = array_filter($masters, fn ($master): bool => ! \in_array($master, $scanned, true));
 
                 // Preserve the caller's null or zero sentinel so existing scan loops terminate...
                 if ($node === null && empty($remainingMasters)) {
@@ -113,7 +113,7 @@ class PhpRedisClusterConnection extends PhpRedisConnection
      */
     public function flushdb()
     {
-        $arguments = func_get_args();
+        $arguments = \func_get_args();
 
         $async = strtoupper((string) ($arguments[0] ?? null)) === 'ASYNC';
 

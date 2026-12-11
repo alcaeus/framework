@@ -404,11 +404,11 @@ class PendingProcess
     {
         $result = $fake($this);
 
-        if (is_int($result)) {
+        if (\is_int($result)) {
             return (new FakeProcessResult(exitCode: $result))->withCommand($command);
         }
 
-        if (is_string($result) || is_array($result)) {
+        if (\is_string($result) || \is_array($result)) {
             return (new FakeProcessResult(output: $result))->withCommand($command);
         }
 
@@ -434,11 +434,11 @@ class PendingProcess
     {
         $result = $fake($this);
 
-        if (is_int($result)) {
+        if (\is_int($result)) {
             $result = new FakeProcessResult(exitCode: $result);
         }
 
-        if (is_string($result) || is_array($result)) {
+        if (\is_string($result) || \is_array($result)) {
             $result = new FakeProcessResult(output: $result);
         }
 

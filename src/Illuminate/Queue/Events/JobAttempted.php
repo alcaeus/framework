@@ -27,6 +27,6 @@ class JobAttempted
      */
     public function successful(): bool
     {
-        return ! $this->job->hasFailed() && is_null($this->exception);
+        return ! $this->job->hasFailed() && \is_null($this->exception);
     }
 }

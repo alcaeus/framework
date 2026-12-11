@@ -210,7 +210,7 @@ class TestResponse implements ArrayAccess
             $this->statusMessageWithDetails('201, 301, 302, 303, 307, 308', $this->getStatusCode()),
         );
 
-        if (! is_null($uri)) {
+        if (! \is_null($uri)) {
             $this->assertLocation($uri);
         }
 
@@ -316,7 +316,7 @@ class TestResponse implements ArrayAccess
      */
     public function assertRedirectToSignedRoute($name = null, $parameters = [], $absolute = true)
     {
-        if (! is_null($name)) {
+        if (! \is_null($name)) {
             $uri = route($name, $parameters);
         }
 
@@ -331,7 +331,7 @@ class TestResponse implements ArrayAccess
             $request->hasValidSignature($absolute), 'The response is not a redirect to a signed route.'
         );
 
-        if (! is_null($name)) {
+        if (! \is_null($name)) {
             $expectedUri = rtrim($request->fullUrlWithQuery([
                 'signature' => null,
                 'expires' => null,
@@ -381,7 +381,7 @@ class TestResponse implements ArrayAccess
 
         $actual = $this->headers->get($headerName);
 
-        if (! is_null($value)) {
+        if (! \is_null($value)) {
             PHPUnit::withResponse($this)->assertEqualsIgnoringCase(
                 $value, $this->headers->get($headerName),
                 "Header [{$headerName}] was found, but value [{$actual}] does not match [{$value}]."
@@ -461,7 +461,7 @@ class TestResponse implements ArrayAccess
             );
         }
 
-        if (! is_null($filename)) {
+        if (! \is_null($filename)) {
             if (isset($contentDisposition[1]) &&
                 trim(explode('=', $contentDisposition[1])[0]) !== 'filename') {
                 PHPUnit::withResponse($this)->fail(
@@ -518,11 +518,11 @@ class TestResponse implements ArrayAccess
     public function assertCookie($cookieName, $value = null, $encrypted = true, $unserialize = false)
     {
         PHPUnit::withResponse($this)->assertNotNull(
-            $cookie = $this->getCookie($cookieName, $encrypted && ! is_null($value), $unserialize),
+            $cookie = $this->getCookie($cookieName, $encrypted && ! \is_null($value), $unserialize),
             "Cookie [{$cookieName}] not present on response."
         );
 
-        if (! $cookie || is_null($value)) {
+        if (! $cookie || \is_null($value)) {
             return $this;
         }
 
@@ -855,7 +855,7 @@ class TestResponse implements ArrayAccess
     {
         $json = $this->decodeResponseJson();
 
-        if (is_array($value)) {
+        if (\is_array($value)) {
             $json->assertSubset($value, $strict);
         } else {
             $assert = AssertableJson::fromAssertableJsonString($json);
@@ -1084,7 +1084,7 @@ class TestResponse implements ArrayAccess
             : 'Response does not have JSON validation errors.';
 
         foreach ($errors as $key => $value) {
-            if (is_int($key)) {
+            if (\is_int($key)) {
                 $this->assertJsonValidationErrorFor($value, $responseKey);
 
                 continue;
@@ -1128,13 +1128,13 @@ class TestResponse implements ArrayAccess
         $jsonErrors = Arr::get($this->json(), $responseKey) ?? [];
 
         $expectedErrorKeys = (new Collection($errors))
-            ->map(fn ($value, $key) => is_int($key) ? $value : $key)
+            ->map(fn ($value, $key) => \is_int($key) ? $value : $key)
             ->all();
 
         $unexpectedErrorKeys = Arr::except($jsonErrors, $expectedErrorKeys);
 
         PHPUnit::withResponse($this)->assertTrue(
-            count($unexpectedErrorKeys) === 0,
+            \count($unexpectedErrorKeys) === 0,
             'Response has unexpected validation errors: '.(new Collection($unexpectedErrorKeys))->keys()->map(fn ($key): string => "'{$key}'")->join(', ')
         );
 
@@ -1191,7 +1191,7 @@ class TestResponse implements ArrayAccess
 
         $errors = Arr::get($json, $responseKey, []);
 
-        if (is_null($keys) && count($errors) > 0) {
+        if (\is_null($keys) && \count($errors) > 0) {
             PHPUnit::withResponse($this)->fail(
                 'Response has unexpected validation errors: '.PHP_EOL.PHP_EOL.
                 json_encode($errors, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
@@ -1221,7 +1221,7 @@ class TestResponse implements ArrayAccess
         $encodedData = json_encode($data);
 
         PHPUnit::withResponse($this)->assertTrue(
-            is_array($data)
+            \is_array($data)
             && str_starts_with($encodedData, '[')
             && str_ends_with($encodedData, ']')
         );
@@ -1242,7 +1242,7 @@ class TestResponse implements ArrayAccess
         $encodedData = json_encode($data);
 
         PHPUnit::withResponse($this)->assertTrue(
-            is_array($data)
+            \is_array($data)
             && str_starts_with($encodedData, '{')
             && str_ends_with($encodedData, '}')
         );
@@ -1259,7 +1259,7 @@ class TestResponse implements ArrayAccess
      */
     public function decodeResponseJson()
     {
-        if (! is_null($this->decodedResponseJson)) {
+        if (! \is_null($this->decodedResponseJson)) {
             return $this->decodedResponseJson;
         }
 
@@ -1272,7 +1272,7 @@ class TestResponse implements ArrayAccess
 
         $decodedResponse = $testJson->json();
 
-        if (is_null($decodedResponse) || $decodedResponse === false) {
+        if (\is_null($decodedResponse) || $decodedResponse === false) {
             if ($this->exception) {
                 throw $this->exception;
             } else {
@@ -1329,7 +1329,7 @@ class TestResponse implements ArrayAccess
      */
     public function assertViewHas($key, $value = null)
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             return $this->assertViewHasAll($key);
         }
 
@@ -1337,7 +1337,7 @@ class TestResponse implements ArrayAccess
 
         $actual = Arr::get($this->original->gatherData(), $key);
 
-        if (is_null($value)) {
+        if (\is_null($value)) {
             PHPUnit::withResponse($this)->assertTrue(Arr::has($this->original->gatherData(), $key), "Failed asserting that the data contains the key [{$key}].");
         } elseif ($value instanceof Closure) {
             PHPUnit::withResponse($this)->assertTrue($value($actual), "Failed asserting that the value at [{$key}] fulfills the expectations defined by the closure.");
@@ -1363,7 +1363,7 @@ class TestResponse implements ArrayAccess
     public function assertViewHasAll(array $bindings)
     {
         foreach ($bindings as $key => $value) {
-            if (is_int($key)) {
+            if (\is_int($key)) {
                 $this->assertViewHas($value);
             } else {
                 $this->assertViewHas($key, $value);
@@ -1385,7 +1385,7 @@ class TestResponse implements ArrayAccess
 
         $data = $this->original->gatherData();
 
-        if (is_null($key)) {
+        if (\is_null($key)) {
             return $data;
         }
 
@@ -1457,7 +1457,7 @@ class TestResponse implements ArrayAccess
             return $this;
         }
 
-        if (is_null($keys) && count($errors) > 0) {
+        if (\is_null($keys) && \count($errors) > 0) {
             PHPUnit::withResponse($this)->fail(
                 'Response has unexpected validation errors: '.PHP_EOL.PHP_EOL.
                 json_encode($errors, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
@@ -1501,13 +1501,13 @@ class TestResponse implements ArrayAccess
 
         foreach (Arr::wrap($errors) as $key => $value) {
             PHPUnit::withResponse($this)->assertArrayHasKey(
-                $resolvedKey = (is_int($key)) ? $value : $key,
+                $resolvedKey = (\is_int($key)) ? $value : $key,
                 $sessionErrors,
                 "Failed to find a validation error in session for key: '{$resolvedKey}'".PHP_EOL.PHP_EOL.$errorMessage
             );
 
             foreach (Arr::wrap($value) as $message) {
-                if (! is_int($key)) {
+                if (! \is_int($key)) {
                     $hasError = false;
 
                     foreach (Arr::wrap($sessionErrors[$key]) as $sessionErrorMessage) {
@@ -1551,13 +1551,13 @@ class TestResponse implements ArrayAccess
             ->getMessages();
 
         $expectedErrorKeys = (new Collection($errors))
-            ->map(fn ($value, $key) => is_int($key) ? $value : $key)
+            ->map(fn ($value, $key) => \is_int($key) ? $value : $key)
             ->all();
 
         $unexpectedErrorKeys = Arr::except($sessionErrors, $expectedErrorKeys);
 
         PHPUnit::withResponse($this)->assertTrue(
-            count($unexpectedErrorKeys) === 0,
+            \count($unexpectedErrorKeys) === 0,
             'Response has unexpected validation errors: '.(new Collection($unexpectedErrorKeys))->keys()->map(fn ($key): string => "'{$key}'")->join(', ')
         );
 
@@ -1573,11 +1573,11 @@ class TestResponse implements ArrayAccess
      */
     public function assertSessionHas($key, $value = null)
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             return $this->assertSessionHasAll($key);
         }
 
-        if (is_null($value)) {
+        if (\is_null($value)) {
             PHPUnit::withResponse($this)->assertTrue(
                 $this->session()->has($key),
                 "Session is missing expected key [{$key}]."
@@ -1602,7 +1602,7 @@ class TestResponse implements ArrayAccess
         $expected = [];
 
         foreach ($bindings as $key => $value) {
-            if (is_int($key)) {
+            if (\is_int($key)) {
                 $this->assertSessionHas($value);
             } elseif ($value instanceof Closure) {
                 $this->assertSessionHas($key, $value);
@@ -1628,9 +1628,9 @@ class TestResponse implements ArrayAccess
      */
     public function assertSessionHasInput($key, $value = null)
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             foreach ($key as $k => $v) {
-                if (is_int($k)) {
+                if (\is_int($k)) {
                     $this->assertSessionHasInput($v);
                 } else {
                     $this->assertSessionHasInput($k, $v);
@@ -1640,7 +1640,7 @@ class TestResponse implements ArrayAccess
             return $this;
         }
 
-        if (is_null($value)) {
+        if (\is_null($value)) {
             PHPUnit::withResponse($this)->assertTrue(
                 $this->session()->hasOldInput($key),
                 "Session is missing expected key [{$key}]."
@@ -1662,7 +1662,7 @@ class TestResponse implements ArrayAccess
      */
     public function assertSessionMissingInput($key)
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             foreach ($key as $k) {
                 $this->assertSessionMissingInput($k);
             }
@@ -1695,10 +1695,10 @@ class TestResponse implements ArrayAccess
         $errors = $this->session()->get('errors')->getBag($errorBag);
 
         foreach ($keys as $key => $value) {
-            if (is_int($key)) {
+            if (\is_int($key)) {
                 PHPUnit::withResponse($this)->assertTrue($errors->has($value), "Session missing error: $value");
             } else {
-                PHPUnit::withResponse($this)->assertContains(is_bool($value) ? (string) $value : $value, $errors->get($key, $format));
+                PHPUnit::withResponse($this)->assertContains(\is_bool($value) ? (string) $value : $value, $errors->get($key, $format));
             }
         }
 
@@ -1721,7 +1721,7 @@ class TestResponse implements ArrayAccess
             return $this->assertSessionHasNoErrors();
         }
 
-        if (is_null($this->session()->get('errors'))) {
+        if (\is_null($this->session()->get('errors'))) {
             PHPUnit::withResponse($this)->assertTrue(true);
 
             return $this;
@@ -1730,7 +1730,7 @@ class TestResponse implements ArrayAccess
         $errors = $this->session()->get('errors')->getBag($errorBag);
 
         foreach ($keys as $key => $value) {
-            if (is_int($key)) {
+            if (\is_int($key)) {
                 PHPUnit::withResponse($this)->assertFalse($errors->has($value), "Session has unexpected error: $value");
             } else {
                 PHPUnit::withResponse($this)->assertNotContains($value, $errors->get($key, $format));
@@ -1796,7 +1796,7 @@ class TestResponse implements ArrayAccess
      */
     public function assertSessionMissing($key, $value = null)
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             foreach ($key as $value) {
                 $this->assertSessionMissing($value);
             }
@@ -1804,7 +1804,7 @@ class TestResponse implements ArrayAccess
             return $this;
         }
 
-        if (is_null($value)) {
+        if (\is_null($value)) {
             PHPUnit::withResponse($this)->assertFalse(
                 $this->session()->has($key),
                 "Session has unexpected key [{$key}]."
@@ -1913,7 +1913,7 @@ class TestResponse implements ArrayAccess
             $content = $json;
         }
 
-        if (! is_null($key)) {
+        if (! \is_null($key)) {
             dump(data_get($content, $key));
         } else {
             dump($content);
@@ -1960,7 +1960,7 @@ class TestResponse implements ArrayAccess
      */
     public function streamedContent()
     {
-        if (! is_null($this->streamedContent)) {
+        if (! \is_null($this->streamedContent)) {
             return $this->streamedContent;
         }
 

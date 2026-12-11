@@ -71,11 +71,11 @@ class AboutCommand extends Command
         (new Collection(static::$data))
             ->map(fn ($items) => (new Collection($items))
                 ->map(function ($value) {
-                    if (is_array($value)) {
+                    if (\is_array($value)) {
                         return [$value];
                     }
 
-                    if (is_string($value)) {
+                    if (\is_string($value)) {
                         $value = $this->laravel->make($value);
                     }
 
@@ -91,7 +91,7 @@ class AboutCommand extends Command
                 return $index === false ? 99 : $index;
             })
             ->filter(function ($data, $key) {
-                return $this->option('only') ? in_array($this->toSearchKeyword($key), $this->sections()) : true;
+                return $this->option('only') ? \in_array($this->toSearchKeyword($key), $this->sections()) : true;
             })
             ->pipe(fn ($data) => $this->display($data));
 
@@ -222,7 +222,7 @@ class AboutCommand extends Command
             'Mail' => function ($json) {
                 $mailMailer = config('mail.default');
 
-                if (in_array(config('mail.mailers.'.$mailMailer.'.transport'), ['failover', 'roundrobin'])) {
+                if (\in_array(config('mail.mailers.'.$mailMailer.'.transport'), ['failover', 'roundrobin'])) {
                     $secondary = new Collection(config('mail.mailers.'.$mailMailer.'.mailers'));
 
                     return value(static::format(
@@ -282,7 +282,7 @@ class AboutCommand extends Command
      */
     protected function hasPhpFiles(string $path): bool
     {
-        return count(glob($path.'/*.php')) > 0;
+        return \count(glob($path.'/*.php')) > 0;
     }
 
     /**
@@ -304,11 +304,11 @@ class AboutCommand extends Command
      */
     protected static function addToSection(string $section, $data, ?string $value = null)
     {
-        if (is_array($data)) {
+        if (\is_array($data)) {
             foreach ($data as $key => $value) {
                 self::$data[$section][] = [$key, $value];
             }
-        } elseif (is_callable($data) || ($value === null && class_exists($data))) {
+        } elseif (\is_callable($data) || ($value === null && class_exists($data))) {
             self::$data[$section][] = $data;
         } else {
             self::$data[$section][] = [$data, $value];

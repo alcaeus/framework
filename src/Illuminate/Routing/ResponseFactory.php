@@ -80,7 +80,7 @@ class ResponseFactory implements FactoryContract
      */
     public function view($view, $data = [], $status = 200, array $headers = [])
     {
-        if (is_array($view)) {
+        if (\is_array($view)) {
             return $this->make($this->view->first($view, $data), $status, $headers);
         }
 
@@ -149,7 +149,7 @@ class ResponseFactory implements FactoryContract
                         $message = $message->data;
                     }
 
-                    if (! is_string($message) && ! is_numeric($message)) {
+                    if (! \is_string($message) && ! is_numeric($message)) {
                         $message = Js::encode($message);
                     }
 
@@ -201,7 +201,7 @@ class ResponseFactory implements FactoryContract
      */
     public function stream($callback, $status = 200, array $headers = [])
     {
-        if (! is_null($callback) && (new ReflectionFunction($callback))->isGenerator()) {
+        if (! \is_null($callback) && (new ReflectionFunction($callback))->isGenerator()) {
             if (isset($_SERVER['LARAVEL_OCTANE'])) {
                 return (new StreamedResponse(
                     null, $status, array_merge($headers, ['X-Accel-Buffering' => 'no'])
@@ -256,7 +256,7 @@ class ResponseFactory implements FactoryContract
 
         $response = new StreamedResponse($withWrappedException, 200, $headers);
 
-        if (! is_null($name)) {
+        if (! \is_null($name)) {
             $response->headers->set('Content-Disposition', $response->headers->makeDisposition(
                 $disposition,
                 $name,
@@ -279,7 +279,7 @@ class ResponseFactory implements FactoryContract
     {
         $response = new BinaryFileResponse($file, 200, $headers, true, $disposition);
 
-        if (! is_null($name)) {
+        if (! \is_null($name)) {
             return $response->setContentDisposition($disposition, $name, $this->fallbackName($name));
         }
 

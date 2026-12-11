@@ -106,7 +106,7 @@ class GdDriverTest extends TestCase
 
         $result = $driver->process($contents, $this->pipeline(new Cover(50, 25), format: 'jpg'));
 
-        $this->assertSame([50, 25], array_slice(getimagesizefromstring($result), 0, 2));
+        $this->assertSame([50, 25], \array_slice(getimagesizefromstring($result), 0, 2));
     }
 
     public function test_processes_optimize_to_bmp()
@@ -464,7 +464,7 @@ class GdDriverTest extends TestCase
         $lowResult = $driver->process($contents, $lowQuality);
         $highResult = $driver->process($contents, $highQuality);
 
-        $this->assertLessThan(strlen($highResult), strlen($lowResult));
+        $this->assertLessThan(\strlen($highResult), \strlen($lowResult));
     }
 
     public function test_ensure_requirements_passes()

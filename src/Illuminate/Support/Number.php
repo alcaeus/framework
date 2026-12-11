@@ -35,9 +35,9 @@ class Number
 
         $formatter = new NumberFormatter($locale ?? static::$locale, NumberFormatter::DECIMAL);
 
-        if (! is_null($maxPrecision)) {
+        if (! \is_null($maxPrecision)) {
             $formatter->setAttribute(NumberFormatter::MAX_FRACTION_DIGITS, $maxPrecision);
-        } elseif (! is_null($precision)) {
+        } elseif (! \is_null($precision)) {
             $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, $precision);
         }
 
@@ -81,11 +81,11 @@ class Number
     {
         static::ensureIntlExtensionIsInstalled();
 
-        if (! is_null($after) && $number <= $after) {
+        if (! \is_null($after) && $number <= $after) {
             return static::format($number, locale: $locale);
         }
 
-        if (! is_null($until) && $number >= $until) {
+        if (! \is_null($until) && $number >= $until) {
             return static::format($number, locale: $locale);
         }
 
@@ -135,7 +135,7 @@ class Number
 
         $formatter = new NumberFormatter($locale ?? static::$locale, NumberFormatter::PERCENT);
 
-        if (! is_null($maxPrecision)) {
+        if (! \is_null($maxPrecision)) {
             $formatter->setAttribute(NumberFormatter::MAX_FRACTION_DIGITS, $maxPrecision);
         } else {
             $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, $precision);
@@ -155,7 +155,7 @@ class Number
 
         $formatter = new NumberFormatter($locale ?? static::$locale, NumberFormatter::CURRENCY);
 
-        if (! is_null($precision)) {
+        if (! \is_null($precision)) {
             $formatter->setAttribute(NumberFormatter::FRACTION_DIGITS, $precision);
         }
 
@@ -175,18 +175,18 @@ class Number
     public static function fileSize(int|float $bytes, int $precision = 0, ?int $maxPrecision = null)
     {
         if (! is_finite($bytes)) {
-            return sprintf('%s B', static::format($bytes, $precision, $maxPrecision));
+            return \sprintf('%s B', static::format($bytes, $precision, $maxPrecision));
         }
 
         $units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
 
-        $unitCount = count($units);
+        $unitCount = \count($units);
 
         for ($i = 0; (abs($bytes) / 1024) > 0.9 && ($i < $unitCount - 1); $i++) {
             $bytes /= 1024;
         }
 
-        return sprintf('%s %s', static::format($bytes, $precision, $maxPrecision), $units[$i]);
+        return \sprintf('%s %s', static::format($bytes, $precision, $maxPrecision), $units[$i]);
     }
 
     /**
@@ -254,9 +254,9 @@ class Number
                 // Avoid a spurious "-0" when the magnitude rounds down to zero at the given precision...
                 return $summary === static::summarize(0, $precision, $maxPrecision, $units)
                     ? $summary
-                    : sprintf('-%s', $summary);
+                    : \sprintf('-%s', $summary);
             case $number >= 1e15:
-                return sprintf('%s'.end($units), static::summarize($number / 1e15, $precision, $maxPrecision, $units));
+                return \sprintf('%s'.end($units), static::summarize($number / 1e15, $precision, $maxPrecision, $units));
         }
 
         $numberExponent = floor(log10($number));
@@ -271,7 +271,7 @@ class Number
             $formatted = static::format($number, $precision, $maxPrecision);
         }
 
-        return trim(sprintf('%s%s', $formatted, $units[$displayExponent] ?? ''));
+        return trim(\sprintf('%s%s', $formatted, $units[$displayExponent] ?? ''));
     }
 
     /**
@@ -421,7 +421,7 @@ class Number
      */
     protected static function ensureIntlExtensionIsInstalled()
     {
-        if (! extension_loaded('intl')) {
+        if (! \extension_loaded('intl')) {
             $method = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1]['function'];
 
             throw new RuntimeException('The "intl" PHP extension is required to use the ['.$method.'] method.');

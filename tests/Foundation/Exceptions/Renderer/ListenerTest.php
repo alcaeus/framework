@@ -80,7 +80,7 @@ class ListenerTest extends TestCase
             new QueryExecuted($largeSql, [], 1.0, $connection)
         );
 
-        $this->assertLessThanOrEqual(2000, strlen($listener->queries()[0]['sql']));
+        $this->assertLessThanOrEqual(2000, \strlen($listener->queries()[0]['sql']));
     }
 
     public function test_bindings_match_placeholder_count_in_truncated_sql()

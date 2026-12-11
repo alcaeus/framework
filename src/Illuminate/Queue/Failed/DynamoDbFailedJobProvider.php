@@ -86,7 +86,7 @@ class DynamoDbFailedJobProvider implements FailedJobProviderInterface
     public function ids($queue = null)
     {
         return (new Collection($this->all()))
-            ->when(! is_null($queue), fn ($collect) => $collect->where('queue', $queue))
+            ->when(! \is_null($queue), fn ($collect) => $collect->where('queue', $queue))
             ->pluck('id')
             ->all();
     }

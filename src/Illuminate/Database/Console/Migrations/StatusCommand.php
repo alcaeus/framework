@@ -77,7 +77,7 @@ class StatusCommand extends BaseCommand
                     return (new Stringable($migration[1]))->contains('Pending');
                 }));
 
-            if (count($migrations) > 0) {
+            if (\count($migrations) > 0) {
                 $this->newLine();
 
                 $this->components->twoColumnDetail('<fg=gray>Migration name</>', '<fg=gray>Batch / Status</>');
@@ -113,7 +113,7 @@ class StatusCommand extends BaseCommand
             ->map(function ($migration) use ($ran, $batches, &$hasPending): array {
                 $migrationName = $this->migrator->getMigrationName($migration);
 
-                if (in_array($migrationName, $ran)) {
+                if (\in_array($migrationName, $ran)) {
                     $status = '['.$batches[$migrationName].'] <fg=green;options=bold>Ran</>';
                 } elseif (! $hasPending && $this->migrator->shouldSkip($migration)) {
                     $status = '<fg=gray;options=bold>Skipped</>';

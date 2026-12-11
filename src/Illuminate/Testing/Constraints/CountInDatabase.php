@@ -58,7 +58,7 @@ class CountInDatabase extends Constraint
      */
     public function failureDescription($table): string
     {
-        return sprintf(
+        return \sprintf(
             "table [%s] matches expected entries count of %s. Entries found: %s.\n",
             $table, $this->expectedCount, $this->actualCount
         );

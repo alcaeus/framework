@@ -70,7 +70,7 @@ class PreventRequestsDuringMaintenance
                 throw $exception;
             }
 
-            if (is_string($data['secret'] ?? null) && hash_equals($data['secret'], $request->path())) {
+            if (\is_string($data['secret'] ?? null) && hash_equals($data['secret'], $request->path())) {
                 return $this->bypassResponse($data['secret']);
             }
 

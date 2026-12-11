@@ -237,7 +237,7 @@ class NotificationSender
                     $notification->id = $notificationId;
                 }
 
-                if (! is_null($this->locale)) {
+                if (! \is_null($this->locale)) {
                     $notification->locale = $this->locale;
                 }
 
@@ -290,9 +290,9 @@ class NotificationSender
                     ])
                         ->onConnection($connection)
                         ->onQueue($queue)
-                        ->delay(is_array($delay) ? ($delay[$channel] ?? null) : $delay)
-                        ->onGroup(is_array($messageGroup) ? ($messageGroup[$channel] ?? null) : $messageGroup)
-                        ->withDeduplicator(is_array($deduplicator) ? ($deduplicator[$channel] ?? null) : $deduplicator)
+                        ->delay(\is_array($delay) ? ($delay[$channel] ?? null) : $delay)
+                        ->onGroup(\is_array($messageGroup) ? ($messageGroup[$channel] ?? null) : $messageGroup)
+                        ->withDeduplicator(\is_array($deduplicator) ? ($deduplicator[$channel] ?? null) : $deduplicator)
                         ->through($middleware)
                 );
             }
@@ -307,7 +307,7 @@ class NotificationSender
      */
     protected function formatNotifiables($notifiables)
     {
-        if (! $notifiables instanceof Collection && ! is_array($notifiables)) {
+        if (! $notifiables instanceof Collection && ! \is_array($notifiables)) {
             return $notifiables instanceof Model
                 ? new EloquentCollection([$notifiables])
                 : [$notifiables];

@@ -21,7 +21,7 @@ class FailOnException
      */
     public function __construct($callback)
     {
-        if (is_array($callback)) {
+        if (\is_array($callback)) {
             $callback = $this->failForExceptions($callback);
         }
 
@@ -54,7 +54,7 @@ class FailOnException
         try {
             return $next($job);
         } catch (Throwable $e) {
-            if (call_user_func($this->callback, $e, $job) === true) {
+            if (\call_user_func($this->callback, $e, $job) === true) {
                 $job->fail($e);
             }
 

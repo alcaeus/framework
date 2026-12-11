@@ -57,11 +57,11 @@ class Listener
      */
     public function onQueryExecuted(QueryExecuted $event)
     {
-        if (count($this->queries) >= 100) {
+        if (\count($this->queries) >= 100) {
             return;
         }
 
-        $sql = strlen($event->sql) <= 2000
+        $sql = \strlen($event->sql) <= 2000
             ? $event->sql
             : mb_strcut($event->sql, 0, 2000);
 
@@ -73,9 +73,9 @@ class Listener
             'connectionName' => $event->connectionName,
             'time' => $event->time,
             'sql' => $sql,
-            'bindings' => count($bindings) <= $bindingCount
+            'bindings' => \count($bindings) <= $bindingCount
                 ? $bindings
-                : array_slice($bindings, 0, $bindingCount),
+                : \array_slice($bindings, 0, $bindingCount),
         ];
     }
 }

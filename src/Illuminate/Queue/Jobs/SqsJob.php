@@ -171,17 +171,17 @@ class SqsJob extends Job implements JobContract
 
         $body = $this->job['Body'] ?? null;
 
-        if (! is_string($body) || $body === '') {
+        if (! \is_string($body) || $body === '') {
             return null;
         }
 
         $decoded = json_decode($body, true);
 
-        if (! is_array($decoded) || ! isset($decoded['@pointer'])) {
+        if (! \is_array($decoded) || ! isset($decoded['@pointer'])) {
             return null;
         }
 
-        return is_string($decoded['@pointer']) ? $decoded['@pointer'] : null;
+        return \is_string($decoded['@pointer']) ? $decoded['@pointer'] : null;
     }
 
     /**

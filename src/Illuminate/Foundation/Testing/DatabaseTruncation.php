@@ -133,7 +133,7 @@ trait DatabaseTruncation
     {
         return $table['schema']
             ? ! empty(array_intersect([$table['name'], $table['schema_qualified_name']], $tables))
-            : in_array($table['name'], $tables);
+            : \in_array($table['name'], $tables);
     }
 
     /**
@@ -151,7 +151,7 @@ trait DatabaseTruncation
      */
     protected function tablesToTruncate(ConnectionInterface $connection, ?string $connectionName): ?array
     {
-        return property_exists($this, 'tablesToTruncate') && is_array($this->tablesToTruncate)
+        return property_exists($this, 'tablesToTruncate') && \is_array($this->tablesToTruncate)
             ? $this->tablesToTruncate[$connectionName] ?? $this->tablesToTruncate
             : null;
     }
@@ -163,10 +163,10 @@ trait DatabaseTruncation
     {
         $migrations = $this->app['config']->get('database.migrations');
 
-        $migrationsTable = is_array($migrations) ? ($migrations['table'] ?? 'migrations') : $migrations;
+        $migrationsTable = \is_array($migrations) ? ($migrations['table'] ?? 'migrations') : $migrations;
         $migrationsTable = $connection->getTablePrefix().$migrationsTable;
 
-        return property_exists($this, 'exceptTables') && is_array($this->exceptTables)
+        return property_exists($this, 'exceptTables') && \is_array($this->exceptTables)
             ? array_merge(
                 $this->exceptTables[$connectionName] ?? $this->exceptTables,
                 [$migrationsTable],

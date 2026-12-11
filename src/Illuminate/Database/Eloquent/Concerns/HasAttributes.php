@@ -260,7 +260,7 @@ trait HasAttributes
     protected function addDateAttributesToArray(array $attributes)
     {
         foreach ($this->getDates() as $key) {
-            if (is_null($key) || ! isset($attributes[$key])) {
+            if (\is_null($key) || ! isset($attributes[$key])) {
                 continue;
             }
 
@@ -285,7 +285,7 @@ trait HasAttributes
             // We want to spin through all the mutated attributes for this model and call
             // the mutator for the attribute. We cache off every mutated attributes so
             // we don't have to constantly check on attributes that actually change.
-            if (! array_key_exists($key, $attributes)) {
+            if (! \array_key_exists($key, $attributes)) {
                 continue;
             }
 
@@ -310,8 +310,8 @@ trait HasAttributes
     protected function addCastAttributesToArray(array $attributes, array $mutatedAttributes)
     {
         foreach ($this->getCasts() as $key => $value) {
-            if (! array_key_exists($key, $attributes) ||
-                in_array($key, $mutatedAttributes)) {
+            if (! \array_key_exists($key, $attributes) ||
+                \in_array($key, $mutatedAttributes)) {
                 continue;
             }
 
@@ -325,7 +325,7 @@ trait HasAttributes
             // If the attribute cast was a date or a datetime, we will serialize the date as
             // a string. This allows the developers to customize how dates are serialized
             // into an array without affecting how they are persisted into the storage.
-            if (isset($attributes[$key]) && in_array($value, ['date', 'datetime', 'immutable_date', 'immutable_datetime'])) {
+            if (isset($attributes[$key]) && \in_array($value, ['date', 'datetime', 'immutable_date', 'immutable_datetime'])) {
                 $attributes[$key] = $this->serializeDate($attributes[$key]);
             }
 
@@ -374,7 +374,7 @@ trait HasAttributes
     {
         $appends = $this->getAppends();
 
-        if (! count($appends)) {
+        if (! \count($appends)) {
             return [];
         }
 
@@ -403,7 +403,7 @@ trait HasAttributes
             // If the value is null, we'll still go ahead and set it in this list of
             // attributes, since null is used to represent empty relationships if
             // it has a has one or belongs to type relationships on the models.
-            elseif (is_null($value)) {
+            elseif (\is_null($value)) {
                 $relation = $value;
             }
 
@@ -417,7 +417,7 @@ trait HasAttributes
             // If the relation value has been set, we will set it on this attributes
             // list for returning. If it was not arrayable or null, we'll not set
             // the value on the array because it is some type of invalid value.
-            if (array_key_exists('relation', get_defined_vars())) { // check if $relation is in scope (could be null)
+            if (\array_key_exists('relation', get_defined_vars())) { // check if $relation is in scope (could be null)
                 $attributes[$key] = $relation ?? null;
             }
 
@@ -444,11 +444,11 @@ trait HasAttributes
      */
     protected function getArrayableItems(array $values)
     {
-        if (count($this->getVisible()) > 0) {
+        if (\count($this->getVisible()) > 0) {
             $values = array_intersect_key($values, array_flip($this->getVisible()));
         }
 
-        if (count($this->getHidden()) > 0) {
+        if (\count($this->getHidden()) > 0) {
             $values = array_diff_key($values, array_flip($this->getHidden()));
         }
 
@@ -467,8 +467,8 @@ trait HasAttributes
             return false;
         }
 
-        return array_key_exists($key, $this->attributes) ||
-            array_key_exists($key, $this->casts) ||
+        return \array_key_exists($key, $this->attributes) ||
+            \array_key_exists($key, $this->casts) ||
             $this->hasGetMutator($key) ||
             $this->hasAttributeMutator($key) ||
             $this->isClassCastable($key);
@@ -521,7 +521,7 @@ trait HasAttributes
             $exception = new MissingAttributeException($this, $key);
 
             if (isset(static::$missingAttributeViolationCallback)) {
-                return call_user_func(static::$missingAttributeViolationCallback, $this, $key, $exception);
+                return \call_user_func(static::$missingAttributeViolationCallback, $this, $key, $exception);
             }
 
             throw $exception;
@@ -616,7 +616,7 @@ trait HasAttributes
         $exception = new LazyLoadingViolationException($this, $key);
 
         if (isset(static::$lazyLoadingViolationCallback)) {
-            return call_user_func(
+            return \call_user_func(
                 static::$lazyLoadingViolationCallback, $this, $key, $exception
             );
         }
@@ -641,13 +641,13 @@ trait HasAttributes
         $relation = Relation::withConstraintsForNestedRelation(fn () => $this->$method());
 
         if (! $relation instanceof Relation) {
-            if (is_null($relation)) {
-                throw new LogicException(sprintf(
+            if (\is_null($relation)) {
+                throw new LogicException(\sprintf(
                     '%s::%s must return a relationship instance, but "null" was returned. Was the "return" keyword used?', static::class, $method
                 ));
             }
 
-            throw new LogicException(sprintf(
+            throw new LogicException(\sprintf(
                 '%s::%s must return a relationship instance.', static::class, $method
             ));
         }
@@ -707,7 +707,7 @@ trait HasAttributes
             return static::$getAttributeMutatorCache[$this::class][$key] = false;
         }
 
-        return static::$getAttributeMutatorCache[$this::class][$key] = is_callable($this->{Str::camel($key)}()->get);
+        return static::$getAttributeMutatorCache[$this::class][$key] = \is_callable($this->{Str::camel($key)}()->get);
     }
 
     /**
@@ -744,7 +744,7 @@ trait HasAttributes
      */
     protected function mutateAttributeMarkedAttribute($key, $value)
     {
-        if (array_key_exists($key, $this->attributeCastCache)) {
+        if (\array_key_exists($key, $this->attributeCastCache)) {
             return $this->attributeCastCache[$key];
         }
 
@@ -752,11 +752,11 @@ trait HasAttributes
 
         $attribute = $this->{Str::camel($key)}();
 
-        $value = call_user_func($attribute->get ?: function ($value) {
+        $value = \call_user_func($attribute->get ?: function ($value) {
             return $value;
         }, $value, $this->attributes);
 
-        if ($attribute->withCaching || (is_object($value) && $attribute->withObjectCaching)) {
+        if ($attribute->withCaching || (\is_object($value) && $attribute->withObjectCaching)) {
             $this->attributeCastCache[$key] = $value;
         } else {
             unset($this->attributeCastCache[$key]);
@@ -817,7 +817,7 @@ trait HasAttributes
     {
         foreach ($casts as $attribute => $cast) {
             $casts[$attribute] = match (true) {
-                is_object($cast) => value(function () use ($cast, $attribute): string {
+                \is_object($cast) => value(function () use ($cast, $attribute): string {
                     if ($cast instanceof Stringable) {
                         return (string) $cast;
                     }
@@ -826,8 +826,8 @@ trait HasAttributes
                         "The cast object for the {$attribute} attribute must implement Stringable."
                     );
                 }),
-                is_array($cast) => value(function () use ($cast) {
-                    if (count($cast) === 1) {
+                \is_array($cast) => value(function () use ($cast) {
+                    if (\count($cast) === 1) {
                         return $cast[0];
                     }
 
@@ -853,7 +853,7 @@ trait HasAttributes
     {
         $castType = $this->getCastType($key);
 
-        if (is_null($value) && in_array($castType, static::$primitiveCastTypes)) {
+        if (\is_null($value) && \in_array($castType, static::$primitiveCastTypes)) {
             return $value;
         }
 
@@ -935,7 +935,7 @@ trait HasAttributes
                 : $caster->get($this, $key, $value, $this->attributes);
 
             if ($caster instanceof CastsInboundAttributes ||
-                ! is_object($value) ||
+                ! \is_object($value) ||
                 $objectCachingDisabled) {
                 unset($this->classCastCache[$key]);
             } else {
@@ -955,7 +955,7 @@ trait HasAttributes
      */
     protected function getEnumCastableAttributeValue($key, $value)
     {
-        if (is_null($value)) {
+        if (\is_null($value)) {
             return;
         }
 
@@ -1097,7 +1097,7 @@ trait HasAttributes
         // If an attribute is listed as a "date", we'll convert it from a DateTime
         // instance into a form proper for storage on the database tables using
         // the connection grammar's date format. We will auto set the values.
-        elseif (! is_null($value) && $this->isDateAttribute($key)) {
+        elseif (! \is_null($value) && $this->isDateAttribute($key)) {
             $value = $this->fromDateTime($value);
         }
 
@@ -1113,7 +1113,7 @@ trait HasAttributes
             return $this;
         }
 
-        if (! is_null($value) && $this->isJsonCastable($key)) {
+        if (! \is_null($value) && $this->isJsonCastable($key)) {
             $value = $this->castAttributeAsJson($key, $value);
         }
 
@@ -1124,11 +1124,11 @@ trait HasAttributes
             return $this->fillJsonAttribute($key, $value);
         }
 
-        if (! is_null($value) && $this->isEncryptedCastable($key)) {
+        if (! \is_null($value) && $this->isEncryptedCastable($key)) {
             $value = $this->castAttributeAsEncryptedString($key, $value);
         }
 
-        if (! is_null($value) && $this->hasCast($key, 'hashed')) {
+        if (! \is_null($value) && $this->hasCast($key, 'hashed')) {
             $value = $this->castAttributeAsHashedString($key, $value);
         }
 
@@ -1173,7 +1173,7 @@ trait HasAttributes
         return static::$setAttributeMutatorCache[$class][$key] =
                     $returnType instanceof ReflectionNamedType &&
                     $returnType->getName() === Attribute::class &&
-                    is_callable($this->{$method}()->set);
+                    \is_callable($this->{$method}()->set);
     }
 
     /**
@@ -1214,7 +1214,7 @@ trait HasAttributes
             )
         );
 
-        if ($attribute->withCaching || (is_object($value) && $attribute->withObjectCaching)) {
+        if ($attribute->withCaching || (\is_object($value) && $attribute->withObjectCaching)) {
             $this->attributeCastCache[$key] = $value;
         } else {
             unset($this->attributeCastCache[$key]);
@@ -1231,7 +1231,7 @@ trait HasAttributes
      */
     protected function isDateAttribute($key)
     {
-        return in_array($key, $this->getDates(), true) ||
+        return \in_array($key, $this->getDates(), true) ||
             $this->isDateCastable($key);
     }
 
@@ -1286,7 +1286,7 @@ trait HasAttributes
         );
 
         if ($caster instanceof CastsInboundAttributes ||
-            ! is_object($value) ||
+            ! \is_object($value) ||
             ($caster->withoutObjectCaching ?? false)) {
             unset($this->classCastCache[$key]);
         } else {
@@ -1307,7 +1307,7 @@ trait HasAttributes
 
         if (! isset($value)) {
             $this->attributes[$key] = null;
-        } elseif (is_object($value)) {
+        } elseif (\is_object($value)) {
             $this->attributes[$key] = $this->getStorableEnumValue($enumClass, $value);
         } else {
             $this->attributes[$key] = $this->getStorableEnumValue(
@@ -1327,7 +1327,7 @@ trait HasAttributes
     {
         return is_subclass_of($enumClass, BackedEnum::class)
             ? $enumClass::from($value)
-            : constant($enumClass.'::'.$value);
+            : \constant($enumClass.'::'.$value);
     }
 
     /**
@@ -1342,7 +1342,7 @@ trait HasAttributes
     protected function getStorableEnumValue($expectedEnum, $value)
     {
         if (! $value instanceof $expectedEnum) {
-            throw new ValueError(sprintf('Value [%s] is not of the expected enum type [%s].', var_export($value, true), $expectedEnum));
+            throw new ValueError(\sprintf('Value [%s] is not of the expected enum type [%s].', var_export($value, true), $expectedEnum));
         }
 
         return enum_value($value);
@@ -1715,8 +1715,8 @@ trait HasAttributes
      */
     public function hasCast($key, $types = null)
     {
-        if (array_key_exists($key, $this->getCasts())) {
-            return $types ? in_array($this->getCastType($key), (array) $types, true) : true;
+        if (\array_key_exists($key, $this->getCasts())) {
+            return $types ? \in_array($this->getCastType($key), (array) $types, true) : true;
         }
 
         return false;
@@ -1753,7 +1753,7 @@ trait HasAttributes
      */
     protected function mergeDefaultAttributes()
     {
-        if (! (static::$classAttributes[static::class.'@defaults'] ??= in_array(HasDefaultAttributes::class, class_uses_recursive(static::class), true))) {
+        if (! (static::$classAttributes[static::class.'@defaults'] ??= \in_array(HasDefaultAttributes::class, class_uses_recursive(static::class), true))) {
             return;
         }
 
@@ -1828,13 +1828,13 @@ trait HasAttributes
     {
         $casts = $this->getCasts();
 
-        if (! array_key_exists($key, $casts)) {
+        if (! \array_key_exists($key, $casts)) {
             return false;
         }
 
         $castType = $this->parseCasterClass($casts[$key]);
 
-        if (in_array($castType, static::$primitiveCastTypes)) {
+        if (\in_array($castType, static::$primitiveCastTypes)) {
             return false;
         }
 
@@ -1855,13 +1855,13 @@ trait HasAttributes
     {
         $casts = $this->getCasts();
 
-        if (! array_key_exists($key, $casts)) {
+        if (! \array_key_exists($key, $casts)) {
             return false;
         }
 
         $castType = $casts[$key];
 
-        if (in_array($castType, static::$primitiveCastTypes)) {
+        if (\in_array($castType, static::$primitiveCastTypes)) {
             return false;
         }
 
@@ -1931,7 +1931,7 @@ trait HasAttributes
 
         $arguments = [];
 
-        if (is_string($castType) && str_contains($castType, ':')) {
+        if (\is_string($castType) && str_contains($castType, ':')) {
             $segments = explode(':', $castType, 2);
 
             $castType = $segments[0];
@@ -1942,7 +1942,7 @@ trait HasAttributes
             $castType = $castType::castUsing($arguments);
         }
 
-        if (is_object($castType)) {
+        if (\is_object($castType)) {
             return $castType;
         }
 
@@ -2067,7 +2067,7 @@ trait HasAttributes
      */
     protected function normalizeCastClassResponse($key, $value)
     {
-        return is_array($value) ? $value : [$key => $value];
+        return \is_array($value) ? $value : [$key => $value];
     }
 
     /**
@@ -2168,7 +2168,7 @@ trait HasAttributes
     {
         $results = [];
 
-        foreach (is_array($attributes) ? $attributes : func_get_args() as $attribute) {
+        foreach (\is_array($attributes) ? $attributes : \func_get_args() as $attribute) {
             $results[$attribute] = $this->getAttribute($attribute);
         }
 
@@ -2183,12 +2183,12 @@ trait HasAttributes
      */
     public function except($attributes)
     {
-        $attributes = is_array($attributes) ? $attributes : func_get_args();
+        $attributes = \is_array($attributes) ? $attributes : \func_get_args();
 
         $results = [];
 
         foreach ($this->getAttributes() as $key => $value) {
-            if (! in_array($key, $attributes)) {
+            if (! \in_array($key, $attributes)) {
                 $results[$key] = $this->getAttribute($key);
             }
         }
@@ -2227,7 +2227,7 @@ trait HasAttributes
      */
     public function syncOriginalAttributes($attributes)
     {
-        $attributes = is_array($attributes) ? $attributes : func_get_args();
+        $attributes = \is_array($attributes) ? $attributes : \func_get_args();
 
         $modelAttributes = $this->getAttributes();
 
@@ -2260,7 +2260,7 @@ trait HasAttributes
     public function isDirty($attributes = null)
     {
         return $this->hasChanges(
-            $this->getDirty(), is_array($attributes) ? $attributes : func_get_args()
+            $this->getDirty(), \is_array($attributes) ? $attributes : \func_get_args()
         );
     }
 
@@ -2272,7 +2272,7 @@ trait HasAttributes
      */
     public function isClean($attributes = null)
     {
-        return ! $this->isDirty(...func_get_args());
+        return ! $this->isDirty(...\func_get_args());
     }
 
     /**
@@ -2299,7 +2299,7 @@ trait HasAttributes
     public function wasChanged($attributes = null)
     {
         return $this->hasChanges(
-            $this->getChanges(), is_array($attributes) ? $attributes : func_get_args()
+            $this->getChanges(), \is_array($attributes) ? $attributes : \func_get_args()
         );
     }
 
@@ -2316,14 +2316,14 @@ trait HasAttributes
         // already contains any attributes. If it does we will just return that this
         // count is greater than zero. Else, we need to check specific attributes.
         if (empty($attributes)) {
-            return count($changes) > 0;
+            return \count($changes) > 0;
         }
 
         // Here we will spin through every attribute and see if this is in the array of
         // dirty attributes. If it is, we will return true and if we make it through
         // all of the attributes for the entire array we will return false at end.
         foreach (Arr::wrap($attributes) as $attribute) {
-            if (array_key_exists($attribute, $changes)) {
+            if (\array_key_exists($attribute, $changes)) {
                 return true;
             }
         }
@@ -2387,7 +2387,7 @@ trait HasAttributes
      */
     public function originalIsEquivalent($key)
     {
-        if (! array_key_exists($key, $this->original)) {
+        if (! \array_key_exists($key, $this->original)) {
             return false;
         }
 
@@ -2396,7 +2396,7 @@ trait HasAttributes
 
         if ($attribute === $original) {
             return true;
-        } elseif (is_null($attribute)) {
+        } elseif (\is_null($attribute)) {
             return false;
         } elseif ($this->isDateAttribute($key) || $this->isDateCastableWithCustomFormat($key)) {
             return $this->fromDateTime($attribute) ===
@@ -2459,9 +2459,9 @@ trait HasAttributes
         // given with the key in the pair. Dayle made this comment line up.
         if ($this->hasCast($key)) {
             if (static::preventsAccessingMissingAttributes() &&
-                ! array_key_exists($key, $this->attributes) &&
+                ! \array_key_exists($key, $this->attributes) &&
                 ($this->isEnumCastable($key) ||
-                 in_array($this->getCastType($key), static::$primitiveCastTypes))) {
+                 \in_array($this->getCastType($key), static::$primitiveCastTypes))) {
                 $this->throwMissingAttributeExceptionIfApplicable($key);
             }
 
@@ -2488,7 +2488,7 @@ trait HasAttributes
     public function append($attributes)
     {
         $this->appends = array_values(array_unique(
-            array_merge($this->appends, is_string($attributes) ? func_get_args() : $attributes)
+            array_merge($this->appends, \is_string($attributes) ? \func_get_args() : $attributes)
         ));
 
         return $this;
@@ -2541,7 +2541,7 @@ trait HasAttributes
      */
     public function hasAppended($attribute)
     {
-        return in_array($attribute, $this->getAppends());
+        return \in_array($attribute, $this->getAppends());
     }
 
     /**
@@ -2611,14 +2611,14 @@ trait HasAttributes
      */
     protected static function getAttributeMarkedMutatorMethods($class)
     {
-        $instance = is_object($class) ? $class : new $class;
+        $instance = \is_object($class) ? $class : new $class;
 
         return (new Collection((new ReflectionClass($instance))->getMethods()))->filter(function ($method) use ($instance): bool {
             $returnType = $method->getReturnType();
 
             if ($returnType instanceof ReflectionNamedType &&
                 $returnType->getName() === Attribute::class) {
-                if (is_callable($method->invoke($instance)->get)) {
+                if (\is_callable($method->invoke($instance)->get)) {
                     return true;
                 }
             }

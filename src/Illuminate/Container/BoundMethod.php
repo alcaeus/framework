@@ -23,7 +23,7 @@ class BoundMethod
      */
     public static function call($container, $callback, array $parameters = [], $defaultMethod = null)
     {
-        if (is_string($callback) && ! $defaultMethod && method_exists($callback, '__invoke')) {
+        if (\is_string($callback) && ! $defaultMethod && method_exists($callback, '__invoke')) {
             $defaultMethod = '__invoke';
         }
 
@@ -53,11 +53,11 @@ class BoundMethod
         // We will assume an @ sign is used to delimit the class name from the method
         // name. We will split on this @ sign and then build a callable array that
         // we can pass right back into the "call" method for dependency binding.
-        $method = count($segments) === 2
+        $method = \count($segments) === 2
             ? $segments[1]
             : $defaultMethod;
 
-        if (is_null($method)) {
+        if (\is_null($method)) {
             throw new InvalidArgumentException('Method not provided.');
         }
 
@@ -78,7 +78,7 @@ class BoundMethod
      */
     protected static function callBoundMethod($container, $callback, $default)
     {
-        if (! is_array($callback)) {
+        if (! \is_array($callback)) {
             return Util::unwrapIfClosure($default);
         }
 
@@ -102,7 +102,7 @@ class BoundMethod
      */
     protected static function normalizeMethod($callback)
     {
-        $class = is_string($callback[0]) ? $callback[0] : $callback[0]::class;
+        $class = \is_string($callback[0]) ? $callback[0] : $callback[0]::class;
 
         return "{$class}@{$callback[1]}";
     }
@@ -137,13 +137,13 @@ class BoundMethod
      */
     protected static function getCallReflector($callback)
     {
-        if (is_string($callback) && str_contains($callback, '::')) {
+        if (\is_string($callback) && str_contains($callback, '::')) {
             $callback = explode('::', $callback);
-        } elseif (is_object($callback) && ! $callback instanceof Closure) {
+        } elseif (\is_object($callback) && ! $callback instanceof Closure) {
             $callback = [$callback, '__invoke'];
         }
 
-        return is_array($callback)
+        return \is_array($callback)
             ? new ReflectionMethod($callback[0], $callback[1])
             : new ReflectionFunction($callback);
     }
@@ -166,21 +166,21 @@ class BoundMethod
     ) {
         $pendingDependencies = [];
 
-        if (array_key_exists($paramName = $parameter->getName(), $parameters)) {
+        if (\array_key_exists($paramName = $parameter->getName(), $parameters)) {
             $pendingDependencies[] = $parameters[$paramName];
 
             unset($parameters[$paramName]);
         } elseif ($attribute = Util::getContextualAttributeFromDependency($parameter)) {
             $pendingDependencies[] = $container->resolveFromAttribute($attribute, $parameter);
-        } elseif (! is_null($className = Util::getParameterClassName($parameter))) {
-            if (array_key_exists($className, $parameters)) {
+        } elseif (! \is_null($className = Util::getParameterClassName($parameter))) {
+            if (\array_key_exists($className, $parameters)) {
                 $pendingDependencies[] = $parameters[$className];
 
                 unset($parameters[$className]);
             } elseif ($parameter->isVariadic()) {
                 $variadicDependencies = $container->make($className);
 
-                $pendingDependencies = array_merge($pendingDependencies, is_array($variadicDependencies)
+                $pendingDependencies = array_merge($pendingDependencies, \is_array($variadicDependencies)
                     ? $variadicDependencies
                     : [$variadicDependencies]);
             } elseif ($parameter->isDefaultValueAvailable() && ! $container->bound($className)) {
@@ -190,7 +190,7 @@ class BoundMethod
             }
         } elseif ($parameter->isDefaultValueAvailable()) {
             $pendingDependencies[] = $parameter->getDefaultValue();
-        } elseif (! $parameter->isOptional() && ! array_key_exists($paramName, $parameters)) {
+        } elseif (! $parameter->isOptional() && ! \array_key_exists($paramName, $parameters)) {
             $message = "Unable to resolve dependency [{$parameter}] in class {$parameter->getDeclaringClass()->getName()}";
 
             throw new BindingResolutionException($message);
@@ -211,6 +211,6 @@ class BoundMethod
      */
     protected static function isCallableWithAtSign($callback)
     {
-        return is_string($callback) && str_contains($callback, '@');
+        return \is_string($callback) && str_contains($callback, '@');
     }
 }

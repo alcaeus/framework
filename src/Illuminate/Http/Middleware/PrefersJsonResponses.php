@@ -54,7 +54,7 @@ class PrefersJsonResponses
                 $value = trim(substr($value, 0, $pos));
             }
 
-            if (! in_array($value, ['*/*', 'application/*'], true)) {
+            if (! \in_array($value, ['*/*', 'application/*'], true)) {
                 return false;
             }
         }

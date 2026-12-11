@@ -45,7 +45,7 @@ class Factory
         $component = '\Illuminate\Console\View\Components\\'.ucfirst($method);
 
         if (! class_exists($component)) {
-            throw new InvalidArgumentException(sprintf(
+            throw new InvalidArgumentException(\sprintf(
                 'Console component [%s] not found.', $method
             ));
         }

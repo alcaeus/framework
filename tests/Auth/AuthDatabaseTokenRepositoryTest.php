@@ -20,7 +20,7 @@ class AuthDatabaseTokenRepositoryTest extends TestCase
         $token = $repo->create($user);
 
         $this->assertIsString($token);
-        $this->assertGreaterThan(1, strlen($token));
+        $this->assertGreaterThan(1, \strlen($token));
         $this->assertTrue($repo->exists($user, $token));
     }
 

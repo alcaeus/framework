@@ -47,7 +47,7 @@ trait ValidatesAttributes
     {
         $acceptable = ['yes', 'on', '1', 1, true, 'true'];
 
-        return $this->validateRequired($attribute, $value) && in_array($value, $acceptable, true);
+        return $this->validateRequired($attribute, $value) && \in_array($value, $acceptable, true);
     }
 
     /**
@@ -66,8 +66,8 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        if (in_array($other, $values, is_bool($other) || is_null($other))) {
-            return $this->validateRequired($attribute, $value) && in_array($value, $acceptable, true);
+        if (\in_array($other, $values, \is_bool($other) || \is_null($other))) {
+            return $this->validateRequired($attribute, $value) && \in_array($value, $acceptable, true);
         }
 
         return true;
@@ -86,7 +86,7 @@ trait ValidatesAttributes
     {
         $acceptable = ['no', 'off', '0', 0, false, 'false'];
 
-        return $this->validateRequired($attribute, $value) && in_array($value, $acceptable, true);
+        return $this->validateRequired($attribute, $value) && \in_array($value, $acceptable, true);
     }
 
     /**
@@ -105,8 +105,8 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        if (in_array($other, $values, is_bool($other) || is_null($other))) {
-            return $this->validateRequired($attribute, $value) && in_array($value, $acceptable, true);
+        if (\in_array($other, $values, \is_bool($other) || \is_null($other))) {
+            return $this->validateRequired($attribute, $value) && \in_array($value, $acceptable, true);
         }
 
         return true;
@@ -121,7 +121,7 @@ trait ValidatesAttributes
      */
     public function validateActiveUrl($attribute, $value)
     {
-        if (! is_string($value)) {
+        if (! \is_string($value)) {
             return false;
         }
 
@@ -129,7 +129,7 @@ trait ValidatesAttributes
             try {
                 $records = $this->getDnsRecords($url.'.', DNS_A | DNS_AAAA);
 
-                if (is_array($records) && $records !== []) {
+                if (\is_array($records) && $records !== []) {
                     return true;
                 }
             } catch (Exception) {
@@ -171,7 +171,7 @@ trait ValidatesAttributes
      */
     public function validateAscii($attribute, $value)
     {
-        return is_string($value) && Str::isAscii($value);
+        return \is_string($value) && Str::isAscii($value);
     }
 
     /**
@@ -182,7 +182,7 @@ trait ValidatesAttributes
      */
     public function validateBase64($attribute, $value): bool
     {
-        if (! is_string($value) || $value === '') {
+        if (! \is_string($value) || $value === '') {
             return false;
         }
 
@@ -274,7 +274,7 @@ trait ValidatesAttributes
      */
     protected function compareDates($attribute, $value, $parameters, $operator)
     {
-        if (! is_string($value) && ! is_numeric($value) && ! $value instanceof DateTimeInterface) {
+        if (! \is_string($value) && ! is_numeric($value) && ! $value instanceof DateTimeInterface) {
             return false;
         }
 
@@ -282,7 +282,7 @@ trait ValidatesAttributes
             return $this->checkDateTimeOrder($format, $value, $parameters[0], $operator);
         }
 
-        if (is_null($date = $this->getDateTimestamp($parameters[0]))) {
+        if (\is_null($date = $this->getDateTimestamp($parameters[0]))) {
             $date = $this->getDateTimestamp($this->getValue($parameters[0]));
         }
 
@@ -310,7 +310,7 @@ trait ValidatesAttributes
      */
     protected function getDateTimestamp($value)
     {
-        $date = is_null($value) ? null : $this->getDateTime($value);
+        $date = \is_null($value) ? null : $this->getDateTime($value);
 
         return $date?->getTimestamp();
     }
@@ -331,7 +331,7 @@ trait ValidatesAttributes
         $format = $this->getDateFormat($second) ?: $format;
 
         if (! $secondDate = $this->getDateTimeWithOptionalFormat($format, $second)) {
-            if (is_null($second = $this->getValue($second))) {
+            if (\is_null($second = $this->getValue($second))) {
                 return true;
             }
 
@@ -350,7 +350,7 @@ trait ValidatesAttributes
      */
     protected function getDateTimeWithOptionalFormat($format, $value)
     {
-        if ((is_string($value) || is_numeric($value)) && $date = DateTime::createFromFormat('!'.$format, $value)) {
+        if ((\is_string($value) || is_numeric($value)) && $date = DateTime::createFromFormat('!'.$format, $value)) {
             return $date;
         }
 
@@ -365,7 +365,7 @@ trait ValidatesAttributes
      */
     protected function getDateTime($value)
     {
-        if (! is_string($value) && ! is_numeric($value) && ! $value instanceof DateTimeInterface) {
+        if (! \is_string($value) && ! is_numeric($value) && ! $value instanceof DateTimeInterface) {
             return null;
         }
 
@@ -388,10 +388,10 @@ trait ValidatesAttributes
     public function validateAlpha($attribute, $value, $parameters)
     {
         if (isset($parameters[0]) && $parameters[0] === 'ascii') {
-            return is_string($value) && preg_match('/\A[a-zA-Z]+\z/u', $value);
+            return \is_string($value) && preg_match('/\A[a-zA-Z]+\z/u', $value);
         }
 
-        return is_string($value) && preg_match('/\A[\pL\pM]+\z/u', $value);
+        return \is_string($value) && preg_match('/\A[\pL\pM]+\z/u', $value);
     }
 
     /**
@@ -406,7 +406,7 @@ trait ValidatesAttributes
      */
     public function validateAlphaDash($attribute, $value, $parameters)
     {
-        if (! is_string($value) && ! is_numeric($value)) {
+        if (! \is_string($value) && ! is_numeric($value)) {
             return false;
         }
 
@@ -428,7 +428,7 @@ trait ValidatesAttributes
      */
     public function validateAlphaNum($attribute, $value, $parameters)
     {
-        if (! is_string($value) && ! is_numeric($value)) {
+        if (! \is_string($value) && ! is_numeric($value)) {
             return false;
         }
 
@@ -449,7 +449,7 @@ trait ValidatesAttributes
      */
     public function validateArray($attribute, $value, $parameters = [])
     {
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             return false;
         }
 
@@ -472,7 +472,7 @@ trait ValidatesAttributes
     {
         $this->requireParameterCount(1, $parameters, 'array_keys');
 
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             return false;
         }
 
@@ -488,7 +488,7 @@ trait ValidatesAttributes
      */
     public function validateList($attribute, $value)
     {
-        return is_array($value) && array_is_list($value);
+        return \is_array($value) && array_is_list($value);
     }
 
     /**
@@ -501,7 +501,7 @@ trait ValidatesAttributes
      */
     public function validateRequiredArrayKeys($attribute, $value, $parameters)
     {
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             return false;
         }
 
@@ -545,7 +545,7 @@ trait ValidatesAttributes
             $acceptable = [true, false];
         }
 
-        return in_array($value, $acceptable, true);
+        return \in_array($value, $acceptable, true);
     }
 
     /**
@@ -571,11 +571,11 @@ trait ValidatesAttributes
      */
     public function validateContains($attribute, $value, $parameters)
     {
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             return false;
         }
 
-        return array_all($parameters, fn ($parameter) => in_array($parameter, $value));
+        return array_all($parameters, fn ($parameter) => \in_array($parameter, $value));
     }
 
     /**
@@ -588,18 +588,18 @@ trait ValidatesAttributes
      */
     public function validateDoesntContain($attribute, $value, $parameters)
     {
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             return false;
         }
 
         $parameters = array_map(strval(...), $parameters);
 
         foreach ($value as $element) {
-            if (is_array($element) || (is_object($element) && ! $element instanceof Stringable)) {
+            if (\is_array($element) || (\is_object($element) && ! $element instanceof Stringable)) {
                 continue;
             }
 
-            if (in_array((string) $element, $parameters, true)) {
+            if (\in_array((string) $element, $parameters, true)) {
                 return false;
             }
         }
@@ -643,7 +643,7 @@ trait ValidatesAttributes
         }
 
         try {
-            if ((! is_string($value) && ! is_numeric($value)) || strtotime($value) === false) {
+            if ((! \is_string($value) && ! is_numeric($value)) || strtotime($value) === false) {
                 return false;
             }
         } catch (Exception) {
@@ -667,7 +667,7 @@ trait ValidatesAttributes
     {
         $this->requireParameterCount(1, $parameters, 'date_format');
 
-        if (! is_string($value) && ! is_numeric($value)) {
+        if (! \is_string($value) && ! is_numeric($value)) {
             return false;
         }
 
@@ -723,7 +723,7 @@ trait ValidatesAttributes
             return false;
         }
 
-        $decimals = strlen(end($matches));
+        $decimals = \strlen(end($matches));
 
         if (! isset($parameters[1])) {
             return $decimals == $parameters[0];
@@ -770,9 +770,9 @@ trait ValidatesAttributes
     {
         $this->requireParameterCount(1, $parameters, 'digits');
 
-        return (is_numeric($value) || is_string($value)) &&
+        return (is_numeric($value) || \is_string($value)) &&
             ! preg_match('/[^0-9]/', $value) &&
-            strlen((string) $value) == $parameters[0];
+            \strlen((string) $value) == $parameters[0];
     }
 
     /**
@@ -787,11 +787,11 @@ trait ValidatesAttributes
     {
         $this->requireParameterCount(2, $parameters, 'digits_between');
 
-        if (! is_string($value) && ! is_numeric($value)) {
+        if (! \is_string($value) && ! is_numeric($value)) {
             return false;
         }
 
-        $length = strlen((string) $value);
+        $length = \strlen((string) $value);
 
         return ! preg_match('/[^0-9]/', $value)
                     && $length >= $parameters[0] && $length <= $parameters[1];
@@ -811,7 +811,7 @@ trait ValidatesAttributes
             return false;
         }
 
-        if (in_array($value->getMimeType(), ['image/svg+xml', 'image/svg'])) {
+        if (\in_array($value->getMimeType(), ['image/svg+xml', 'image/svg'])) {
             return $this->allowsSvgForDimensions($attribute);
         }
 
@@ -845,13 +845,13 @@ trait ValidatesAttributes
      */
     protected function allowsSvgForDimensions($attribute)
     {
-        if (in_array('allow_svg', $this->getRule($attribute, 'Image')[1] ?? [], true)) {
+        if (\in_array('allow_svg', $this->getRule($attribute, 'Image')[1] ?? [], true)) {
             return true;
         }
 
         $mimes = array_map(fn ($mime) => strtolower((string) $mime), $this->getRule($attribute, 'Mimes')[1] ?? []);
 
-        if (in_array('svg', $mimes, true)) {
+        if (\in_array('svg', $mimes, true)) {
             return true;
         }
 
@@ -955,9 +955,9 @@ trait ValidatesAttributes
      */
     public function validateDistinct($attribute, $value, $parameters)
     {
-        $strict = in_array('strict', $parameters);
+        $strict = \in_array('strict', $parameters);
 
-        $ignoreCase = in_array('ignore_case', $parameters) && is_string($value) && mb_check_encoding($value, 'UTF-8');
+        $ignoreCase = \in_array('ignore_case', $parameters) && \is_string($value) && mb_check_encoding($value, 'UTF-8');
 
         $pattern = $ignoreCase ? '/^'.preg_quote($value, '/').'$/iu' : null;
 
@@ -1013,7 +1013,7 @@ trait ValidatesAttributes
 
         foreach ($groupsToCompare as $group) {
             if (str_starts_with($group, 'equal-to:')) {
-                $groups[$group] ??= array_slice(array_filter($values, fn ($item): bool => $item == $value), 0, 2, true);
+                $groups[$group] ??= \array_slice(array_filter($values, fn ($item): bool => $item == $value), 0, 2, true);
             }
 
             yield from $groups[$group] ?? [];
@@ -1071,9 +1071,9 @@ trait ValidatesAttributes
     protected function getStrictDistinctValueGroups($value)
     {
         $group = match (true) {
-            is_string($value) => "string:$value",
-            is_int($value) => "integer:$value",
-            is_float($value) => 'float:'.$this->getDistinctFloatKey($value),
+            \is_string($value) => "string:$value",
+            \is_int($value) => "integer:$value",
+            \is_float($value) => 'float:'.$this->getDistinctFloatKey($value),
             default => 'value:'.$this->getDistinctValueIdentity($value),
         };
 
@@ -1088,7 +1088,7 @@ trait ValidatesAttributes
      */
     protected function getCaseInsensitiveDistinctValueGroups($value)
     {
-        if (! is_null($value) && ! is_scalar($value)) {
+        if (! \is_null($value) && ! \is_scalar($value)) {
             return [['any' => $this->getDistinctValueIdentity($value)], []];
         }
 
@@ -1119,11 +1119,11 @@ trait ValidatesAttributes
      */
     protected function getLooseDistinctValueGroups($value)
     {
-        if (is_string($value) && ! is_numeric($value)) {
+        if (\is_string($value) && ! is_numeric($value)) {
             return [["string:$value" => ''], ["string:$value", 'any']];
         }
 
-        if (! is_int($value) && ! is_string($value) && ! (is_float($value) && is_finite($value))) {
+        if (! \is_int($value) && ! \is_string($value) && ! (\is_float($value) && is_finite($value))) {
             $identity = $this->getDistinctValueIdentity($value);
 
             return [['any' => $identity], ["equal-to:$identity"]];
@@ -1151,12 +1151,12 @@ trait ValidatesAttributes
     {
         $float = $this->getDistinctFloatKey($float);
 
-        $number = is_string($value) ? $value + 0 : $value;
+        $number = \is_string($value) ? $value + 0 : $value;
 
         $type = match (true) {
-            is_int($value) => 'int',
-            is_float($value) => 'float',
-            is_int($number) => 'integer-string',
+            \is_int($value) => 'int',
+            \is_float($value) => 'float',
+            \is_int($number) => 'integer-string',
             is_infinite($number) || preg_match('/^\s*[+-]?\d+\s*\z/', $value) => 'overflowing-string',
             default => 'float',
         };
@@ -1188,7 +1188,7 @@ trait ValidatesAttributes
      */
     protected function getDistinctFloatKey($float)
     {
-        return is_finite($float) ? sprintf('%.17g', $float ?: 0.0) : (string) $float;
+        return is_finite($float) ? \sprintf('%.17g', $float ?: 0.0) : (string) $float;
     }
 
     /**
@@ -1200,9 +1200,9 @@ trait ValidatesAttributes
     protected function getDistinctValueIdentity($value)
     {
         return match (true) {
-            is_object($value) => 'object:'.spl_object_id($value),
-            is_resource($value) => 'resource:'.get_resource_id($value),
-            is_array($value) => $value === [] ? 'array:empty' : 'array',
+            \is_object($value) => 'object:'.spl_object_id($value),
+            \is_resource($value) => 'resource:'.get_resource_id($value),
+            \is_array($value) => $value === [] ? 'array:empty' : 'array',
             default => serialize($value),
         };
     }
@@ -1259,7 +1259,7 @@ trait ValidatesAttributes
     protected function getDistinctValueGroup($value, $ignoreCase)
     {
         if ($ignoreCase) {
-            if (! is_string($value)) {
+            if (! \is_string($value)) {
                 return '*';
             }
 
@@ -1270,11 +1270,11 @@ trait ValidatesAttributes
             return 's:'.strtr(strtolower(preg_replace('/[^\x00-\x7F]/u', '?', rtrim($value, "\n"))), 'iks', '???');
         }
 
-        if (is_string($value) && ! is_numeric($value)) {
+        if (\is_string($value) && ! is_numeric($value)) {
             return 's:'.$value;
         }
 
-        if (is_int($value) || is_string($value) || (is_float($value) && is_finite($value))) {
+        if (\is_int($value) || \is_string($value) || (\is_float($value) && is_finite($value))) {
             return 'n:'.((float) $value ?: 0);
         }
 
@@ -1295,7 +1295,7 @@ trait ValidatesAttributes
             return $this->extractDistinctValues($attributeName);
         }
 
-        if (! array_key_exists($attributeName, $this->distinctValues)) {
+        if (! \array_key_exists($attributeName, $this->distinctValues)) {
             $this->distinctValues[$attributeName] = $this->extractDistinctValues($attributeName);
         }
 
@@ -1331,11 +1331,11 @@ trait ValidatesAttributes
      */
     public function validateEmail($attribute, $value, $parameters)
     {
-        if (! is_string($value) && ! (is_object($value) && method_exists($value, '__toString'))) {
+        if (! \is_string($value) && ! (\is_object($value) && method_exists($value, '__toString'))) {
             return false;
         }
 
-        if (strlen((string) $value) > 254) {
+        if (\strlen((string) $value) > 254) {
             return false;
         }
 
@@ -1351,7 +1351,7 @@ trait ValidatesAttributes
                 $validation === 'spoof' => new SpoofCheckValidation(),
                 $validation === 'filter' => new FilterEmailValidation(),
                 $validation === 'filter_unicode' => FilterEmailValidation::unicode(),
-                is_string($validation) && class_exists($validation) => $this->container->make($validation),
+                \is_string($validation) && class_exists($validation) => $this->container->make($validation),
                 default => new RFCValidation(),
             })
             ->all() ?: [new RFCValidation];
@@ -1375,7 +1375,7 @@ trait ValidatesAttributes
     {
         $this->requireParameterCount(1, $parameters, 'encoding');
 
-        if (! in_array(mb_strtolower($parameters[0]), array_map(mb_strtolower(...), mb_list_encodings()))) {
+        if (! \in_array(mb_strtolower($parameters[0]), array_map(mb_strtolower(...), mb_list_encodings()))) {
             throw new InvalidArgumentException("Validation rule encoding parameter [{$parameters[0]}] is not a valid encoding.");
         }
 
@@ -1401,7 +1401,7 @@ trait ValidatesAttributes
         // that the columns being "verified" shares the given attribute's name.
         $column = $this->getQueryColumn($parameters, $attribute);
 
-        $expected = is_array($value) ? count(array_unique($value)) : 1;
+        $expected = \is_array($value) ? \count(array_unique($value)) : 1;
 
         if ($expected === 0) {
             return true;
@@ -1428,9 +1428,9 @@ trait ValidatesAttributes
 
         $extra = $this->currentRule instanceof Exists
             ? $this->currentRule->queryConditions()
-            : $this->getExtraConditions(array_values(array_slice($parameters, 2)));
+            : $this->getExtraConditions(array_values(\array_slice($parameters, 2)));
 
-        return is_array($value)
+        return \is_array($value)
             ? $verifier->getMultiCount($table, $column, $value, $extra)
             : $verifier->getCount($table, $column, $value, null, null, $extra);
     }
@@ -1461,7 +1461,7 @@ trait ValidatesAttributes
         if (isset($parameters[2])) {
             [$idColumn, $id] = $this->getUniqueIds($idColumn, $parameters);
 
-            if (! is_null($id)) {
+            if (! \is_null($id)) {
                 $id = stripslashes($id);
             }
         }
@@ -1526,7 +1526,7 @@ trait ValidatesAttributes
     protected function getUniqueExtra($parameters)
     {
         if (isset($parameters[4])) {
-            return $this->getExtraConditions(array_slice($parameters, 4));
+            return $this->getExtraConditions(\array_slice($parameters, 4));
         }
 
         return [];
@@ -1580,7 +1580,7 @@ trait ValidatesAttributes
      */
     public function guessColumnForQuery($attribute)
     {
-        if (in_array($attribute, Arr::collapse($this->implicitAttributes))
+        if (\in_array($attribute, Arr::collapse($this->implicitAttributes))
                 && ! is_numeric($last = last(explode('.', $attribute)))) {
             return $last;
         }
@@ -1597,12 +1597,12 @@ trait ValidatesAttributes
     {
         $extra = [];
 
-        $count = count($segments);
+        $count = \count($segments);
 
         for ($i = 0; $i < $count; $i += 2) {
             [$column, $value] = [$segments[$i], $segments[$i + 1]];
 
-            if (! array_key_exists($column, $extra)) {
+            if (! \array_key_exists($column, $extra)) {
                 $extra[$column] = $value;
 
                 continue;
@@ -1637,7 +1637,7 @@ trait ValidatesAttributes
             return false;
         }
 
-        return in_array(strtolower($value->getClientOriginalExtension()), $parameters);
+        return \in_array(strtolower($value->getClientOriginalExtension()), $parameters);
     }
 
     /**
@@ -1684,7 +1684,7 @@ trait ValidatesAttributes
 
         $this->shouldBeNumeric($attribute, 'Gt');
 
-        if (is_null($comparedToValue) && ($this->isNumeric($value) && $this->isNumeric($parameters[0]))) {
+        if (\is_null($comparedToValue) && ($this->isNumeric($value) && $this->isNumeric($parameters[0]))) {
             try {
                 return BigNumber::of($this->getSize($attribute, $value))->isGreaterThan($this->trim($parameters[0]));
             } catch (MathException|BrickMathException) {
@@ -1731,7 +1731,7 @@ trait ValidatesAttributes
 
         $this->shouldBeNumeric($attribute, 'Lt');
 
-        if (is_null($comparedToValue) && ($this->isNumeric($value) && $this->isNumeric($parameters[0]))) {
+        if (\is_null($comparedToValue) && ($this->isNumeric($value) && $this->isNumeric($parameters[0]))) {
             try {
                 return BigNumber::of($this->getSize($attribute, $value))->isLessThan($this->trim($parameters[0]));
             } catch (MathException|BrickMathException) {
@@ -1778,7 +1778,7 @@ trait ValidatesAttributes
 
         $this->shouldBeNumeric($attribute, 'Gte');
 
-        if (is_null($comparedToValue) && ($this->isNumeric($value) && $this->isNumeric($parameters[0]))) {
+        if (\is_null($comparedToValue) && ($this->isNumeric($value) && $this->isNumeric($parameters[0]))) {
             try {
                 return BigNumber::of($this->getSize($attribute, $value))->isGreaterThanOrEqualTo($this->trim($parameters[0]));
             } catch (MathException|BrickMathException) {
@@ -1825,7 +1825,7 @@ trait ValidatesAttributes
 
         $this->shouldBeNumeric($attribute, 'Lte');
 
-        if (is_null($comparedToValue) && ($this->isNumeric($value) && $this->isNumeric($parameters[0]))) {
+        if (\is_null($comparedToValue) && ($this->isNumeric($value) && $this->isNumeric($parameters[0]))) {
             try {
                 return BigNumber::of($this->getSize($attribute, $value))->isLessThanOrEqualTo($this->trim($parameters[0]));
             } catch (MathException|BrickMathException) {
@@ -1865,7 +1865,7 @@ trait ValidatesAttributes
      */
     public function validateLowercase($attribute, $value)
     {
-        return is_string($value) && Str::lower($value) === $value;
+        return \is_string($value) && Str::lower($value) === $value;
     }
 
     /**
@@ -1877,7 +1877,7 @@ trait ValidatesAttributes
      */
     public function validateUppercase($attribute, $value)
     {
-        return is_string($value) && Str::upper($value) === $value;
+        return \is_string($value) && Str::upper($value) === $value;
     }
 
     /**
@@ -1889,7 +1889,7 @@ trait ValidatesAttributes
      */
     public function validateHexColor($attribute, $value)
     {
-        return is_string($value) && preg_match('/^#(?:(?:[0-9a-f]{3}){1,2}|(?:[0-9a-f]{4}){1,2})$/i', $value) === 1;
+        return \is_string($value) && preg_match('/^#(?:(?:[0-9a-f]{3}){1,2}|(?:[0-9a-f]{4}){1,2})$/i', $value) === 1;
     }
 
     /**
@@ -1904,7 +1904,7 @@ trait ValidatesAttributes
     {
         $mimes = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'avif', 'heic', 'heif'];
 
-        if (is_array($parameters) && in_array('allow_svg', $parameters)) {
+        if (\is_array($parameters) && \in_array('allow_svg', $parameters)) {
             $mimes[] = 'svg';
         }
 
@@ -1921,9 +1921,9 @@ trait ValidatesAttributes
      */
     public function validateIn($attribute, $value, $parameters)
     {
-        if (is_array($value) && $this->hasRule($attribute, 'Array')) {
+        if (\is_array($value) && $this->hasRule($attribute, 'Array')) {
             foreach ($value as $element) {
-                if (is_array($element)) {
+                if (\is_array($element)) {
                     return false;
                 }
             }
@@ -1931,7 +1931,7 @@ trait ValidatesAttributes
             return array_diff($value, $parameters) === [];
         }
 
-        return ! is_array($value) && in_array((string) $value, $parameters, true);
+        return ! \is_array($value) && \in_array((string) $value, $parameters, true);
     }
 
     /**
@@ -1954,7 +1954,7 @@ trait ValidatesAttributes
             return Str::is($parameters[0], $key);
         });
 
-        return in_array($value, $otherValues, true);
+        return \in_array($value, $otherValues, true);
     }
 
     /**
@@ -1967,7 +1967,7 @@ trait ValidatesAttributes
      */
     public function validateInArrayKeys($attribute, $value, $parameters)
     {
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             return false;
         }
 
@@ -1989,7 +1989,7 @@ trait ValidatesAttributes
     public function validateInteger($attribute, $value, array $parameters = [])
     {
         if (($parameters[0] ?? null) === 'strict') {
-            return is_int($value);
+            return \is_int($value);
         }
 
         return filter_var($value, FILTER_VALIDATE_INT) !== false;
@@ -2052,11 +2052,11 @@ trait ValidatesAttributes
      */
     public function validateJson($attribute, $value)
     {
-        if (is_array($value) || is_null($value)) {
+        if (\is_array($value) || \is_null($value)) {
             return false;
         }
 
-        if (! is_scalar($value) && ! method_exists($value, '__toString')) {
+        if (! \is_scalar($value) && ! method_exists($value, '__toString')) {
             return false;
         }
 
@@ -2098,11 +2098,11 @@ trait ValidatesAttributes
     {
         $this->requireParameterCount(1, $parameters, 'max_digits');
 
-        if (! is_string($value) && ! is_numeric($value)) {
+        if (! \is_string($value) && ! is_numeric($value)) {
             return false;
         }
 
-        $length = strlen((string) $value);
+        $length = \strlen((string) $value);
 
         return ! preg_match('/[^0-9]/', (string) $value) && $length <= $parameters[0];
     }
@@ -2125,11 +2125,11 @@ trait ValidatesAttributes
             return false;
         }
 
-        if (in_array('jpg', $parameters) || in_array('jpeg', $parameters)) {
+        if (\in_array('jpg', $parameters) || \in_array('jpeg', $parameters)) {
             $parameters = array_unique(array_merge($parameters, ['jpg', 'jpeg']));
         }
 
-        return $value->getPath() !== '' && in_array($value->guessExtension(), $parameters);
+        return $value->getPath() !== '' && \in_array($value->guessExtension(), $parameters);
     }
 
     /**
@@ -2151,8 +2151,8 @@ trait ValidatesAttributes
         }
 
         return $value->getPath() !== '' &&
-                (in_array($value->getMimeType(), $parameters) ||
-                 in_array(explode('/', $value->getMimeType())[0].'/*', $parameters));
+                (\in_array($value->getMimeType(), $parameters) ||
+                 \in_array(explode('/', $value->getMimeType())[0].'/*', $parameters));
     }
 
     /**
@@ -2164,7 +2164,7 @@ trait ValidatesAttributes
      */
     protected function shouldBlockPhpUpload($value, $parameters)
     {
-        if (in_array('php', $parameters)) {
+        if (\in_array('php', $parameters)) {
             return false;
         }
 
@@ -2173,8 +2173,8 @@ trait ValidatesAttributes
         ];
 
         return ($value instanceof UploadedFile)
-            ? in_array(trim(strtolower($value->getClientOriginalExtension())), $phpExtensions)
-            : in_array(trim(strtolower($value->getExtension())), $phpExtensions);
+            ? \in_array(trim(strtolower($value->getClientOriginalExtension())), $phpExtensions)
+            : \in_array(trim(strtolower($value->getExtension())), $phpExtensions);
     }
 
     /**
@@ -2208,11 +2208,11 @@ trait ValidatesAttributes
     {
         $this->requireParameterCount(1, $parameters, 'min_digits');
 
-        if (! is_string($value) && ! is_numeric($value)) {
+        if (! \is_string($value) && ! is_numeric($value)) {
             return false;
         }
 
-        $length = strlen((string) $value);
+        $length = \strlen((string) $value);
 
         return ! preg_match('/[^0-9]/', (string) $value) && $length >= $parameters[0];
     }
@@ -2244,7 +2244,7 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        if (in_array($other, $values, is_bool($other) || is_null($other))) {
+        if (\in_array($other, $values, \is_bool($other) || \is_null($other))) {
             return $this->validateMissing($attribute, $value, $parameters);
         }
 
@@ -2265,7 +2265,7 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        if (! in_array($other, $values, is_bool($other) || is_null($other))) {
+        if (! \in_array($other, $values, \is_bool($other) || \is_null($other))) {
             return $this->validateMissing($attribute, $value, $parameters);
         }
 
@@ -2374,7 +2374,7 @@ trait ValidatesAttributes
      */
     public function validateNotIn($attribute, $value, $parameters)
     {
-        foreach (is_array($value) ? $value : [$value] as $element) {
+        foreach (\is_array($value) ? $value : [$value] as $element) {
             if ($this->valueMatchesAnyParameter($element, $parameters)) {
                 return false;
             }
@@ -2392,7 +2392,7 @@ trait ValidatesAttributes
      */
     protected function valueMatchesAnyParameter($value, $parameters)
     {
-        if (is_array($value)) {
+        if (\is_array($value)) {
             return false;
         }
 
@@ -2419,7 +2419,7 @@ trait ValidatesAttributes
      */
     public function validateNumeric($attribute, $value, array $parameters)
     {
-        if (($parameters[0] ?? null) === 'strict' && is_string($value)) {
+        if (($parameters[0] ?? null) === 'strict' && \is_string($value)) {
             return false;
         }
 
@@ -2452,7 +2452,7 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        if (in_array($other, $values, is_bool($other) || is_null($other))) {
+        if (\in_array($other, $values, \is_bool($other) || \is_null($other))) {
             return $this->validatePresent($attribute, $value);
         }
 
@@ -2473,7 +2473,7 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        if (! in_array($other, $values, is_bool($other) || is_null($other))) {
+        if (! \in_array($other, $values, \is_bool($other) || \is_null($other))) {
             return $this->validatePresent($attribute, $value);
         }
 
@@ -2528,7 +2528,7 @@ trait ValidatesAttributes
      */
     public function validateRegex($attribute, $value, $parameters)
     {
-        if (! is_string($value) && ! is_numeric($value)) {
+        if (! \is_string($value) && ! is_numeric($value)) {
             return false;
         }
 
@@ -2547,7 +2547,7 @@ trait ValidatesAttributes
      */
     public function validateNotRegex($attribute, $value, $parameters)
     {
-        if (! is_string($value) && ! is_numeric($value)) {
+        if (! \is_string($value) && ! is_numeric($value)) {
             return false;
         }
 
@@ -2565,11 +2565,11 @@ trait ValidatesAttributes
      */
     public function validateRequired($attribute, $value)
     {
-        if (is_null($value)) {
+        if (\is_null($value)) {
             return false;
-        } elseif (is_string($value) && trim($value) === '') {
+        } elseif (\is_string($value) && trim($value) === '') {
             return false;
-        } elseif (is_countable($value) && count($value) < 1) {
+        } elseif (is_countable($value) && \count($value) < 1) {
             return false;
         } elseif ($value instanceof File) {
             return (string) $value->getPath() !== '';
@@ -2596,7 +2596,7 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        if (in_array($other, $values, is_bool($other) || is_null($other))) {
+        if (\in_array($other, $values, \is_bool($other) || \is_null($other))) {
             return $this->validateRequired($attribute, $value);
         }
 
@@ -2667,7 +2667,7 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        if (in_array($other, $values, is_bool($other) || is_null($other))) {
+        if (\in_array($other, $values, \is_bool($other) || \is_null($other))) {
             return ! $this->validateRequired($attribute, $value);
         }
 
@@ -2726,7 +2726,7 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        if (! in_array($other, $values, is_bool($other) || is_null($other))) {
+        if (! \in_array($other, $values, \is_bool($other) || \is_null($other))) {
             return ! $this->validateRequired($attribute, $value);
         }
 
@@ -2782,7 +2782,7 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        return ! in_array($other, $values, is_bool($other) || is_null($other));
+        return ! \in_array($other, $values, \is_bool($other) || \is_null($other));
     }
 
     /**
@@ -2799,7 +2799,7 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        return in_array($other, $values, is_bool($other) || is_null($other));
+        return \in_array($other, $values, \is_bool($other) || \is_null($other));
     }
 
     /**
@@ -2816,7 +2816,7 @@ trait ValidatesAttributes
 
         [$values, $other] = $this->parseDependentRuleParameters($parameters);
 
-        if (! in_array($other, $values, is_bool($other) || is_null($other))) {
+        if (! \in_array($other, $values, \is_bool($other) || \is_null($other))) {
             return $this->validateRequired($attribute, $value);
         }
 
@@ -2871,13 +2871,13 @@ trait ValidatesAttributes
     {
         $other = Arr::get($this->data, $parameters[0]);
 
-        $values = array_slice($parameters, 1);
+        $values = \array_slice($parameters, 1);
 
-        if ($this->shouldConvertToBoolean($parameters[0]) || is_bool($other)) {
+        if ($this->shouldConvertToBoolean($parameters[0]) || \is_bool($other)) {
             $values = $this->convertValuesToBoolean($values);
         }
 
-        if (is_null($other)) {
+        if (\is_null($other)) {
             $values = $this->convertValuesToNull($values);
         }
 
@@ -2892,7 +2892,7 @@ trait ValidatesAttributes
      */
     protected function shouldConvertToBoolean($parameter)
     {
-        return in_array('boolean', $this->rules[$parameter] ?? []);
+        return \in_array('boolean', $this->rules[$parameter] ?? []);
     }
 
     /**
@@ -3069,7 +3069,7 @@ trait ValidatesAttributes
      */
     public function validateStartsWith($attribute, $value, $parameters)
     {
-        if (is_string($value) || is_numeric($value)) {
+        if (\is_string($value) || is_numeric($value)) {
             return Str::startsWith((string) $value, $parameters);
         }
 
@@ -3086,7 +3086,7 @@ trait ValidatesAttributes
      */
     public function validateDoesntStartWith($attribute, $value, $parameters)
     {
-        if (is_string($value) || is_numeric($value)) {
+        if (\is_string($value) || is_numeric($value)) {
             return ! Str::startsWith((string) $value, $parameters);
         }
 
@@ -3103,7 +3103,7 @@ trait ValidatesAttributes
      */
     public function validateEndsWith($attribute, $value, $parameters)
     {
-        if (is_string($value) || is_numeric($value)) {
+        if (\is_string($value) || is_numeric($value)) {
             return Str::endsWith((string) $value, $parameters);
         }
 
@@ -3120,7 +3120,7 @@ trait ValidatesAttributes
      */
     public function validateDoesntEndWith($attribute, $value, $parameters)
     {
-        if (is_string($value) || is_numeric($value)) {
+        if (\is_string($value) || is_numeric($value)) {
             return ! Str::endsWith((string) $value, $parameters);
         }
 
@@ -3136,7 +3136,7 @@ trait ValidatesAttributes
      */
     public function validateString($attribute, $value)
     {
-        return is_string($value);
+        return \is_string($value);
     }
 
     /**
@@ -3149,8 +3149,8 @@ trait ValidatesAttributes
      */
     public function validateTimezone($attribute, $value, $parameters = [])
     {
-        return in_array($value, timezone_identifiers_list(
-            constant(DateTimeZone::class.'::'.Str::upper($parameters[0] ?? 'ALL')),
+        return \in_array($value, timezone_identifiers_list(
+            \constant(DateTimeZone::class.'::'.Str::upper($parameters[0] ?? 'ALL')),
             isset($parameters[1]) ? Str::upper($parameters[1]) : null,
         ), true);
     }
@@ -3192,7 +3192,7 @@ trait ValidatesAttributes
     {
         $version = null;
 
-        if ($parameters !== null && count($parameters) === 1) {
+        if ($parameters !== null && \count($parameters) === 1) {
             $version = $parameters[0];
 
             if ($version !== 'max') {
@@ -3220,8 +3220,8 @@ trait ValidatesAttributes
         // entire length of the string will be considered the attribute size.
         if ($this->isNumeric($value) && $hasNumeric) {
             return (string) $this->ensureExponentWithinAllowedRange($attribute, $this->trim($value));
-        } elseif (is_array($value)) {
-            return count($value);
+        } elseif (\is_array($value)) {
+            return \count($value);
         } elseif ($value instanceof File) {
             return (string) ($value->getSize() / 1024);
         }
@@ -3261,7 +3261,7 @@ trait ValidatesAttributes
             '>' => $first > $second,
             '<=' => $first <= $second,
             '>=' => $first >= $second,
-            '=' => ($first === $second) || ($first == $second && ! is_null($first) && ! is_null($second)),
+            '=' => ($first === $second) || ($first == $second && ! \is_null($first) && ! \is_null($second)),
             default => throw new InvalidArgumentException,
         };
     }
@@ -3295,7 +3295,7 @@ trait ValidatesAttributes
      */
     public function requireParameterCount($count, $parameters, $rule)
     {
-        if (count($parameters) < $count) {
+        if (\count($parameters) < $count) {
             throw new InvalidArgumentException("Validation rule $rule requires at least $count parameters.");
         }
     }
@@ -3309,7 +3309,7 @@ trait ValidatesAttributes
      */
     protected function isSameType($first, $second)
     {
-        return gettype($first) == gettype($second);
+        return \gettype($first) == \gettype($second);
     }
 
     /**
@@ -3334,7 +3334,7 @@ trait ValidatesAttributes
      */
     protected function trim($value)
     {
-        return is_string($value) ? trim($value) : (string) $value;
+        return \is_string($value) ? trim($value) : (string) $value;
     }
 
     /**
@@ -3345,7 +3345,7 @@ trait ValidatesAttributes
      */
     protected function isNumeric($value)
     {
-        return is_numeric($value) && (! is_string($value) || strpbrk($value, "\x0B\x0C") === false);
+        return is_numeric($value) && (! \is_string($value) || strpbrk($value, "\x0B\x0C") === false);
     }
 
     /**

@@ -90,7 +90,7 @@ abstract class Type extends JsonSchema
      */
     public function enum(array|string $values): static
     {
-        if (is_string($values)) {
+        if (\is_string($values)) {
             if (! is_subclass_of($values, BackedEnum::class)) {
                 throw new InvalidArgumentException('The provided class must be a BackedEnum.');
             }

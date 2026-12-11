@@ -31,14 +31,14 @@ class UnionType extends Type
     {
         $names = array_map('strval', $types);
 
-        if (in_array('null', $names, true)) {
+        if (\in_array('null', $names, true)) {
             $this->nullable();
 
             $names = array_filter($names, static fn (string $name): bool => $name !== 'null');
         }
 
         foreach ($names as $name) {
-            if (! in_array($name, self::SUPPORTED, true)) {
+            if (! \in_array($name, self::SUPPORTED, true)) {
                 throw new InvalidArgumentException("Unsupported JSON Schema type [{$name}] in a multi-type union.");
             }
         }

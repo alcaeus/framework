@@ -25,8 +25,8 @@ class FakeSqsJobWithDeduplication implements ShouldQueue
     public function deduplicationId($payload, $queue): string
     {
         return static::$deduplicationIdFactory
-            ? (string) call_user_func(static::$deduplicationIdFactory, $payload, $queue)
-            : hash('sha256', json_encode(func_get_args()));
+            ? (string) \call_user_func(static::$deduplicationIdFactory, $payload, $queue)
+            : hash('sha256', json_encode(\func_get_args()));
     }
 
     /**

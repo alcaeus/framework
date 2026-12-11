@@ -187,7 +187,7 @@ class RedisManager implements Factory
 
         $driver = strtolower($parsed['driver'] ?? '');
 
-        if (in_array($driver, ['tcp', 'tls'])) {
+        if (\in_array($driver, ['tcp', 'tls'])) {
             $parsed['scheme'] = $driver;
         }
 

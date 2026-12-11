@@ -149,14 +149,14 @@ class FileStore implements CanFlushLocks, LockProvider, Store
      */
     protected function ensureCacheDirectoryExists($path)
     {
-        $directory = dirname($path);
+        $directory = \dirname($path);
 
         if (! $this->files->exists($directory)) {
             $this->files->makeDirectory($directory, 0777, true, true);
 
             // We're creating two levels of directories (e.g. 7e/24), so we check them both...
             $this->ensurePermissionsAreCorrect($directory);
-            $this->ensurePermissionsAreCorrect(dirname($directory));
+            $this->ensurePermissionsAreCorrect(\dirname($directory));
         }
     }
 
@@ -168,8 +168,8 @@ class FileStore implements CanFlushLocks, LockProvider, Store
      */
     protected function ensurePermissionsAreCorrect($path)
     {
-        if (is_null($this->filePermission) ||
-            intval($this->files->chmod($path), 8) == $this->filePermission) {
+        if (\is_null($this->filePermission) ||
+            \intval($this->files->chmod($path), 8) == $this->filePermission) {
             return;
         }
 
@@ -272,7 +272,7 @@ class FileStore implements CanFlushLocks, LockProvider, Store
 
         $contents = $file->read();
 
-        if (strlen($contents) < 10) {
+        if (\strlen($contents) < 10) {
             $file->close();
 
             return false;
@@ -308,7 +308,7 @@ class FileStore implements CanFlushLocks, LockProvider, Store
     {
         $payload = $this->getPayload($this->getPrefix().$key);
 
-        if (is_null($payload['data'])) {
+        if (\is_null($payload['data'])) {
             return false;
         }
 
@@ -396,7 +396,7 @@ class FileStore implements CanFlushLocks, LockProvider, Store
         // just return null. Otherwise, we'll get the contents of the file and get
         // the expiration UNIX timestamps from the start of the file's contents.
         try {
-            if (is_null($contents = $this->files->get($path, true))) {
+            if (\is_null($contents = $this->files->get($path, true))) {
                 return $this->emptyPayload();
             }
 
@@ -463,7 +463,7 @@ class FileStore implements CanFlushLocks, LockProvider, Store
      */
     public function path($key)
     {
-        $parts = array_slice(str_split($hash = sha1($key), 2), 0, 2);
+        $parts = \array_slice(str_split($hash = sha1($key), 2), 0, 2);
 
         return $this->directory.'/'.implode('/', $parts).'/'.$hash;
     }

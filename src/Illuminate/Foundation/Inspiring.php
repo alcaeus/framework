@@ -121,7 +121,7 @@ class Inspiring
     {
         [$text, $author] = (new Stringable($quote))->explode('-');
 
-        return sprintf(
+        return \sprintf(
             "\n  <options=bold>“ %s ”</>\n  <fg=gray>— %s</>\n",
             trim($text),
             trim($author),

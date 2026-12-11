@@ -70,7 +70,7 @@ class InvokedProcessPool implements Countable, IteratorAggregate
      */
     public function count(): int
     {
-        return count($this->invokedProcesses);
+        return \count($this->invokedProcesses);
     }
 
     /**

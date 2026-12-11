@@ -68,7 +68,7 @@ class DownCommand extends Command
         } catch (Exception $e) {
             report($e);
 
-            $this->components->error(sprintf(
+            $this->components->error(\sprintf(
                 'Failed to enter maintenance mode: %s.',
                 $e->getMessage(),
             ));
@@ -154,7 +154,7 @@ class DownCommand extends Command
             return (int) $retry;
         }
 
-        if (is_string($retry) && ! empty($retry)) {
+        if (\is_string($retry) && ! empty($retry)) {
             try {
                 return Carbon::parse($retry)->toRfc7231String();
             } catch (Exception) {
@@ -173,7 +173,7 @@ class DownCommand extends Command
     protected function getSecret()
     {
         return match (true) {
-            ! is_null($this->option('secret')) => $this->option('secret'),
+            ! \is_null($this->option('secret')) => $this->option('secret'),
             $this->option('with-secret') => Str::random(),
             default => null,
         };

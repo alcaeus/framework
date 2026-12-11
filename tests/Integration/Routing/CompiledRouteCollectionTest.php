@@ -96,7 +96,7 @@ class CompiledRouteCollectionTest extends TestCase
 
     public function testCompiledAndNonCompiledUrlResolutionHasSamePrecedenceForActions()
     {
-        $fixtures = dirname(__DIR__, 2).'/Routing/Fixtures';
+        $fixtures = \dirname(__DIR__, 2).'/Routing/Fixtures';
 
         @unlink($fixtures.'/cache/routes-v7.php');
         $this->app->useBootstrapPath($fixtures);

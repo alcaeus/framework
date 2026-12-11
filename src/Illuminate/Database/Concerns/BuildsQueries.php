@@ -49,7 +49,7 @@ trait BuildsQueries
         do {
             $offset = (($page - 1) * $count) + (int) $skip;
 
-            $limit = is_null($remaining) ? $count : min($count, $remaining);
+            $limit = \is_null($remaining) ? $count : min($count, $remaining);
 
             if ($limit === 0) {
                 break;
@@ -63,7 +63,7 @@ trait BuildsQueries
                 break;
             }
 
-            if (! is_null($remaining)) {
+            if (! \is_null($remaining)) {
                 $remaining = max($remaining - $countResults, 0);
             }
 
@@ -178,7 +178,7 @@ trait BuildsQueries
                 $clone->offset(0);
             }
 
-            $limit = is_null($remaining) ? $count : min($count, $remaining);
+            $limit = \is_null($remaining) ? $count : min($count, $remaining);
 
             if ($limit === 0) {
                 break;
@@ -198,7 +198,7 @@ trait BuildsQueries
                 break;
             }
 
-            if (! is_null($remaining)) {
+            if (! \is_null($remaining)) {
                 $remaining = max($remaining - $countResults, 0);
             }
 
@@ -268,7 +268,7 @@ trait BuildsQueries
             while (true) {
                 $offset = (($page - 1) * $chunkSize) + (int) $skip;
 
-                $limit = is_null($remaining) ? $chunkSize : min($chunkSize, $remaining);
+                $limit = \is_null($remaining) ? $chunkSize : min($chunkSize, $remaining);
 
                 if ($limit === 0) {
                     return;
@@ -282,7 +282,7 @@ trait BuildsQueries
 
                 $countResults = $results->count();
 
-                if (! is_null($remaining)) {
+                if (! \is_null($remaining)) {
                     $remaining = max($remaining - $countResults, 0);
                 }
 
@@ -364,7 +364,7 @@ trait BuildsQueries
                     $clone->offset(0);
                 }
 
-                $limit = is_null($remaining) ? $chunkSize : min($chunkSize, $remaining);
+                $limit = \is_null($remaining) ? $chunkSize : min($chunkSize, $remaining);
 
                 if ($limit === 0) {
                     return;
@@ -381,7 +381,7 @@ trait BuildsQueries
 
                 $countResults = $results->count();
 
-                if (! is_null($remaining)) {
+                if (! \is_null($remaining)) {
                     $remaining = max($remaining - $countResults, 0);
                 }
 
@@ -438,7 +438,7 @@ trait BuildsQueries
      */
     public function firstOrFail($columns = ['*'], $message = null)
     {
-        if (! is_null($result = $this->first($columns))) {
+        if (! \is_null($result = $this->first($columns))) {
             return $result;
         }
 
@@ -483,20 +483,20 @@ trait BuildsQueries
     protected function paginateUsingCursor($perPage, $columns = ['*'], $cursorName = 'cursor', $cursor = null)
     {
         if (! $cursor instanceof Cursor) {
-            $cursor = is_string($cursor)
+            $cursor = \is_string($cursor)
                 ? Cursor::fromEncoded($cursor)
                 : CursorPaginator::resolveCurrentCursor($cursorName, $cursor);
         }
 
-        $orders = $this->ensureOrderForCursorPagination(! is_null($cursor) && $cursor->pointsToPreviousItems());
+        $orders = $this->ensureOrderForCursorPagination(! \is_null($cursor) && $cursor->pointsToPreviousItems());
 
-        if (! is_null($cursor)) {
+        if (! \is_null($cursor)) {
             $addCursorConditions = function (self $builder, $previousColumn, $originalColumn, $i, $source = null) use (&$addCursorConditions, $cursor, $orders): void {
                 $source ??= $this;
 
                 $unionBuilders = $builder->getUnionBuilders();
 
-                if (! is_null($previousColumn)) {
+                if (! \is_null($previousColumn)) {
                     $originalColumn ??= $this->getOriginalColumnNameForCursorPagination($source, $previousColumn);
 
                     $builder->where(
@@ -579,7 +579,7 @@ trait BuildsQueries
     {
         $columns = $builder instanceof Builder ? $builder->getQuery()->getColumns() : $builder->getColumns();
 
-        if (! is_null($columns)) {
+        if (! \is_null($columns)) {
             foreach ($columns as $column) {
                 if (($position = strripos($column, ' as ')) !== false) {
                     $original = substr($column, 0, $position);

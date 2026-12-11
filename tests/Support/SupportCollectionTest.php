@@ -999,8 +999,8 @@ class SupportCollectionTest extends TestCase
         $this->assertFalse((new $collection([1, 2]))->containsOneItem());
 
         $this->assertFalse(collect([1, 2, 2])->containsOneItem(fn ($number): bool => $number === 2));
-        $this->assertTrue(collect(['ant', 'bear', 'cat'])->containsOneItem(fn ($word): bool => strlen($word) === 4));
-        $this->assertFalse(collect(['ant', 'bear', 'cat'])->containsOneItem(fn ($word): bool => strlen($word) > 4));
+        $this->assertTrue(collect(['ant', 'bear', 'cat'])->containsOneItem(fn ($word): bool => \strlen($word) === 4));
+        $this->assertFalse(collect(['ant', 'bear', 'cat'])->containsOneItem(fn ($word): bool => \strlen($word) > 4));
     }
 
     #[DataProvider('collectionClassProvider')]
@@ -1012,9 +1012,9 @@ class SupportCollectionTest extends TestCase
         $this->assertTrue((new $collection([1, 2, 3]))->containsManyItems());
 
         $this->assertTrue(collect([1, 2, 2])->containsManyItems(fn ($number): bool => $number === 2));
-        $this->assertFalse(collect(['ant', 'bear', 'cat'])->containsManyItems(fn ($word): bool => strlen($word) === 4));
-        $this->assertFalse(collect(['ant', 'bear', 'cat'])->containsManyItems(fn ($word): bool => strlen($word) > 4));
-        $this->assertTrue(collect(['ant', 'bear', 'cat'])->containsManyItems(fn ($word): bool => strlen($word) === 3));
+        $this->assertFalse(collect(['ant', 'bear', 'cat'])->containsManyItems(fn ($word): bool => \strlen($word) === 4));
+        $this->assertFalse(collect(['ant', 'bear', 'cat'])->containsManyItems(fn ($word): bool => \strlen($word) > 4));
+        $this->assertTrue(collect(['ant', 'bear', 'cat'])->containsManyItems(fn ($word): bool => \strlen($word) === 3));
     }
 
     public function testIterable()
@@ -1780,7 +1780,7 @@ class SupportCollectionTest extends TestCase
         $result = [];
         $c->each(function ($item, $key) use (&$result) {
             $result[$key] = $item;
-            if (is_string($key)) {
+            if (\is_string($key)) {
                 return false;
             }
         });
@@ -2936,11 +2936,11 @@ class SupportCollectionTest extends TestCase
         $this->assertCount(2, $random);
         $this->assertCount(2, array_intersect_assoc($random->all(), $data->all()));
 
-        $random = $data->random(fn ($items) => min(10, count($items)));
+        $random = $data->random(fn ($items) => min(10, \count($items)));
         $this->assertInstanceOf($collection, $random);
         $this->assertCount(6, $random);
 
-        $random = $data->random(fn ($items) => min(10, count($items) - 1), true);
+        $random = $data->random(fn ($items) => min(10, \count($items) - 1), true);
         $this->assertInstanceOf($collection, $random);
         $this->assertCount(5, $random);
         $this->assertCount(5, array_intersect_assoc($random->all(), $data->all()));
@@ -4111,7 +4111,7 @@ class SupportCollectionTest extends TestCase
         ]);
 
         $this->assertTrue($c->contains(function ($value): bool {
-            return is_null($value);
+            return \is_null($value);
         }));
     }
 
@@ -4170,7 +4170,7 @@ class SupportCollectionTest extends TestCase
         ]);
 
         $this->assertFalse($c->doesntContain(function ($value): bool {
-            return is_null($value);
+            return \is_null($value);
         }));
     }
 
@@ -4257,7 +4257,7 @@ class SupportCollectionTest extends TestCase
         ]);
 
         $this->assertTrue($c->some(function ($value): bool {
-            return is_null($value);
+            return \is_null($value);
         }));
     }
 
@@ -4265,7 +4265,7 @@ class SupportCollectionTest extends TestCase
     public function testContainsStrict($collection)
     {
         $c = new $collection([1, null, 2]);
-        $this->assertTrue($c->containsStrict(fn ($value) => is_null($value)));
+        $this->assertTrue($c->containsStrict(fn ($value) => \is_null($value)));
         $this->assertFalse($c->containsStrict(fn ($value): bool => $value === 0));
 
         $c = new $collection([1, 3, 5, '02']);
@@ -6351,7 +6351,7 @@ class SupportCollectionTest extends TestCase
         $data->ensure(stdClass::class);
 
         $data = $collection::make([new stdClass, new stdClass, new stdClass, $collection]);
-        $this->expectExceptionObject(new UnexpectedValueException(sprintf('Collection should only include [%s] items, but \'%s\' found at position %d.', class_basename(new stdClass()), gettype($collection), 3)));
+        $this->expectExceptionObject(new UnexpectedValueException(\sprintf('Collection should only include [%s] items, but \'%s\' found at position %d.', class_basename(new stdClass()), \gettype($collection), 3)));
         $data->ensure(stdClass::class);
     }
 
@@ -6363,7 +6363,7 @@ class SupportCollectionTest extends TestCase
 
         $wrongType = new $collection;
         $data = $collection::make([new \Error, new \Error, $wrongType]);
-        $this->expectExceptionObject(new UnexpectedValueException(sprintf("Collection should only include [%s] items, but '%s' found at position %d.", \Throwable::class, $wrongType::class, 2)));
+        $this->expectExceptionObject(new UnexpectedValueException(\sprintf("Collection should only include [%s] items, but '%s' found at position %d.", \Throwable::class, $wrongType::class, 2)));
         $data->ensure(\Throwable::class);
     }
 
@@ -6375,7 +6375,7 @@ class SupportCollectionTest extends TestCase
 
         $wrongType = new $collection;
         $data = $collection::make([new \Error, new \Error, $wrongType]);
-        $this->expectExceptionObject(new UnexpectedValueException(sprintf('Collection should only include [%s] items, but \'%s\' found at position %d.', implode(', ', [\Throwable::class, 'int']), $wrongType::class, 2)));
+        $this->expectExceptionObject(new UnexpectedValueException(\sprintf('Collection should only include [%s] items, but \'%s\' found at position %d.', implode(', ', [\Throwable::class, 'int']), $wrongType::class, 2)));
         $data->ensure([\Throwable::class, 'int']);
     }
 
@@ -6655,7 +6655,7 @@ class TestAccessorEloquentTestStub
         $accessor = 'get'.lcfirst($attribute).'Attribute';
 
         if (method_exists($this, $accessor)) {
-            return ! is_null($this->$accessor());
+            return ! \is_null($this->$accessor());
         }
 
         return isset($this->$attribute);

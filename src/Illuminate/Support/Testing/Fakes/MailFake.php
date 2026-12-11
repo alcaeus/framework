@@ -74,9 +74,9 @@ class MailFake implements Factory, Fake, Mailer, MailQueue
             return $this->assertSentTimes($mailable, $callback);
         }
 
-        $suggestion = count($this->queuedMailables) ? ' Did you mean to use assertQueued() instead?' : '';
+        $suggestion = \count($this->queuedMailables) ? ' Did you mean to use assertQueued() instead?' : '';
 
-        if (is_array($callback) || is_string($callback)) {
+        if (\is_array($callback) || \is_string($callback)) {
             foreach (Arr::wrap($callback) as $address) {
                 $callback = fn ($mail) => $mail->hasTo($address);
 
@@ -108,7 +108,7 @@ class MailFake implements Factory, Fake, Mailer, MailQueue
 
         PHPUnit::assertSame(
             $times, $count,
-            sprintf(
+            \sprintf(
                 "The expected [{$mailable}] mailable was sent {$count} %s instead of {$times} %s.",
                 Str::plural('time', $count),
                 Str::plural('time', $times)
@@ -149,7 +149,7 @@ class MailFake implements Factory, Fake, Mailer, MailQueue
      */
     public function assertNotSent($mailable, $callback = null)
     {
-        if (is_string($callback) || is_array($callback)) {
+        if (\is_string($callback) || \is_array($callback)) {
             foreach (Arr::wrap($callback) as $address) {
                 $callback = fn ($mail) => $mail->hasTo($address);
 
@@ -210,7 +210,7 @@ class MailFake implements Factory, Fake, Mailer, MailQueue
             return $this->assertQueuedTimes($mailable, $callback);
         }
 
-        if (is_string($callback) || is_array($callback)) {
+        if (\is_string($callback) || \is_array($callback)) {
             foreach (Arr::wrap($callback) as $address) {
                 $callback = fn ($mail) => $mail->hasTo($address);
 
@@ -242,7 +242,7 @@ class MailFake implements Factory, Fake, Mailer, MailQueue
 
         PHPUnit::assertSame(
             $times, $count,
-            sprintf(
+            \sprintf(
                 "The expected [{$mailable}] mailable was queued {$count} %s instead of {$times} %s.",
                 Str::plural('time', $count),
                 Str::plural('time', $times)
@@ -270,7 +270,7 @@ class MailFake implements Factory, Fake, Mailer, MailQueue
      */
     public function assertNotQueued($mailable, $callback = null)
     {
-        if (is_string($callback) || is_array($callback)) {
+        if (\is_string($callback) || \is_array($callback)) {
             foreach (Arr::wrap($callback) as $address) {
                 $callback = fn ($mail) => $mail->hasTo($address);
 
@@ -593,7 +593,7 @@ class MailFake implements Factory, Fake, Mailer, MailQueue
             return;
         }
 
-        if (is_string($queue) || $queue instanceof BackedEnum) {
+        if (\is_string($queue) || $queue instanceof BackedEnum) {
             $view->onQueue($queue);
         }
 
@@ -638,7 +638,7 @@ class MailFake implements Factory, Fake, Mailer, MailQueue
      */
     public function later($delay, $view, $queue = null)
     {
-        if ($view instanceof Mailable && ! is_null($queue)) {
+        if ($view instanceof Mailable && ! \is_null($queue)) {
             $view->onQueue($queue);
         }
 

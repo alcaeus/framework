@@ -263,7 +263,7 @@ class StartSession
      */
     protected function sessionConfigured()
     {
-        return ! is_null($this->manager->getSessionConfig()['driver'] ?? null);
+        return ! \is_null($this->manager->getSessionConfig()['driver'] ?? null);
     }
 
     /**
@@ -275,7 +275,7 @@ class StartSession
     {
         $config = $config ?: $this->manager->getSessionConfig();
 
-        return ! is_null($config['driver'] ?? null);
+        return ! \is_null($config['driver'] ?? null);
     }
 
     /**
@@ -286,6 +286,6 @@ class StartSession
      */
     protected function cache($driver)
     {
-        return call_user_func($this->cacheFactoryResolver)->driver($driver);
+        return \call_user_func($this->cacheFactoryResolver)->driver($driver);
     }
 }

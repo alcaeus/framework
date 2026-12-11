@@ -56,9 +56,9 @@ class FakeProcessResult implements ProcessResultContract
     {
         if (empty($output)) {
             return '';
-        } elseif (is_string($output)) {
+        } elseif (\is_string($output)) {
             return rtrim($output, "\n")."\n";
-        } elseif (is_array($output)) {
+        } elseif (\is_array($output)) {
             return rtrim(
                 (new Collection($output))
                     ->map(fn ($line): string => rtrim($line, "\n")."\n")

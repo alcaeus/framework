@@ -260,7 +260,7 @@ class Worker
             if (! $this->daemonShouldRun($options, $connectionName, $queue)) {
                 [$status, $reason] = $this->pauseWorker($options, $lastRestart, $startTime);
 
-                if (! is_null($status)) {
+                if (! \is_null($status)) {
                     return $this->stop($status, $options, $reason, $connectionName, $queue);
                 }
 
@@ -310,7 +310,7 @@ class Worker
             // this worker and let whatever is "monitoring" it restart the process.
             [$status, $reason] = $this->stopIfNecessary($options, $lastRestart, $startTime, $job);
 
-            if (! is_null($status)) {
+            if (! \is_null($status)) {
                 return $this->stop($status, $options, $reason, $connectionName, $queue);
             }
         }
@@ -391,7 +391,7 @@ class Worker
      */
     protected function timeoutForJob($job, WorkerOptions $options)
     {
-        return $job && ! is_null($job->timeout()) ? $job->timeout() : $options->timeout;
+        return $job && ! \is_null($job->timeout()) ? $job->timeout() : $options->timeout;
     }
 
     /**
@@ -437,8 +437,8 @@ class Worker
             $this->shouldQuit => [static::EXIT_SUCCESS, WorkerStopReason::Interrupted],
             $this->memoryExceeded($options->memory) => [static::$memoryExceededExitCode ?? static::EXIT_MEMORY_LIMIT, WorkerStopReason::MaxMemoryExceeded],
             $this->queueShouldRestart($lastRestart) => [static::EXIT_SUCCESS, WorkerStopReason::ReceivedRestartSignal],
-            $options->stopWhenEmpty && is_null($job) => [static::EXIT_SUCCESS, WorkerStopReason::QueueEmpty],
-            $options->stopWhenEmptyFor && is_null($job) && $this->currentTime() - ($this->lastJobProcessedAt ?? $startTime) >= $options->stopWhenEmptyFor => [static::EXIT_SUCCESS, WorkerStopReason::QueueEmptyFor],
+            $options->stopWhenEmpty && \is_null($job) => [static::EXIT_SUCCESS, WorkerStopReason::QueueEmpty],
+            $options->stopWhenEmptyFor && \is_null($job) && $this->currentTime() - ($this->lastJobProcessedAt ?? $startTime) >= $options->stopWhenEmptyFor => [static::EXIT_SUCCESS, WorkerStopReason::QueueEmptyFor],
             $options->maxTime && $this->currentTime() - $startTime >= $options->maxTime => [static::EXIT_SUCCESS, WorkerStopReason::MaxTimeExceeded],
             $options->maxJobs && $this->jobsProcessed >= $options->maxJobs => [static::EXIT_SUCCESS, WorkerStopReason::MaxJobsExceeded],
             default => null
@@ -485,7 +485,7 @@ class Worker
 
         try {
             if (isset(static::$popCallbacks[$this->name ?? ''])) {
-                if (! is_null($job = (static::$popCallbacks[$this->name ?? ''])($popJobCallback, $queue))) {
+                if (! \is_null($job = (static::$popCallbacks[$this->name ?? ''])($popJobCallback, $queue))) {
                     $this->raiseAfterJobPopEvent($connection->getConnectionName(), $job);
                 }
 
@@ -505,7 +505,7 @@ class Worker
                     continue;
                 }
 
-                if (! is_null($job = $popJobCallback($queue, $index))) {
+                if (! \is_null($job = $popJobCallback($queue, $index))) {
                     $this->raiseAfterJobPopEvent($connection->getConnectionName(), $job);
 
                     return $job;
@@ -574,7 +574,7 @@ class Worker
             return $this->process($connectionName, $job, $options);
         } catch (Throwable $e) {
             if (static::$reportCallback) {
-                call_user_func(static::$reportCallback, $e, $job);
+                \call_user_func(static::$reportCallback, $e, $job);
             } elseif (static::$reportJobExceptions) {
                 $this->exceptions->report($e);
             }
@@ -753,7 +753,7 @@ class Worker
     protected function markJobAsFailedIfAlreadyExceedsMaxExceptions($connectionName, $job)
     {
         if (! $this->cache || ! ($job->payload()['countCrashesAsExceptions'] ?? false) ||
-            is_null($uuid = $job->uuid()) || is_null($job->maxExceptions())) {
+            \is_null($uuid = $job->uuid()) || \is_null($job->maxExceptions())) {
             return;
         }
 
@@ -801,8 +801,8 @@ class Worker
      */
     protected function markJobAsFailedIfWillExceedMaxExceptions($connectionName, $job, Throwable $e)
     {
-        if (! $this->cache || is_null($uuid = $job->uuid()) ||
-            is_null($maxExceptions = $job->maxExceptions())) {
+        if (! $this->cache || \is_null($uuid = $job->uuid()) ||
+            \is_null($maxExceptions = $job->maxExceptions())) {
             return;
         }
 
@@ -866,7 +866,7 @@ class Worker
     {
         $backoff = explode(
             ',',
-            method_exists($job, 'backoff') && ! is_null($job->backoff())
+            method_exists($job, 'backoff') && ! \is_null($job->backoff())
                 ? $job->backoff()
                 : $options->backoff
         );
@@ -1054,7 +1054,7 @@ class Worker
      */
     protected function supportsAsyncSignals()
     {
-        return extension_loaded('pcntl');
+        return \extension_loaded('pcntl');
     }
 
     /**
@@ -1066,7 +1066,7 @@ class Worker
     public function memoryExceeded($memoryLimit)
     {
         $memoryLimit = str_ends_with((string) $memoryLimit, '%')
-            ? ini_parse_quantity(ini_get('memory_limit')) / 1024 / 1024 * ((float) $memoryLimit / 100)
+            ? ini_parse_quantity(\ini_get('memory_limit')) / 1024 / 1024 * ((float) $memoryLimit / 100)
             : (int) $memoryLimit;
 
         return $memoryLimit > 0 && $this->currentMemoryUsage() >= $memoryLimit;
@@ -1110,10 +1110,10 @@ class Worker
         ));
 
         if (static::$killCallback) {
-            call_user_func(static::$killCallback, $status);
+            \call_user_func(static::$killCallback, $status);
         }
 
-        if (extension_loaded('posix')) {
+        if (\extension_loaded('posix')) {
             posix_kill(getmypid(), SIGKILL);
         }
 
@@ -1192,7 +1192,7 @@ class Worker
      */
     public static function popUsing($workerName, $callback)
     {
-        if (is_null($callback)) {
+        if (\is_null($callback)) {
             unset(static::$popCallbacks[$workerName]);
         } else {
             static::$popCallbacks[$workerName] = $callback;

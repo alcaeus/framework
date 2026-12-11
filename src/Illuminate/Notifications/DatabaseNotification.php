@@ -71,7 +71,7 @@ class DatabaseNotification extends Model
      */
     public function markAsRead()
     {
-        if (is_null($this->read_at)) {
+        if (\is_null($this->read_at)) {
             $this->forceFill(['read_at' => $this->freshTimestamp()])->save();
         }
     }
@@ -83,7 +83,7 @@ class DatabaseNotification extends Model
      */
     public function markAsUnread()
     {
-        if (! is_null($this->read_at)) {
+        if (! \is_null($this->read_at)) {
             $this->forceFill(['read_at' => null])->save();
         }
     }

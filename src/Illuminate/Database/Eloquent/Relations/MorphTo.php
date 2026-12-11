@@ -226,7 +226,7 @@ class MorphTo extends BelongsTo
     protected function matchToMorphParents($type, EloquentCollection $results)
     {
         foreach ($results as $result) {
-            $ownerKey = $this->getDictionaryKey(! is_null($this->ownerKey) ? $result->{$this->ownerKey} : $result->getKey());
+            $ownerKey = $this->getDictionaryKey(! \is_null($this->ownerKey) ? $result->{$this->ownerKey} : $result->getKey());
 
             if ($ownerKey !== null && isset($this->dictionary[$type][$ownerKey])) {
                 foreach ($this->dictionary[$type][$ownerKey] as $model) {
@@ -281,7 +281,7 @@ class MorphTo extends BelongsTo
     #[\Override]
     public function touch()
     {
-        if (! is_null($this->getParentKey())) {
+        if (! \is_null($this->getParentKey())) {
             parent::touch();
         }
     }
@@ -441,7 +441,7 @@ class MorphTo extends BelongsTo
     #[\Override]
     public function getQualifiedOwnerKeyName()
     {
-        if (is_null($this->ownerKey)) {
+        if (\is_null($this->ownerKey)) {
             return '';
         }
 
@@ -460,7 +460,7 @@ class MorphTo extends BelongsTo
         try {
             $result = parent::__call($method, $parameters);
 
-            if (in_array($method, ['select', 'selectRaw', 'selectSub', 'addSelect', 'withoutGlobalScopes'])) {
+            if (\in_array($method, ['select', 'selectRaw', 'selectSub', 'addSelect', 'withoutGlobalScopes'])) {
                 $this->macroBuffer[] = ['method' => $method, 'parameters' => $parameters];
             }
 

@@ -15,7 +15,7 @@ class ArrayFilesystem implements Filesystem
 
     public function exists($path)
     {
-        return array_key_exists($path, $this->files) || $this->files($path) !== [];
+        return \array_key_exists($path, $this->files) || $this->files($path) !== [];
     }
 
     public function get($path)
@@ -75,7 +75,7 @@ class ArrayFilesystem implements Filesystem
         $deleted = false;
 
         foreach ((array) $paths as $path) {
-            if (array_key_exists($path, $this->files)) {
+            if (\array_key_exists($path, $this->files)) {
                 unset($this->files[$path]);
 
                 $deleted = true;
@@ -97,7 +97,7 @@ class ArrayFilesystem implements Filesystem
 
     public function size($path)
     {
-        return strlen($this->files[$path] ?? '');
+        return \strlen($this->files[$path] ?? '');
     }
 
     public function lastModified($path)

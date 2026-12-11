@@ -407,16 +407,16 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
         $conventionalInitMethods = array_map(static fn ($trait): string => 'initialize'.class_basename($trait), $uses);
 
         foreach ((new ReflectionClass($class))->getMethods() as $method) {
-            if (! in_array($method->getName(), $booted) &&
+            if (! \in_array($method->getName(), $booted) &&
                 $method->isStatic() &&
-                (in_array($method->getName(), $conventionalBootMethods) ||
+                (\in_array($method->getName(), $conventionalBootMethods) ||
                 $method->getAttributes(Boot::class) !== [])) {
                 $method->invoke(null);
 
                 $booted[] = $method->getName();
             }
 
-            if (in_array($method->getName(), $conventionalInitMethods) ||
+            if (\in_array($method->getName(), $conventionalInitMethods) ||
                 $method->getAttributes(Initialize::class) !== []) {
                 static::$traitInitializers[$class][] = $method->getName();
             }
@@ -472,7 +472,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
             $this->incrementing = false;
         } elseif ($table && $table->incrementing !== null) {
             $this->incrementing = $table->incrementing;
-        } elseif ($table && $table->key === false && is_null($this->primaryKey)) {
+        } elseif ($table && $table->key === false && \is_null($this->primaryKey)) {
             $this->incrementing = false;
         }
 
@@ -718,31 +718,31 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
             if ($this->isFillable($key)) {
                 $this->setAttribute($key, $value);
             } elseif ($totallyGuarded || static::preventsSilentlyDiscardingAttributes()) {
-                $exception = new MassAssignmentException(sprintf(
+                $exception = new MassAssignmentException(\sprintf(
                     'Add [%s] to fillable property to allow mass assignment on [%s].',
                     $key, $this::class
                 ));
 
                 if (isset(static::$discardedAttributeViolationCallback)) {
-                    call_user_func(static::$discardedAttributeViolationCallback, $this, [$key], $exception);
+                    \call_user_func(static::$discardedAttributeViolationCallback, $this, [$key], $exception);
                 } else {
                     throw $exception;
                 }
             }
         }
 
-        if (count($attributes) !== count($fillable) &&
+        if (\count($attributes) !== \count($fillable) &&
             static::preventsSilentlyDiscardingAttributes()) {
             $keys = array_diff(array_keys($attributes), array_keys($fillable));
 
-            $exception = new MassAssignmentException(sprintf(
+            $exception = new MassAssignmentException(\sprintf(
                 'Add fillable property [%s] to allow mass assignment on [%s].',
                 implode(', ', $keys),
                 $this::class
             ));
 
             if (isset(static::$discardedAttributeViolationCallback)) {
-                call_user_func(static::$discardedAttributeViolationCallback, $this, $keys, $exception);
+                \call_user_func(static::$discardedAttributeViolationCallback, $this, $keys, $exception);
             } else {
                 throw $exception;
             }
@@ -872,7 +872,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
     public static function all($columns = ['*'])
     {
         return static::query()->get(
-            is_array($columns) ? $columns : func_get_args()
+            \is_array($columns) ? $columns : \func_get_args()
         );
     }
 
@@ -885,7 +885,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
     public static function with($relations)
     {
         return static::query()->with(
-            is_string($relations) ? func_get_args() : $relations
+            \is_string($relations) ? \func_get_args() : $relations
         );
     }
 
@@ -898,7 +898,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
     public function load($relations)
     {
         $query = $this->newQueryWithoutRelationships()->with(
-            is_string($relations) ? func_get_args() : $relations
+            \is_string($relations) ? \func_get_args() : $relations
         );
 
         $query->eagerLoadRelations([$this]);
@@ -934,7 +934,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
      */
     public function loadMissing($relations)
     {
-        $relations = is_string($relations) ? func_get_args() : $relations;
+        $relations = \is_string($relations) ? \func_get_args() : $relations;
 
         $this->newCollection([$this])->loadMissing($relations);
 
@@ -964,7 +964,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
      */
     public function loadCount($relations)
     {
-        $relations = is_string($relations) ? func_get_args() : $relations;
+        $relations = \is_string($relations) ? \func_get_args() : $relations;
 
         return $this->loadAggregate($relations, '*', 'count');
     }
@@ -1546,7 +1546,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
         // models are updated, giving them a chance to do any special processing.
         $dirty = $this->getDirtyForUpdate();
 
-        if (count($dirty) > 0) {
+        if (\count($dirty) > 0) {
             $this->setKeysForSaveQuery($query)->update($dirty);
 
             $this->refreshSavedAttributes();
@@ -1761,7 +1761,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
             $ids = $ids->all();
         }
 
-        $ids = is_array($ids) ? $ids : func_get_args();
+        $ids = \is_array($ids) ? $ids : \func_get_args();
 
         if ($ids === []) {
             return 0;
@@ -1794,7 +1794,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
     {
         $this->mergeAttributesFromCachedCasts();
 
-        if (is_null($this->getKeyName())) {
+        if (\is_null($this->getKeyName())) {
             throw new LogicException('No primary key defined on model.');
         }
 
@@ -2140,7 +2140,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
 
         return $this->setKeysForSelectQuery($this->newQueryWithoutScopes())
             ->useWritePdo()
-            ->with(is_string($with) ? func_get_args() : $with)
+            ->with(\is_string($with) ? \func_get_args() : $with)
             ->first();
     }
 
@@ -2191,7 +2191,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
 
         $this->load((new BaseCollection($this->relations))->reject(
             fn ($relation): bool => $relation instanceof Pivot
-                || (is_object($relation) && isset(class_uses_recursive($relation)[AsPivot::class]))
+                || (\is_object($relation) && isset(class_uses_recursive($relation)[AsPivot::class]))
         )->keys()->all());
 
         $this->syncOriginal();
@@ -2246,7 +2246,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
      */
     public function is($model)
     {
-        return ! is_null($model) &&
+        return ! \is_null($model) &&
             $this->getKey() === $model->getKey() &&
             $this->getTable() === $model->getTable() &&
             $this->getConnectionName() === $model->getConnectionName();
@@ -2753,7 +2753,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
 
         $cacheKey = $class.'@'.$attributeClass.'@'.$property;
 
-        if (array_key_exists($cacheKey, static::$classAttributes)) {
+        if (\array_key_exists($cacheKey, static::$classAttributes)) {
             return static::$classAttributes[$cacheKey];
         }
 
@@ -2763,7 +2763,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
             do {
                 $attributes = $reflection->getAttributes($attributeClass);
 
-                if (count($attributes) > 0) {
+                if (\count($attributes) > 0) {
                     $instance = $attributes[0]->newInstance();
 
                     return static::$classAttributes[$cacheKey] = $property ? $instance->{$property} : $instance;
@@ -2772,7 +2772,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
                 foreach ($reflection->getTraits() as $trait) {
                     $attributes = $trait->getAttributes($attributeClass);
 
-                    if (count($attributes) > 0) {
+                    if (\count($attributes) > 0) {
                         $instance = $attributes[0]->newInstance();
 
                         return static::$classAttributes[$cacheKey] = $property ? $instance->{$property} : $instance;
@@ -2821,7 +2821,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
         static::$modelsShouldPreventAccessingMissingAttributes = false;
 
         try {
-            return ! is_null($this->getAttribute($offset));
+            return ! \is_null($this->getAttribute($offset));
         } finally {
             static::$modelsShouldPreventAccessingMissingAttributes = $shouldPrevent;
         }
@@ -2894,7 +2894,7 @@ abstract class Model implements Arrayable, ArrayAccess, CanBeEscapedWhenCastToSt
      */
     public function __call($method, $parameters)
     {
-        if (in_array($method, ['increment', 'decrement', 'incrementQuietly', 'decrementQuietly', 'incrementEach', 'decrementEach', 'incrementEachQuietly', 'decrementEachQuietly'])) {
+        if (\in_array($method, ['increment', 'decrement', 'incrementQuietly', 'decrementQuietly', 'incrementEach', 'decrementEach', 'incrementEachQuietly', 'decrementEachQuietly'])) {
             return $this->$method(...$parameters);
         }
 

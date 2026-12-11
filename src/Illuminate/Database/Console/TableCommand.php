@@ -89,7 +89,7 @@ class TableCommand extends DatabaseInspectionCommand
                 'schema' => $table['schema'],
                 'name' => $table['name'],
                 'schema_qualified_name' => $table['schema_qualified_name'],
-                'columns' => count($columns),
+                'columns' => \count($columns),
                 'size' => $table['size'],
                 'comment' => $table['comment'],
                 'collation' => $table['collation'],
@@ -161,7 +161,7 @@ class TableCommand extends DatabaseInspectionCommand
     {
         return (new Collection([
             $index['type'],
-            count($index['columns']) > 1 ? 'compound' : null,
+            \count($index['columns']) > 1 ? 'compound' : null,
             $index['unique'] && ! $index['primary'] ? 'unique' : null,
             $index['primary'] ? 'primary' : null,
         ]))->filter();
@@ -221,7 +221,7 @@ class TableCommand extends DatabaseInspectionCommand
         $this->components->twoColumnDetail('<fg=green;options=bold>'.$table['schema_qualified_name'].'</>', $table['comment'] ? '<fg=gray>'.$table['comment'].'</>' : null);
         $this->components->twoColumnDetail('Columns', $table['columns']);
 
-        if (! is_null($table['size'])) {
+        if (! \is_null($table['size'])) {
             $this->components->twoColumnDetail('Size', Number::fileSize($table['size'], 2));
         }
 
@@ -241,7 +241,7 @@ class TableCommand extends DatabaseInspectionCommand
             $columns->each(function ($column): void {
                 $this->components->twoColumnDetail(
                     $column['column'].' <fg=gray>'.$column['attributes']->implode(', ').'</>',
-                    (! is_null($column['default']) ? '<fg=gray>'.$column['default'].'</> ' : '').$column['type']
+                    (! \is_null($column['default']) ? '<fg=gray>'.$column['default'].'</> ' : '').$column['type']
                 );
             });
 

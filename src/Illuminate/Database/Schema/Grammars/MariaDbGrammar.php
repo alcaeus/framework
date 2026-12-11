@@ -22,7 +22,7 @@ class MariaDbGrammar extends MySqlGrammar
             .'where k.constraint_schema = %1$s and k.table_name = %2$s '
             ."and k.check_clause = concat('json_valid(`', replace(c.column_name, '`', '``'), '`)'))";
 
-        return sprintf(
+        return \sprintf(
             "select c.column_name as `name`, if({$isJson}, 'json', c.data_type) as `type_name`, "
             ."if({$isJson}, 'json', c.column_type) as `type`, "
             .'c.collation_name as `collation`, c.is_nullable as `nullable`, '
@@ -68,11 +68,11 @@ class MariaDbGrammar extends MySqlGrammar
     {
         $subtype = $column->subtype ? strtolower($column->subtype) : null;
 
-        if (! in_array($subtype, ['point', 'linestring', 'polygon', 'geometrycollection', 'multipoint', 'multilinestring', 'multipolygon'])) {
+        if (! \in_array($subtype, ['point', 'linestring', 'polygon', 'geometrycollection', 'multipoint', 'multilinestring', 'multipolygon'])) {
             $subtype = null;
         }
 
-        return sprintf('%s%s',
+        return \sprintf('%s%s',
             $subtype ?? 'geometry',
             $column->srid ? ' ref_system_id='.$column->srid : ''
         );
@@ -85,7 +85,7 @@ class MariaDbGrammar extends MySqlGrammar
      */
     public function compileVectorIndex(Blueprint $blueprint, Fluent $command)
     {
-        return sprintf(
+        return \sprintf(
             'alter table %s add %s %s(%s) %s%s',
             $this->wrapTable($blueprint),
             'vector index',

@@ -78,11 +78,11 @@ class Request implements ArrayAccess
             return false;
         }
 
-        if (is_null($value)) {
+        if (\is_null($value)) {
             return true;
         }
 
-        $value = is_array($value) ? $value : [$value];
+        $value = \is_array($value) ? $value : [$value];
 
         return empty(array_diff($value, $this->request->getHeader($key)));
     }
@@ -95,7 +95,7 @@ class Request implements ArrayAccess
      */
     public function hasHeaders($headers)
     {
-        if (is_string($headers)) {
+        if (\is_string($headers)) {
             $headers = [$headers => null];
         }
 

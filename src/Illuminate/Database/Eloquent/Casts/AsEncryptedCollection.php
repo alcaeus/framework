@@ -46,18 +46,18 @@ class AsEncryptedCollection implements Castable
                     return $instance;
                 }
 
-                if (is_string($this->arguments[1])) {
+                if (\is_string($this->arguments[1])) {
                     $this->arguments[1] = Str::parseCallback($this->arguments[1]);
                 }
 
-                return is_callable($this->arguments[1])
+                return \is_callable($this->arguments[1])
                     ? $instance->map($this->arguments[1])
                     : $instance->mapInto($this->arguments[1][0]);
             }
 
             public function set($model, $key, $value, $attributes)
             {
-                if (! is_null($value)) {
+                if (! \is_null($value)) {
                     if (($json = Json::encode($value)) === false) {
                         throw JsonEncodingException::forAttribute($model, $key, json_last_error_msg());
                     }
@@ -90,7 +90,7 @@ class AsEncryptedCollection implements Castable
      */
     public static function using($class, $map = null)
     {
-        if (is_array($map) && is_callable($map)) {
+        if (\is_array($map) && \is_callable($map)) {
             $map = $map[0].'@'.$map[1];
         }
 

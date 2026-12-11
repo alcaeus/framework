@@ -221,10 +221,10 @@ class Filesystem
 
         $path = realpath($path) ?: $path;
 
-        $tempPath = tempnam(dirname($path), basename($path));
+        $tempPath = tempnam(\dirname($path), basename($path));
 
         // Fix permissions of tempPath because `tempnam()` creates it with permissions set to 0600...
-        if (! is_null($mode)) {
+        if (! \is_null($mode)) {
             @chmod($tempPath, $mode);
         } else {
             @chmod($tempPath, 0777 - umask());
@@ -290,7 +290,7 @@ class Filesystem
             return chmod($path, $mode);
         }
 
-        return substr(sprintf('%o', fileperms($path)), -4);
+        return substr(\sprintf('%o', fileperms($path)), -4);
     }
 
     /**
@@ -301,7 +301,7 @@ class Filesystem
      */
     public function delete($paths)
     {
-        $paths = is_array($paths) ? $paths : func_get_args();
+        $paths = \is_array($paths) ? $paths : \func_get_args();
 
         $success = true;
 
@@ -354,7 +354,7 @@ class Filesystem
     public function link($target, $link)
     {
         if (! windows_os()) {
-            if (function_exists('symlink')) {
+            if (\function_exists('symlink')) {
                 return symlink($target, $link);
             } else {
                 return exec('ln -s '.escapeshellarg($target).' '.escapeshellarg($link)) !== false;
@@ -383,7 +383,7 @@ class Filesystem
             );
         }
 
-        $relativeTarget = (new SymfonyFilesystem)->makePathRelative($target, dirname($link));
+        $relativeTarget = (new SymfonyFilesystem)->makePathRelative($target, \dirname($link));
 
         $this->link($this->isFile($target) ? rtrim($relativeTarget, '/') : $relativeTarget, $link);
     }

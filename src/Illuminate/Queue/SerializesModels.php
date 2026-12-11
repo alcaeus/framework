@@ -25,7 +25,7 @@ trait SerializesModels
         [$class, $properties, $classLevelWithoutRelations] = [
             $this::class,
             $reflectionClass->getProperties(),
-            ! is_null(Reflector::getClassAttribute($this, WithoutRelations::class, ascend: true)),
+            ! \is_null(Reflector::getClassAttribute($this, WithoutRelations::class, ascend: true)),
         ];
 
         foreach ($properties as $property) {
@@ -89,7 +89,7 @@ trait SerializesModels
                 $name = "\0*\0{$name}";
             }
 
-            if (! array_key_exists($name, $values)) {
+            if (! \array_key_exists($name, $values)) {
                 continue;
             }
 

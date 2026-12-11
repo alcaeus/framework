@@ -105,7 +105,7 @@ trait CanConfigureMigrationCommands
         do {
             $seeder = $class->getAttributes(Seeder::class);
 
-            if (count($seeder) > 0) {
+            if (\count($seeder) > 0) {
                 return $seeder[0]->newInstance()->class;
             }
         } while ($class = $class->getParentClass());

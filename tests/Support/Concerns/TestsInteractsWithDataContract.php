@@ -15,7 +15,7 @@ use InvalidArgumentException;
 use Ramsey\Uuid\UuidInterface;
 use Symfony\Component\Uid\Ulid;
 
-include_once dirname(__DIR__).'/Fixtures/Enums.php';
+include_once \dirname(__DIR__).'/Fixtures/Enums.php';
 
 trait TestsInteractsWithDataContract
 {

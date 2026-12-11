@@ -96,7 +96,7 @@ class View implements ArrayAccess, Htmlable, Stringable, ViewContract
      */
     public function fragments(?array $fragments = null)
     {
-        return is_null($fragments)
+        return \is_null($fragments)
             ? $this->allFragments()
             : (new Collection($fragments))->map(fn ($f) => $this->fragment($f))->implode('');
     }
@@ -244,7 +244,7 @@ class View implements ArrayAccess, Htmlable, Stringable, ViewContract
      */
     public function with($key, $value = null)
     {
-        if (is_array($key)) {
+        if (\is_array($key)) {
             $this->data = array_merge($this->data, $key);
         } else {
             $this->data[$key] = $value;
@@ -370,7 +370,7 @@ class View implements ArrayAccess, Htmlable, Stringable, ViewContract
      */
     public function offsetExists($offset): bool
     {
-        return array_key_exists($offset, $this->data);
+        return \array_key_exists($offset, $this->data);
     }
 
     /**
@@ -465,7 +465,7 @@ class View implements ArrayAccess, Htmlable, Stringable, ViewContract
         }
 
         if (! str_starts_with($method, 'with')) {
-            throw new BadMethodCallException(sprintf(
+            throw new BadMethodCallException(\sprintf(
                 'Method %s::%s does not exist.', static::class, $method
             ));
         }

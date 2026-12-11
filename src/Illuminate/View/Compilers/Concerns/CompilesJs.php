@@ -13,7 +13,7 @@ trait CompilesJs
      */
     protected function compileJs(string $expression)
     {
-        return sprintf(
+        return \sprintf(
             "<?php echo \%s::from(%s)->toHtml() ?>",
             Js::class, $this->stripParentheses($expression)
         );

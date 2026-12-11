@@ -60,7 +60,7 @@ class RateLimited
      */
     public function handle($job, $next)
     {
-        if (is_null($limiter = $this->limiter->limiter($this->limiterName))) {
+        if (\is_null($limiter = $this->limiter->limiter($this->limiterName))) {
             return $next($job);
         }
 

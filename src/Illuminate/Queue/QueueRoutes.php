@@ -36,8 +36,8 @@ class QueueRoutes
     {
         $route = $this->getRoute($queueable);
 
-        if (! is_null($route)) {
-            return is_string($route) ? null : $route[0];
+        if (! \is_null($route)) {
+            return \is_string($route) ? null : $route[0];
         }
 
         if (empty($this->forwards)) {
@@ -57,7 +57,7 @@ class QueueRoutes
      */
     protected function forwardedConnection($queue)
     {
-        if (is_null($queue)) {
+        if (\is_null($queue)) {
             return null;
         }
 
@@ -74,11 +74,11 @@ class QueueRoutes
     {
         $route = $this->getRoute($queueable);
 
-        if (is_null($route)) {
+        if (\is_null($route)) {
             return;
         }
 
-        return is_string($route)
+        return \is_string($route)
             ? $route
             : $route[1];
     }
@@ -98,7 +98,7 @@ class QueueRoutes
 
         [$forwardConnection, $forwardQueue] = $this->forwards[$queue];
 
-        return is_null($forwardConnection) || $forwardConnection === $connection
+        return \is_null($forwardConnection) || $forwardConnection === $connection
             ? $forwardQueue ?? $queue
             : $queue;
     }
@@ -141,10 +141,10 @@ class QueueRoutes
      */
     public function set(array|string $class, $queue = null, $connection = null)
     {
-        $routes = is_array($class) ? $class : [$class => [$connection, $queue]];
+        $routes = \is_array($class) ? $class : [$class => [$connection, $queue]];
 
         foreach ($routes as $from => $to) {
-            $this->routes[$from] = is_array($to)
+            $this->routes[$from] = \is_array($to)
                 ? array_map(enum_value(...), $to)
                 : enum_value($to);
         }
@@ -160,7 +160,7 @@ class QueueRoutes
      */
     public function forward(UnitEnum|array|string $queue, $to = null, $connection = null)
     {
-        $forwards = is_array($queue) ? $queue : [enum_value($queue) => $to];
+        $forwards = \is_array($queue) ? $queue : [enum_value($queue) => $to];
 
         foreach ($forwards as $from => $destination) {
             $this->forwards[enum_value($from)] = [enum_value($connection), enum_value($destination)];

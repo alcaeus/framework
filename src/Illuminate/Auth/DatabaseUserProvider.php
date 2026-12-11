@@ -106,7 +106,7 @@ class DatabaseUserProvider implements UserProvider
         $query = $this->connection->table($this->table);
 
         foreach ($credentials as $key => $value) {
-            if (is_array($value) || $value instanceof Arrayable) {
+            if (\is_array($value) || $value instanceof Arrayable) {
                 $query->whereIn($key, $value);
             } elseif ($value instanceof Closure) {
                 $value($query);
@@ -131,7 +131,7 @@ class DatabaseUserProvider implements UserProvider
      */
     protected function getGenericUser($user)
     {
-        if (! is_null($user)) {
+        if (! \is_null($user)) {
             return new GenericUser((array) $user);
         }
     }
@@ -143,11 +143,11 @@ class DatabaseUserProvider implements UserProvider
      */
     public function validateCredentials(UserContract $user, #[\SensitiveParameter] array $credentials)
     {
-        if (is_null($plain = $credentials['password'])) {
+        if (\is_null($plain = $credentials['password'])) {
             return false;
         }
 
-        if (is_null($hashed = $user->getAuthPassword())) {
+        if (\is_null($hashed = $user->getAuthPassword())) {
             return false;
         }
 

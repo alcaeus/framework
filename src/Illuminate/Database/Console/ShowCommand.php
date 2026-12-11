@@ -172,7 +172,7 @@ class ShowCommand extends DatabaseInspectionCommand
         $this->newLine();
 
         if ($tables->isNotEmpty()) {
-            $hasSchema = ! is_null($tables->first()['schema']);
+            $hasSchema = ! \is_null($tables->first()['schema']);
 
             $this->components->twoColumnDetail(
                 ($hasSchema ? '<fg=green;options=bold>Schema</> <fg=gray;options=bold>/</> ' : '').'<fg=green;options=bold>Table</>',
@@ -180,7 +180,7 @@ class ShowCommand extends DatabaseInspectionCommand
             );
 
             $tables->each(function ($table): void {
-                $tableSize = is_null($table['size']) ? null : Number::fileSize($table['size'], 2);
+                $tableSize = \is_null($table['size']) ? null : Number::fileSize($table['size'], 2);
 
                 $this->components->twoColumnDetail(
                     ($table['schema'] ? $table['schema'].' <fg=gray;options=bold>/</> ' : '').$table['table'].($this->output->isVerbose() ? ' <fg=gray>'.$table['engine'].'</>' : null),
@@ -200,7 +200,7 @@ class ShowCommand extends DatabaseInspectionCommand
         }
 
         if ($views && $views->isNotEmpty()) {
-            $hasSchema = ! is_null($views->first()['schema']);
+            $hasSchema = ! \is_null($views->first()['schema']);
 
             $this->components->twoColumnDetail(
                 ($hasSchema ? '<fg=green;options=bold>Schema</> <fg=gray;options=bold>/</> ' : '').'<fg=green;options=bold>View</>',
@@ -216,7 +216,7 @@ class ShowCommand extends DatabaseInspectionCommand
         }
 
         if ($types && $types->isNotEmpty()) {
-            $hasSchema = ! is_null($types->first()['schema']);
+            $hasSchema = ! \is_null($types->first()['schema']);
 
             $this->components->twoColumnDetail(
                 ($hasSchema ? '<fg=green;options=bold>Schema</> <fg=gray;options=bold>/</> ' : '').'<fg=green;options=bold>Type</>',

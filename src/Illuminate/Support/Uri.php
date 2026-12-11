@@ -73,7 +73,7 @@ class Uri implements Htmlable, JsonSerializable, Responsable, Stringable
      */
     public static function to(string $path): static
     {
-        return new static(call_user_func(static::$urlGeneratorResolver)->to($path));
+        return new static(\call_user_func(static::$urlGeneratorResolver)->to($path));
     }
 
     /**
@@ -87,7 +87,7 @@ class Uri implements Htmlable, JsonSerializable, Responsable, Stringable
      */
     public static function route($name, $parameters = [], $absolute = true): static
     {
-        return new static(call_user_func(static::$urlGeneratorResolver)->route($name, $parameters, $absolute));
+        return new static(\call_user_func(static::$urlGeneratorResolver)->route($name, $parameters, $absolute));
     }
 
     /**
@@ -102,7 +102,7 @@ class Uri implements Htmlable, JsonSerializable, Responsable, Stringable
      */
     public static function signedRoute($name, $parameters = [], $expiration = null, $absolute = true): static
     {
-        return new static(call_user_func(static::$urlGeneratorResolver)->signedRoute($name, $parameters, $expiration, $absolute));
+        return new static(\call_user_func(static::$urlGeneratorResolver)->signedRoute($name, $parameters, $expiration, $absolute));
     }
 
     /**
@@ -129,7 +129,7 @@ class Uri implements Htmlable, JsonSerializable, Responsable, Stringable
      */
     public static function action($action, $parameters = [], $absolute = true): static
     {
-        return new static(call_user_func(static::$urlGeneratorResolver)->action($action, $parameters, $absolute));
+        return new static(\call_user_func(static::$urlGeneratorResolver)->action($action, $parameters, $absolute));
     }
 
     /**
@@ -332,9 +332,9 @@ class Uri implements Htmlable, JsonSerializable, Responsable, Stringable
         $values = Arr::wrap($value);
 
         return $this->withQuery([$key => match (true) {
-            is_array($currentValue) && array_is_list($currentValue) => array_values(array_unique([...$currentValue, ...$values])),
-            is_array($currentValue) => [...$currentValue, ...$values],
-            ! is_null($currentValue) => [$currentValue, ...$values],
+            \is_array($currentValue) && array_is_list($currentValue) => array_values(array_unique([...$currentValue, ...$values])),
+            \is_array($currentValue) => [...$currentValue, ...$values],
+            ! \is_null($currentValue) => [$currentValue, ...$values],
             default => $values,
         }]);
     }

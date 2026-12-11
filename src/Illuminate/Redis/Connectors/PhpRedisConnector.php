@@ -77,7 +77,7 @@ class PhpRedisConnector implements Connector
         return tap(new Redis, function ($client) use ($config): void {
             if ($client instanceof RedisFacade) {
                 throw new LogicException(
-                    extension_loaded('redis')
+                    \extension_loaded('redis')
                         ? 'Please remove or rename the Redis facade alias in your "app" configuration file in order to avoid collision with the PHP Redis extension.'
                         : 'Please make sure the PHP Redis extension is installed and enabled.'
                 );
@@ -85,24 +85,24 @@ class PhpRedisConnector implements Connector
 
             $this->establishConnection($client, $config);
 
-            if (array_key_exists('max_retries', $config)) {
+            if (\array_key_exists('max_retries', $config)) {
                 $client->setOption(Redis::OPT_MAX_RETRIES, $config['max_retries']);
             }
 
-            if (array_key_exists('backoff_algorithm', $config)) {
+            if (\array_key_exists('backoff_algorithm', $config)) {
                 $client->setOption(Redis::OPT_BACKOFF_ALGORITHM, $this->parseBackoffAlgorithm($config['backoff_algorithm']));
             }
 
-            if (array_key_exists('backoff_base', $config)) {
+            if (\array_key_exists('backoff_base', $config)) {
                 $client->setOption(Redis::OPT_BACKOFF_BASE, $config['backoff_base']);
             }
 
-            if (array_key_exists('backoff_cap', $config)) {
+            if (\array_key_exists('backoff_cap', $config)) {
                 $client->setOption(Redis::OPT_BACKOFF_CAP, $config['backoff_cap']);
             }
 
             if (! empty($config['password'])) {
-                if (isset($config['username']) && $config['username'] !== '' && is_string($config['password'])) {
+                if (isset($config['username']) && $config['username'] !== '' && \is_string($config['password'])) {
                     $client->auth([$config['username'], $config['password']]);
                 } else {
                     $client->auth($config['password']);
@@ -129,15 +129,15 @@ class PhpRedisConnector implements Connector
                 $client->client('SETNAME', $config['name']);
             }
 
-            if (array_key_exists('serializer', $config)) {
+            if (\array_key_exists('serializer', $config)) {
                 $client->setOption(Redis::OPT_SERIALIZER, $config['serializer']);
             }
 
-            if (array_key_exists('compression', $config)) {
+            if (\array_key_exists('compression', $config)) {
                 $client->setOption(Redis::OPT_COMPRESSION, $config['compression']);
             }
 
-            if (array_key_exists('compression_level', $config)) {
+            if (\array_key_exists('compression_level', $config)) {
                 $client->setOption(Redis::OPT_COMPRESSION_LEVEL, $config['compression_level']);
             }
 
@@ -145,8 +145,8 @@ class PhpRedisConnector implements Connector
                 $client->setOption(Redis::OPT_TCP_KEEPALIVE, $config['tcp_keepalive']);
             }
 
-            if (defined('Redis::OPT_PACK_IGNORE_NUMBERS') &&
-                array_key_exists('pack_ignore_numbers', $config)) {
+            if (\defined('Redis::OPT_PACK_IGNORE_NUMBERS') &&
+                \array_key_exists('pack_ignore_numbers', $config)) {
                 $client->setOption(Redis::OPT_PACK_IGNORE_NUMBERS, $config['pack_ignore_numbers']);
             }
         });
@@ -174,7 +174,7 @@ class PhpRedisConnector implements Connector
             $parameters[] = Arr::get($config, 'read_timeout', 0.0);
         }
 
-        if (version_compare(phpversion('redis'), '5.3.0', '>=') && ! is_null($context = Arr::get($config, 'context'))) {
+        if (version_compare(phpversion('redis'), '5.3.0', '>=') && ! \is_null($context = Arr::get($config, 'context'))) {
             $parameters[] = $this->normalizeContext($context);
         }
 
@@ -199,7 +199,7 @@ class PhpRedisConnector implements Connector
         if (version_compare(phpversion('redis'), '5.3.2', '>=')) {
             $parameters[] = $this->formatClusterPassword($options);
 
-            if (! is_null($context = Arr::get($options, 'context'))) {
+            if (! \is_null($context = Arr::get($options, 'context'))) {
                 $parameters[] = $this->normalizeClusterContext($context);
             }
         } elseif (version_compare(phpversion('redis'), '4.3.0', '>=')) {
@@ -219,15 +219,15 @@ class PhpRedisConnector implements Connector
                 $client->setOption(RedisCluster::OPT_SLAVE_FAILOVER, $options['failover']);
             }
 
-            if (array_key_exists('serializer', $options)) {
+            if (\array_key_exists('serializer', $options)) {
                 $client->setOption(Redis::OPT_SERIALIZER, $options['serializer']);
             }
 
-            if (array_key_exists('compression', $options)) {
+            if (\array_key_exists('compression', $options)) {
                 $client->setOption(Redis::OPT_COMPRESSION, $options['compression']);
             }
 
-            if (array_key_exists('compression_level', $options)) {
+            if (\array_key_exists('compression_level', $options)) {
                 $client->setOption(Redis::OPT_COMPRESSION_LEVEL, $options['compression_level']);
             }
 
@@ -235,19 +235,19 @@ class PhpRedisConnector implements Connector
                 $client->setOption(Redis::OPT_TCP_KEEPALIVE, $options['tcp_keepalive']);
             }
 
-            if (array_key_exists('max_retries', $options)) {
+            if (\array_key_exists('max_retries', $options)) {
                 $client->setOption(Redis::OPT_MAX_RETRIES, $options['max_retries']);
             }
 
-            if (array_key_exists('backoff_algorithm', $options)) {
+            if (\array_key_exists('backoff_algorithm', $options)) {
                 $client->setOption(Redis::OPT_BACKOFF_ALGORITHM, $this->parseBackoffAlgorithm($options['backoff_algorithm']));
             }
 
-            if (array_key_exists('backoff_base', $options)) {
+            if (\array_key_exists('backoff_base', $options)) {
                 $client->setOption(Redis::OPT_BACKOFF_BASE, $options['backoff_base']);
             }
 
-            if (array_key_exists('backoff_cap', $options)) {
+            if (\array_key_exists('backoff_cap', $options)) {
                 $client->setOption(Redis::OPT_BACKOFF_CAP, $options['backoff_cap']);
             }
         });
@@ -262,14 +262,14 @@ class PhpRedisConnector implements Connector
     {
         $host = $options['host'] ?? null;
 
-        if (! is_string($host) || $host === '') {
+        if (! \is_string($host) || $host === '') {
             throw new InvalidArgumentException('Redis host must be a non-empty string.');
         }
 
         $hostScheme = parse_url($host, PHP_URL_SCHEME);
 
         if (isset($options['scheme'])) {
-            if (is_string($hostScheme)) {
+            if (\is_string($hostScheme)) {
                 if (strcasecmp($hostScheme, $options['scheme']) !== 0) {
                     throw new InvalidArgumentException('The scheme configured in the Redis host option must match the scheme option.');
                 }
@@ -296,7 +296,7 @@ class PhpRedisConnector implements Connector
             return $context;
         }
 
-        if (isset($context['ssl']) && is_array($context['ssl'])) {
+        if (isset($context['ssl']) && \is_array($context['ssl'])) {
             return ['stream' => $context['ssl']];
         }
 
@@ -312,11 +312,11 @@ class PhpRedisConnector implements Connector
      */
     protected function normalizeClusterContext(array $context)
     {
-        if (isset($context['ssl']) && is_array($context['ssl'])) {
+        if (isset($context['ssl']) && \is_array($context['ssl'])) {
             return $context['ssl'];
         }
 
-        if (isset($context['stream']) && is_array($context['stream'])) {
+        if (isset($context['stream']) && \is_array($context['stream'])) {
             return $context['stream'];
         }
 
@@ -332,7 +332,7 @@ class PhpRedisConnector implements Connector
     {
         $password = $options['password'] ?? null;
 
-        if (isset($options['username']) && $options['username'] !== '' && is_string($password)) {
+        if (isset($options['username']) && $options['username'] !== '' && \is_string($password)) {
             return [$options['username'], $password];
         }
 
@@ -348,7 +348,7 @@ class PhpRedisConnector implements Connector
      */
     protected function parseBackoffAlgorithm(mixed $algorithm)
     {
-        if (is_int($algorithm)) {
+        if (\is_int($algorithm)) {
             return $algorithm;
         }
 

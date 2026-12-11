@@ -306,7 +306,7 @@ class Str
      */
     public static function contains($haystack, $needles, $ignoreCase = false)
     {
-        if (is_null($haystack)) {
+        if (\is_null($haystack)) {
             return false;
         }
 
@@ -398,7 +398,7 @@ class Str
      */
     public static function deduplicate(string $string, array|string $characters = ' ')
     {
-        if (is_string($characters)) {
+        if (\is_string($characters)) {
             return preg_replace('/'.preg_quote($characters, '/').'+/u', $characters, $string);
         }
 
@@ -418,7 +418,7 @@ class Str
      */
     public static function endsWith($haystack, $needles)
     {
-        if (is_null($haystack)) {
+        if (\is_null($haystack)) {
             return false;
         }
 
@@ -609,7 +609,7 @@ class Str
      */
     public static function isJson($value)
     {
-        if (! is_string($value)) {
+        if (! \is_string($value)) {
             return false;
         }
 
@@ -627,7 +627,7 @@ class Str
      */
     public static function isUrl($value, array $protocols = [])
     {
-        if (! is_string($value)) {
+        if (! \is_string($value)) {
             return false;
         }
 
@@ -683,7 +683,7 @@ class Str
      */
     public static function isUuid($value, $version = null)
     {
-        if (! is_string($value)) {
+        if (! \is_string($value)) {
             return false;
         }
 
@@ -726,7 +726,7 @@ class Str
      */
     public static function isUlid($value)
     {
-        if (! is_string($value)) {
+        if (! \is_string($value)) {
             return false;
         }
 
@@ -1045,7 +1045,7 @@ class Str
     public static function plural($value, $count = 2, $prependCount = false)
     {
         if (is_countable($count)) {
-            $count = count($count);
+            $count = \count($count);
         }
 
         return ($prependCount ? Number::format($count).' ' : '').Pluralizer::plural($value, $count);
@@ -1121,7 +1121,7 @@ class Str
 
         $options->shuffle()
             ->take(max(0, $length))
-            ->each(fn ($c) => $password->push($c[random_int(0, count($c) - 1)]));
+            ->each(fn ($c) => $password->push($c[random_int(0, \count($c) - 1)]));
 
         $length = max(0, $length - $password->count());
 
@@ -1155,7 +1155,7 @@ class Str
         return (static::$randomStringFactory ?? function ($length) {
             $string = '';
 
-            while (($len = strlen($string)) < $length) {
+            while (($len = \strlen($string)) < $length) {
                 $size = $length - $len;
 
                 $bytesSize = (int) ceil($size / 3) * 3;
@@ -1206,7 +1206,7 @@ class Str
         };
 
         static::createRandomStringsUsing(function ($length) use (&$next, $sequence, $whenMissing) {
-            if (array_key_exists($next, $sequence)) {
+            if (\array_key_exists($next, $sequence)) {
                 return $sequence[$next++];
             }
 
@@ -1313,19 +1313,19 @@ class Str
      */
     protected static function replaceWhileIgnoringCase($search, $replace, $subject)
     {
-        if (! is_array($search) && is_array($replace)) {
+        if (! \is_array($search) && \is_array($replace)) {
             return str_ireplace($search, $replace, $subject);
         }
 
-        $searches = is_array($search) ? array_values($search) : [$search];
+        $searches = \is_array($search) ? array_values($search) : [$search];
 
         if (array_all($searches, static::isAscii(...))) {
             return str_ireplace($search, $replace, $subject);
         }
 
-        $replacements = is_array($replace)
+        $replacements = \is_array($replace)
             ? array_values($replace)
-            : array_fill(0, count($searches), $replace);
+            : array_fill(0, \count($searches), $replace);
 
         foreach ([...$searches, ...$replacements, ...(array) $subject] as $value) {
             if (! preg_match('//u', (string) $value)) {
@@ -1369,7 +1369,7 @@ class Str
         $position = strpos($subject, $search);
 
         if ($position !== false) {
-            return substr_replace($subject, $replace, $position, strlen($search));
+            return substr_replace($subject, $replace, $position, \strlen($search));
         }
 
         return $subject;
@@ -1417,7 +1417,7 @@ class Str
         $position = strrpos($subject, $search);
 
         if ($position !== false) {
-            return substr_replace($subject, $replace, $position, strlen($search));
+            return substr_replace($subject, $replace, $position, \strlen($search));
         }
 
         return $subject;
@@ -1555,7 +1555,7 @@ class Str
     {
         $parts = preg_split('/\s+/u', $value, -1, PREG_SPLIT_NO_EMPTY);
 
-        $parts = count($parts) > 1
+        $parts = \count($parts) > 1
             ? array_map(static::title(...), $parts)
             : array_map(static::title(...), static::ucsplit(implode('_', $parts)));
 
@@ -1605,7 +1605,7 @@ class Str
         $endPunctuation = ['.', '!', '?', ':', '—', ','];
 
         $words = preg_split('/\s+/u', $value, -1, PREG_SPLIT_NO_EMPTY);
-        $wordCount = count($words);
+        $wordCount = \count($words);
 
         for ($i = 0; $i < $wordCount; $i++) {
             $lowercaseWord = mb_strtolower($words[$i]);
@@ -1614,16 +1614,16 @@ class Str
                 $hyphenatedWords = explode('-', $lowercaseWord);
 
                 $hyphenatedWords = array_map(function ($part) use ($minorWords) {
-                    return (in_array($part, $minorWords) && mb_strlen($part) <= 3)
+                    return (\in_array($part, $minorWords) && mb_strlen($part) <= 3)
                         ? $part
                         : mb_strtoupper(mb_substr($part, 0, 1)).mb_substr($part, 1);
                 }, $hyphenatedWords);
 
                 $words[$i] = implode('-', $hyphenatedWords);
             } else {
-                if (in_array($lowercaseWord, $minorWords) &&
+                if (\in_array($lowercaseWord, $minorWords) &&
                     mb_strlen($lowercaseWord) <= 3 &&
-                    ! ($i === 0 || in_array(mb_substr($words[$i - 1], -1), $endPunctuation))) {
+                    ! ($i === 0 || \in_array(mb_substr($words[$i - 1], -1), $endPunctuation))) {
                     $words[$i] = $lowercaseWord;
                 } else {
                     $words[$i] = mb_strtoupper(mb_substr($lowercaseWord, 0, 1)).mb_substr($lowercaseWord, 1);
@@ -1785,7 +1785,7 @@ class Str
      */
     public static function startsWith($haystack, $needles)
     {
-        if (is_null($haystack)) {
+        if (\is_null($haystack)) {
             return false;
         }
 
@@ -1897,7 +1897,7 @@ class Str
      */
     public static function substrReplace($string, $replace, $offset = 0, $length = null)
     {
-        if (! is_array($string) && (is_array($offset) || is_array($length))) {
+        if (! \is_array($string) && (\is_array($offset) || \is_array($length))) {
             return substr_replace($string, $replace, $offset, $length);
         }
 
@@ -1909,9 +1909,9 @@ class Str
                 .mb_substr(mb_substr($string, $offset), $length);
         };
 
-        $replacements = is_array($replace) ? array_values($replace) : null;
+        $replacements = \is_array($replace) ? array_values($replace) : null;
 
-        if (! is_array($string)) {
+        if (! \is_array($string)) {
             return $replaceSubstring(
                 $string,
                 $replacements === null ? $replace : ($replacements[0] ?? ''),
@@ -1920,8 +1920,8 @@ class Str
             );
         }
 
-        $offsets = is_array($offset) ? array_values($offset) : null;
-        $lengths = is_array($length) ? array_values($length) : null;
+        $offsets = \is_array($offset) ? array_values($offset) : null;
+        $lengths = \is_array($length) ? array_values($length) : null;
         $result = [];
         $position = 0;
 
@@ -2099,7 +2099,7 @@ class Str
     public static function uuid()
     {
         return static::$uuidFactory
-            ? call_user_func(static::$uuidFactory)
+            ? \call_user_func(static::$uuidFactory)
             : Uuid::uuid4();
     }
 
@@ -2112,7 +2112,7 @@ class Str
     public static function uuid7($time = null)
     {
         return static::$uuidFactory
-            ? call_user_func(static::$uuidFactory)
+            ? \call_user_func(static::$uuidFactory)
             : Uuid::uuid7($time);
     }
 
@@ -2124,7 +2124,7 @@ class Str
     public static function orderedUuid()
     {
         if (static::$uuidFactory) {
-            return call_user_func(static::$uuidFactory);
+            return \call_user_func(static::$uuidFactory);
         }
 
         $factory = new UuidFactory;
@@ -2178,7 +2178,7 @@ class Str
         };
 
         static::createUuidsUsing(function () use (&$next, $sequence, $whenMissing) {
-            if (array_key_exists($next, $sequence)) {
+            if (\array_key_exists($next, $sequence)) {
                 return $sequence[$next++];
             }
 
@@ -2228,7 +2228,7 @@ class Str
     public static function ulid($time = null)
     {
         if (static::$ulidFactory) {
-            return call_user_func(static::$ulidFactory);
+            return \call_user_func(static::$ulidFactory);
         }
 
         if ($time === null) {
@@ -2285,7 +2285,7 @@ class Str
         };
 
         static::createUlidsUsing(function () use (&$next, $sequence, $whenMissing) {
-            if (array_key_exists($next, $sequence)) {
+            if (\array_key_exists($next, $sequence)) {
                 return $sequence[$next++];
             }
 

@@ -145,7 +145,7 @@ class SQLiteBuilder extends Builder
      */
     public function pragma($key, $value = null)
     {
-        return is_null($value)
+        return \is_null($value)
             ? $this->connection->scalar($this->grammar->pragma($key))
             : $this->connection->statement($this->grammar->pragma($key, $value));
     }

@@ -92,7 +92,7 @@ class Builder
      */
     public static function defaultMorphKeyType(string $type)
     {
-        if (! in_array($type, ['int', 'uuid', 'ulid'])) {
+        if (! \in_array($type, ['int', 'uuid', 'ulid'])) {
             throw new InvalidArgumentException("Morph key type must be 'int', 'uuid', or 'ulid'.");
         }
 
@@ -266,7 +266,7 @@ class Builder
      */
     public function hasColumn($table, $column)
     {
-        return in_array(
+        return \in_array(
             strtolower($column), array_map(strtolower(...), $this->getColumnListing($table))
         );
     }
@@ -282,7 +282,7 @@ class Builder
     {
         $tableColumns = array_map(strtolower(...), $this->getColumnListing($table));
 
-        return array_all($columns, fn ($column) => in_array(strtolower($column), $tableColumns));
+        return array_all($columns, fn ($column) => \in_array(strtolower($column), $tableColumns));
     }
 
     /**
@@ -444,12 +444,12 @@ class Builder
      */
     public function hasIndex($table, $index, $type = null)
     {
-        $type = is_null($type) ? $type : strtolower($type);
+        $type = \is_null($type) ? $type : strtolower($type);
 
-        $index = is_string($index) ? strtolower($index) : $index;
+        $index = \is_string($index) ? strtolower($index) : $index;
 
         foreach ($this->getIndexes($table) as $value) {
-            $typeMatches = is_null($type)
+            $typeMatches = \is_null($type)
                 || ($type === 'primary' && $value['primary'])
                 || ($type === 'unique' && $value['unique'])
                 || $type === $value['type'];
@@ -713,7 +713,7 @@ class Builder
         $connection = $this->connection;
 
         if (isset($this->resolver)) {
-            return call_user_func($this->resolver, $connection, $table, $callback);
+            return \call_user_func($this->resolver, $connection, $table, $callback);
         }
 
         return Container::getInstance()->make(Blueprint::class, ['connection' => $connection, 'table' => $table, 'callback' => $callback]);
@@ -752,7 +752,7 @@ class Builder
     {
         $segments = explode('.', $reference);
 
-        if (count($segments) > 2) {
+        if (\count($segments) > 2) {
             throw new InvalidArgumentException(
                 "Using three-part references is not supported, you may use `Schema::connection('{$segments[0]}')` instead."
             );
@@ -762,7 +762,7 @@ class Builder
 
         $schema = match (true) {
             isset($segments[1]) => $segments[0],
-            is_string($withDefaultSchema) => $withDefaultSchema,
+            \is_string($withDefaultSchema) => $withDefaultSchema,
             $withDefaultSchema => $this->getCurrentSchemaName(),
             default => null,
         };

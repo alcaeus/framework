@@ -36,7 +36,7 @@ trait PromptsForMissingInput
         $prompted = (new Collection($this->getDefinition()->getArguments()))
             ->filter(fn (InputArgument $argument): bool => $argument->getName() !== 'command' && $argument->isRequired() && match (true) {
                 $argument->isArray() => empty($input->getArgument($argument->getName())),
-                default => is_null($input->getArgument($argument->getName())),
+                default => \is_null($input->getArgument($argument->getName())),
             })
             ->each(function (InputArgument $argument) use ($input) {
                 $label = $this->promptForMissingArgumentsUsing()[$argument->getName()] ??
@@ -46,7 +46,7 @@ trait PromptsForMissingInput
                     return $input->setArgument($argument->getName(), $argument->isArray() ? Arr::wrap($label()) : $label());
                 }
 
-                if (is_array($label)) {
+                if (\is_array($label)) {
                     [$label, $placeholder] = $label;
                 }
 

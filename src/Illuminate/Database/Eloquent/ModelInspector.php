@@ -194,7 +194,7 @@ class ModelInspector
                 return [
                     'name' => $method->getName(),
                     'type' => Str::afterLast($relation::class, '\\'),
-                    'related' => get_class($relation->getRelated()),
+                    'related' => \get_class($relation->getRelated()),
                 ];
             })
             ->filter()
@@ -258,7 +258,7 @@ class ModelInspector
         foreach ($listeners as $key => $observerMethods) {
             $formatted[] = [
                 'event' => $extractVerb($key),
-                'observer' => array_map(fn ($obs) => is_string($obs) ? $obs : 'Closure', $observerMethods),
+                'observer' => array_map(fn ($obs) => \is_string($obs) ? $obs : 'Closure', $observerMethods),
             ];
         }
 
@@ -372,12 +372,12 @@ class ModelInspector
      */
     protected function attributeIsHidden($attribute, $model)
     {
-        if (count($model->getHidden()) > 0) {
-            return in_array($attribute, $model->getHidden());
+        if (\count($model->getHidden()) > 0) {
+            return \in_array($attribute, $model->getHidden());
         }
 
-        if (count($model->getVisible()) > 0) {
-            return ! in_array($attribute, $model->getVisible());
+        if (\count($model->getVisible()) > 0) {
+            return ! \in_array($attribute, $model->getVisible());
         }
 
         return false;
@@ -407,7 +407,7 @@ class ModelInspector
     protected function columnIsUnique($column, $indexes)
     {
         return (new BaseCollection($indexes))->contains(
-            fn ($index): bool => count($index['columns']) === 1 && $index['columns'][0] === $column && $index['unique']
+            fn ($index): bool => \count($index['columns']) === 1 && $index['columns'][0] === $column && $index['unique']
         );
     }
 }

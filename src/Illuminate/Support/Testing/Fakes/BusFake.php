@@ -161,7 +161,7 @@ class BusFake implements Fake, QueueingDispatcher
 
         PHPUnit::assertSame(
             $times, $count,
-            sprintf(
+            \sprintf(
                 "The expected [{$command}] job was pushed {$count} %s instead of {$times} %s.",
                 Str::plural('time', $count),
                 Str::plural('time', $times)
@@ -246,7 +246,7 @@ class BusFake implements Fake, QueueingDispatcher
 
         PHPUnit::assertSame(
             $times, $count,
-            sprintf(
+            \sprintf(
                 "The expected [{$command}] job was synchronously pushed {$count} %s instead of {$times} %s.",
                 Str::plural('time', $count),
                 Str::plural('time', $times)
@@ -315,7 +315,7 @@ class BusFake implements Fake, QueueingDispatcher
 
         PHPUnit::assertSame(
             $times, $count,
-            sprintf(
+            \sprintf(
                 "The expected [{$command}] job was pushed {$count} %s instead of {$times} %s.",
                 Str::plural('time', $count),
                 Str::plural('time', $times)
@@ -351,7 +351,7 @@ class BusFake implements Fake, QueueingDispatcher
     {
         $command = $expectedChain[0];
 
-        $expectedChain = array_slice($expectedChain, 1);
+        $expectedChain = \array_slice($expectedChain, 1);
 
         $callback = null;
 
@@ -363,7 +363,7 @@ class BusFake implements Fake, QueueingDispatcher
             $command = ChainedBatch::class;
 
             $callback = fn ($job) => $instance($job->toPendingBatch());
-        } elseif (! is_string($command)) {
+        } elseif (! \is_string($command)) {
             $instance = $command;
 
             $command = $instance::class;
@@ -444,7 +444,7 @@ class BusFake implements Fake, QueueingDispatcher
 
         PHPUnit::assertTrue(
             $this->dispatched($command, $callback)->contains(function ($job) use ($chain): bool {
-                if (count($chain) !== count($job->chained)) {
+                if (\count($chain) !== \count($job->chained)) {
                     return false;
                 }
 
@@ -468,8 +468,8 @@ class BusFake implements Fake, QueueingDispatcher
                         if (! $callback($chainedJob)) {
                             return false;
                         }
-                    } elseif (is_string($chain[$index])) {
-                        if ($chain[$index] != get_class(unserialize($serializedChainedJob))) {
+                    } elseif (\is_string($chain[$index])) {
+                        if ($chain[$index] != \get_class(unserialize($serializedChainedJob))) {
                             return false;
                         }
                     } elseif (serialize($chain[$index]) != $serializedChainedJob) {
@@ -502,7 +502,7 @@ class BusFake implements Fake, QueueingDispatcher
      */
     public function assertBatched(callable|array $callback)
     {
-        $callback = is_array($callback) ? fn (PendingBatchFake $batch) => $batch->hasJobs($callback) : $callback;
+        $callback = \is_array($callback) ? fn (PendingBatchFake $batch) => $batch->hasJobs($callback) : $callback;
 
         PHPUnit::assertTrue(
             $this->batched($callback)->isNotEmpty(),

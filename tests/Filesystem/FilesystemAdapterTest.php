@@ -52,7 +52,7 @@ class FilesystemAdapterTest extends TestCase
     protected function tearDown(): void
     {
         $filesystem = new Filesystem(
-            $this->adapter = new LocalFilesystemAdapter(dirname($this->tempDir))
+            $this->adapter = new LocalFilesystemAdapter(\dirname($this->tempDir))
         );
         $filesystem->deleteDirectory(basename($this->tempDir));
 
@@ -636,7 +636,7 @@ class FilesystemAdapterTest extends TestCase
 
         $storagePath = $filesystemAdapter->putFile('/', $uploadedFile);
 
-        $this->assertSame(44, strlen($storagePath)); // random 40 characters + ".txt"
+        $this->assertSame(44, \strlen($storagePath)); // random 40 characters + ".txt"
 
         $this->assertFileExists($filePath);
 
@@ -656,7 +656,7 @@ class FilesystemAdapterTest extends TestCase
 
         $storagePath = $filesystemAdapter->putFile('/', $filePath);
 
-        $this->assertSame(44, strlen($storagePath)); // random 40 characters + ".txt"
+        $this->assertSame(44, \strlen($storagePath)); // random 40 characters + ".txt"
 
         $filesystemAdapter->assertExists($storagePath);
 

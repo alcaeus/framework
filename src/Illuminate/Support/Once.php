@@ -47,7 +47,7 @@ class Once
     public function value(Onceable $onceable)
     {
         if (! static::$enabled) {
-            return call_user_func($onceable->callable);
+            return \call_user_func($onceable->callable);
         }
 
         $object = $onceable->object ?: $this;
@@ -62,7 +62,7 @@ class Once
             return $this->values[$object][$hash]['value'];
         }
 
-        $value = call_user_func($onceable->callable);
+        $value = \call_user_func($onceable->callable);
 
         $this->values[$object][$hash] = [
             'value' => $value,

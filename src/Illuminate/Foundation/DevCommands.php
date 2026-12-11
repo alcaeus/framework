@@ -112,7 +112,7 @@ class DevCommands
         self::artisan('serve', 'server');
         self::artisan('queue:listen --tries=1 --timeout=0', 'queue');
 
-        if (function_exists('pcntl_fork') && app()->providerIsLoaded(PailServiceProvider::class)) {
+        if (\function_exists('pcntl_fork') && app()->providerIsLoaded(PailServiceProvider::class)) {
             self::artisan('pail --timeout=0', 'logs');
         }
 
@@ -189,7 +189,7 @@ class DevCommands
 
             $cmd = $command->toArray();
 
-            if ((! empty(self::$only) && ! in_array($cmd['name'], self::$only)) || in_array($cmd['name'], self::$except)) {
+            if ((! empty(self::$only) && ! \in_array($cmd['name'], self::$only)) || \in_array($cmd['name'], self::$except)) {
                 continue;
             }
 
@@ -347,7 +347,7 @@ class DevCommands
             $existing = array_values(array_filter(array_column($commands, 'color')))
         ));
 
-        return $available[0] ?? $colors[self::$colorCount++ % count($colors)];
+        return $available[0] ?? $colors[self::$colorCount++ % \count($colors)];
     }
 
     /**

@@ -43,15 +43,15 @@ class TrustHosts
      */
     public function hosts()
     {
-        if (is_null(static::$alwaysTrust)) {
+        if (\is_null(static::$alwaysTrust)) {
             return [static::$subdomains === false
                 ? $this->applicationUrlWithoutSubdomains()
                 : $this->allSubdomainsOfApplicationUrl()];
         }
 
         $hosts = match (true) {
-            is_array(static::$alwaysTrust) => static::$alwaysTrust,
-            is_callable(static::$alwaysTrust) => call_user_func(static::$alwaysTrust),
+            \is_array(static::$alwaysTrust) => static::$alwaysTrust,
+            \is_callable(static::$alwaysTrust) => \call_user_func(static::$alwaysTrust),
             default => [],
         };
 

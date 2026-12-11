@@ -59,7 +59,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function size($queue = null)
     {
-        return $this->queue->size(...func_get_args());
+        return $this->queue->size(...\func_get_args());
     }
 
     /**
@@ -70,7 +70,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function pendingSize($queue = null)
     {
-        return $this->queue->pendingSize(...func_get_args());
+        return $this->queue->pendingSize(...\func_get_args());
     }
 
     /**
@@ -81,7 +81,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function delayedSize($queue = null)
     {
-        return $this->queue->delayedSize(...func_get_args());
+        return $this->queue->delayedSize(...\func_get_args());
     }
 
     /**
@@ -92,7 +92,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function reservedSize($queue = null)
     {
-        return $this->queue->reservedSize(...func_get_args());
+        return $this->queue->reservedSize(...\func_get_args());
     }
 
     /**
@@ -143,7 +143,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function creationTimeOfOldestPendingJob($queue = null)
     {
-        return $this->queue->creationTimeOfOldestPendingJob(...func_get_args());
+        return $this->queue->creationTimeOfOldestPendingJob(...\func_get_args());
     }
 
     /**
@@ -156,7 +156,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function push($job, $data = '', $queue = null)
     {
-        return $this->queue->push(...func_get_args());
+        return $this->queue->push(...\func_get_args());
     }
 
     /**
@@ -169,7 +169,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function pushOn($queue, $job, $data = '')
     {
-        return $this->queue->pushOn(...func_get_args());
+        return $this->queue->pushOn(...\func_get_args());
     }
 
     /**
@@ -181,7 +181,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function pushRaw($payload, $queue = null, array $options = [])
     {
-        $result = $this->queue->pushRaw(...func_get_args());
+        $result = $this->queue->pushRaw(...\func_get_args());
 
         $this->finishQueueingJob($queue);
 
@@ -199,7 +199,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function later($delay, $job, $data = '', $queue = null)
     {
-        return $this->queue->later(...func_get_args());
+        return $this->queue->later(...\func_get_args());
     }
 
     /**
@@ -213,7 +213,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function laterOn($queue, $delay, $job, $data = '')
     {
-        return $this->queue->laterOn(...func_get_args());
+        return $this->queue->laterOn(...\func_get_args());
     }
 
     /**
@@ -226,7 +226,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function bulk($jobs, $data = '', $queue = null)
     {
-        return $this->queue->bulk(...func_get_args());
+        return $this->queue->bulk(...\func_get_args());
     }
 
     /**
@@ -245,7 +245,7 @@ class Queue implements QueueContract, ClearableQueue
 
         $job = $this->usesAgent($queue)
             ? $this->popFromAgent()
-            : $this->queue->pop(...func_get_args());
+            : $this->queue->pop(...\func_get_args());
 
         $this->startProcessingJob($queue, $job);
 
@@ -261,12 +261,12 @@ class Queue implements QueueContract, ClearableQueue
     {
         $data = $this->requestNextJobFromAgent();
 
-        if (! (is_array($data) && is_string($messageId = $data['messageId'] ?? null) && $messageId !== '')) {
+        if (! (\is_array($data) && \is_string($messageId = $data['messageId'] ?? null) && $messageId !== '')) {
             return null;
         }
 
         // Coerce a non-string handle to null so a malformed response degrades gracefully...
-        $receiptHandle = is_string($handle = $data['receiptHandle'] ?? null) ? $handle : null;
+        $receiptHandle = \is_string($handle = $data['receiptHandle'] ?? null) ? $handle : null;
 
         return new CloudJob(
             $this->queue->getContainer(),
@@ -274,7 +274,7 @@ class Queue implements QueueContract, ClearableQueue
             [
                 'MessageId' => $messageId,
                 'ReceiptHandle' => $receiptHandle,
-                'Body' => is_string($body = $data['body'] ?? null) ? $body : '',
+                'Body' => \is_string($body = $data['body'] ?? null) ? $body : '',
                 'Attributes' => $data['attributes'] ?? [],
             ],
             $this->queue->getConnectionName(),
@@ -314,7 +314,7 @@ class Queue implements QueueContract, ClearableQueue
             );
         }
 
-        if (! is_array($data = $response->json())) {
+        if (! \is_array($data = $response->json())) {
             throw new AgentUnreachableException(
                 'The Laravel Cloud agent returned a non-array body from GET /next.'
             );
@@ -381,7 +381,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function clear($queue)
     {
-        return $this->queue->clear(...func_get_args());
+        return $this->queue->clear(...\func_get_args());
     }
 
     /**
@@ -425,7 +425,7 @@ class Queue implements QueueContract, ClearableQueue
      */
     public function setConnectionName($name)
     {
-        $this->queue->setConnectionName(...func_get_args());
+        $this->queue->setConnectionName(...\func_get_args());
 
         return $this;
     }
@@ -460,7 +460,7 @@ class Queue implements QueueContract, ClearableQueue
             return [];
         }
 
-        return $this->queue->getQueueableOptions(...func_get_args());
+        return $this->queue->getQueueableOptions(...\func_get_args());
     }
 
     /**

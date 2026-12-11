@@ -66,7 +66,7 @@ class SqsConnector implements ConnectorInterface
             if (! empty($config['token'])) {
                 $config['credentials']['token'] = $config['token'];
             }
-        } elseif (! array_key_exists('credentials', $config) && $this->credentialCachingEnabled($config)) {
+        } elseif (! \array_key_exists('credentials', $config) && $this->credentialCachingEnabled($config)) {
             $config['credentials'] = CredentialProvider::memoize(
                 $this->cachedCredentialProvider(CredentialProvider::defaultProvider(), $config)
             );
@@ -86,13 +86,13 @@ class SqsConnector implements ConnectorInterface
     {
         $credentials = $config['credentials'] ?? null;
 
-        $provider = is_array($credentials) ? ($credentials['provider'] ?? null) : $credentials;
+        $provider = \is_array($credentials) ? ($credentials['provider'] ?? null) : $credentials;
 
-        if (! is_string($provider)) {
+        if (! \is_string($provider)) {
             return $provider;
         }
 
-        $options = is_array($credentials) ? Arr::except($credentials, ['provider']) : [];
+        $options = \is_array($credentials) ? Arr::except($credentials, ['provider']) : [];
 
         $resolved = match ($provider) {
             'ecs' => CredentialProvider::ecsCredentials($options),
@@ -138,12 +138,12 @@ class SqsConnector implements ConnectorInterface
     {
         $credentials = $config['credentials'] ?? null;
 
-        $provider = is_array($credentials) ? ($credentials['provider'] ?? null) : $credentials;
+        $provider = \is_array($credentials) ? ($credentials['provider'] ?? null) : $credentials;
 
         return 'aws:sqs:credentials:'.hash('sha256', implode('|', [
             $_ENV['AWS_CONTAINER_CREDENTIALS_FULL_URI'] ?? $_SERVER['AWS_CONTAINER_CREDENTIALS_FULL_URI'] ?? '',
             $_ENV['AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE'] ?? $_SERVER['AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE'] ?? '',
-            is_string($provider) ? $provider : '',
+            \is_string($provider) ? $provider : '',
             $config['region'] ?? '',
             $config['prefix'] ?? '',
             $config['suffix'] ?? '',

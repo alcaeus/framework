@@ -157,7 +157,7 @@ class BusBatchTest extends TestCase
                 $args[0] == $job &&
                 $args[1] == $secondJob &&
                 $args[2] instanceof CallQueuedClosure
-                && is_string($args[2]->batchId);
+                && \is_string($args[2]->batchId);
         }), '', 'test-queue');
 
         $batch = $batch->add([$job, $secondJob, $thirdJob]);
@@ -470,7 +470,7 @@ class BusBatchTest extends TestCase
                     $_SERVER['__failure3.batch_class'] = $batch::class;
                     $_SERVER['__failure3.exception_class'] = $e::class;
                     $_SERVER['__failure3.exception_message'] = $e->getMessage();
-                    $_SERVER['__failure3.param_count'] = func_num_args();
+                    $_SERVER['__failure3.param_count'] = \func_num_args();
                 },
             ])
             ->onConnection('test-connection')

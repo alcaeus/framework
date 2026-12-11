@@ -28,7 +28,7 @@ class WithCommandRoutingTest extends TestCase
         $this->app->forgetInstance(ConsoleKernel::class);
 
         $bootedCallbacks = new ReflectionProperty(Application::class, 'bootedCallbacks');
-        $before = count($bootedCallbacks->getValue($this->app));
+        $before = \count($bootedCallbacks->getValue($this->app));
 
         foreach (range(1, 3) as $request) {
             $sandbox = clone $this->app;

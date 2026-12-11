@@ -115,7 +115,7 @@ class PreventRequestForgery
      */
     protected function isReading($request)
     {
-        return in_array($request->method(), ['HEAD', 'GET', 'OPTIONS']);
+        return \in_array($request->method(), ['HEAD', 'GET', 'OPTIONS']);
     }
 
     /**
@@ -165,8 +165,8 @@ class PreventRequestForgery
     {
         $token = $this->getTokenFromRequest($request);
 
-        return is_string($request->session()->token()) &&
-               is_string($token) &&
+        return \is_string($request->session()->token()) &&
+               \is_string($token) &&
                hash_equals($request->session()->token(), $token);
     }
 

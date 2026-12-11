@@ -114,17 +114,17 @@ class DbCommand extends Command
 
         $merge = $connection[$type];
 
-        if (isset($merge[0]) && is_array($merge[0])) {
+        if (isset($merge[0]) && \is_array($merge[0])) {
             $merge = $merge[0];
         }
 
-        if (is_array($merge['host'] ?? null)) {
+        if (\is_array($merge['host'] ?? null)) {
             $merge['host'] = $merge['host'][0];
         }
 
         $connection = array_merge($connection, $merge);
 
-        if (is_array($connection['host'] ?? null)) {
+        if (\is_array($connection['host'] ?? null)) {
             $connection['host'] = $connection['host'][0];
         }
 

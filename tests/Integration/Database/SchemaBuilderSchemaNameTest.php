@@ -21,7 +21,7 @@ class SchemaBuilderSchemaNameTest extends DatabaseTestCase
 
     protected function defineDatabaseMigrations()
     {
-        if (in_array($this->driver, ['mariadb', 'mysql'])) {
+        if (\in_array($this->driver, ['mariadb', 'mysql'])) {
             Schema::createDatabase('my_schema');
         } elseif ($this->driver === 'sqlite') {
             DB::connection('without-prefix')->statement("attach database ':memory:' as my_schema");
@@ -35,7 +35,7 @@ class SchemaBuilderSchemaNameTest extends DatabaseTestCase
 
     protected function destroyDatabaseMigrations()
     {
-        if (in_array($this->driver, ['mariadb', 'mysql'])) {
+        if (\in_array($this->driver, ['mariadb', 'mysql'])) {
             Schema::dropDatabaseIfExists('my_schema');
         } elseif ($this->driver === 'sqlite') {
             DB::connection('without-prefix')->statement('detach database my_schema');
@@ -117,7 +117,7 @@ class SchemaBuilderSchemaNameTest extends DatabaseTestCase
         $this->assertTrue($schema->hasTable('table'));
         $this->assertFalse($schema->hasTable('my_table'));
 
-        if (in_array($this->driver, ['mariadb', 'mysql'])) {
+        if (\in_array($this->driver, ['mariadb', 'mysql'])) {
             $schema->rename('my_schema.table', 'my_schema.new_table');
         } else {
             $schema->rename('my_schema.table', 'new_table');
@@ -401,7 +401,7 @@ class SchemaBuilderSchemaNameTest extends DatabaseTestCase
         $schema->create('my_schema.table', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('my_table_id')
-                ->constrained(table: in_array($this->driver, ['mariadb', 'mysql']) ? 'laravel.my_tables' : null);
+                ->constrained(table: \in_array($this->driver, ['mariadb', 'mysql']) ? 'laravel.my_tables' : null);
         });
         $schema->create('table', function (Blueprint $table): void {
             $table->unsignedBigInteger('table_id');

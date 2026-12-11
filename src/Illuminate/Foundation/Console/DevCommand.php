@@ -72,7 +72,7 @@ class DevCommand extends Command
 
         $command = $packageManager->getExecCommand($multiplexCommand);
 
-        if (extension_loaded('pcntl')) {
+        if (\extension_loaded('pcntl')) {
             pcntl_exec('/usr/bin/env', ['sh', '-c', $command]);
         }
 
@@ -151,11 +151,11 @@ class DevCommand extends Command
 
         foreach ($devCommands as $devCommand) {
             $this->line(
-                sprintf(
+                \sprintf(
                     '<fg=%s>[%s]</>%s%s',
                     $devCommand['color'],
                     $devCommand['name'],
-                    str_repeat(' ', ($longestName - strlen($devCommand['name'])) + 1),
+                    str_repeat(' ', ($longestName - \strlen($devCommand['name'])) + 1),
                     $devCommand['command'],
                 ),
             );
@@ -189,7 +189,7 @@ class DevCommand extends Command
         $commands = array_column($devCommands, 'command');
         $colors = array_column($devCommands, 'color');
 
-        $command = sprintf(
+        $command = \sprintf(
             'concurrently -c "%s" "%s" --names=%s',
             implode(',', $colors),
             implode('" "', $commands),

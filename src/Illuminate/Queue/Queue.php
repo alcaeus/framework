@@ -141,7 +141,7 @@ abstract class Queue
 
         if (json_last_error() !== JSON_ERROR_NONE) {
             throw new InvalidPayloadException(
-                sprintf('Unable to JSON encode payload for job [%s] on queue [%s]. Error (%d): %s',
+                \sprintf('Unable to JSON encode payload for job [%s] on queue [%s]. Error (%d): %s',
                     $value['displayName'] ?? 'unknown', $queue, json_last_error(), json_last_error_msg()
                 ), $value
             );
@@ -160,7 +160,7 @@ abstract class Queue
      */
     protected function createPayloadArray($job, $queue, $data = '')
     {
-        return is_object($job)
+        return \is_object($job)
             ? $this->createObjectPayload($job, $queue)
             : $this->createStringPayload($job, $queue, $data);
     }
@@ -202,7 +202,7 @@ abstract class Queue
                 : serialize(clone $job);
         } catch (Throwable $e) {
             throw new RuntimeException(
-                sprintf('Failed to serialize job of type [%s]: %s', $job::class, $e->getMessage()),
+                \sprintf('Failed to serialize job of type [%s]: %s', $job::class, $e->getMessage()),
                 0,
                 $e
             );
@@ -260,7 +260,7 @@ abstract class Queue
             $backoff = $job->backoff();
         }
 
-        if (is_null($backoff)) {
+        if (\is_null($backoff)) {
             return;
         }
 
@@ -280,7 +280,7 @@ abstract class Queue
         if (! method_exists($job, 'retryUntil') && ! isset($job->retryUntil)) {
             $retryFor = $this->getAttributeValue($job, RetryFor::class);
 
-            return is_null($retryFor) ? null : $this->availableAt($retryFor);
+            return \is_null($retryFor) ? null : $this->availableAt($retryFor);
         }
 
         $expiration = $job->retryUntil ?? $job->retryUntil();
@@ -317,7 +317,7 @@ abstract class Queue
     {
         return $this->withCreatePayloadHooks($queue, [
             'uuid' => (string) Str::uuid(),
-            'displayName' => is_string($job) ? explode('@', $job)[0] : null,
+            'displayName' => \is_string($job) ? explode('@', $job)[0] : null,
             'job' => $job,
             'maxTries' => null,
             'maxExceptions' => null,
@@ -337,7 +337,7 @@ abstract class Queue
      */
     public static function createPayloadUsing($callback)
     {
-        if (is_null($callback)) {
+        if (\is_null($callback)) {
             static::$createPayloadCallbacks = [];
         } else {
             static::$createPayloadCallbacks[] = $callback;
@@ -407,7 +407,7 @@ abstract class Queue
             return ! (isset($job->afterCommit) && $job->afterCommit === false);
         }
 
-        if (! $job instanceof Closure && is_object($job) && isset($job->afterCommit)) {
+        if (! $job instanceof Closure && \is_object($job) && isset($job->afterCommit)) {
             return $job->afterCommit;
         }
 
@@ -477,7 +477,7 @@ abstract class Queue
     protected function raiseJobQueueingEvent($queue, $job, $payload, $delay)
     {
         if ($this->container->bound('events')) {
-            $delay = ! is_null($delay) ? $this->secondsUntil($delay) : $delay;
+            $delay = ! \is_null($delay) ? $this->secondsUntil($delay) : $delay;
 
             $this->container['events']->dispatch(new JobQueueing($this->connectionName, $queue, $job, $payload, $delay));
         }
@@ -496,7 +496,7 @@ abstract class Queue
     protected function raiseJobQueuedEvent($queue, $jobId, $job, $payload, $delay)
     {
         if ($this->container->bound('events')) {
-            $delay = ! is_null($delay) ? $this->secondsUntil($delay) : $delay;
+            $delay = ! \is_null($delay) ? $this->secondsUntil($delay) : $delay;
 
             $this->container['events']->dispatch(new JobQueued($this->connectionName, $queue, $jobId, $job, $payload, $delay));
         }

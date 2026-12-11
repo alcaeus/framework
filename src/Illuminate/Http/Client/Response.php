@@ -115,7 +115,7 @@ class Response implements ArrayAccess, Stringable
             $this->decodedJson = true;
         }
 
-        if (is_null($key)) {
+        if (\is_null($key)) {
             return $this->decoded;
         }
 
@@ -350,7 +350,7 @@ class Response implements ArrayAccess, Stringable
     {
         if ($this->failed()) {
             throw tap($this->toException(), function ($exception) use ($callback): void {
-                if ($callback && is_callable($callback)) {
+                if ($callback && \is_callable($callback)) {
                     $callback($this, $exception);
                 }
             });
@@ -396,7 +396,7 @@ class Response implements ArrayAccess, Stringable
      */
     public function throwIfStatus($statusCode)
     {
-        if (is_callable($statusCode) &&
+        if (\is_callable($statusCode) &&
             $statusCode($this->status(), $this)) {
             throw new RequestException($this, $this->truncateExceptionsAt);
         }
@@ -414,7 +414,7 @@ class Response implements ArrayAccess, Stringable
      */
     public function throwUnlessStatus($statusCode)
     {
-        if (is_callable($statusCode)) {
+        if (\is_callable($statusCode)) {
             return $statusCode($this->status(), $this) ? $this : throw new RequestException($this, $this->truncateExceptionsAt);
         }
 
@@ -490,7 +490,7 @@ class Response implements ArrayAccess, Stringable
             dump('"'.$request->getMethod().' '.$request->getUri().'" '.$this->status());
         }
 
-        dump(is_null($key) ? $content : data_get($content, $key));
+        dump(\is_null($key) ? $content : data_get($content, $key));
 
         return $this;
     }

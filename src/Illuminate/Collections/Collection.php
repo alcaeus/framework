@@ -99,7 +99,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
     public function median($key = null)
     {
         $values = (isset($key) ? $this->pluck($key) : $this)
-            ->reject(fn ($item) => is_null($item))
+            ->reject(fn ($item) => \is_null($item))
             ->sort()->values();
 
         $count = $values->count();
@@ -128,7 +128,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
     public function mode($key = null)
     {
         $collection = (isset($key) ? $this->pluck($key) : $this)
-            ->reject(fn ($item) => is_null($item));
+            ->reject(fn ($item) => \is_null($item));
 
         if ($collection->isEmpty()) {
             return;
@@ -139,7 +139,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
         $floats = [];
 
         $collection->each(function ($value) use ($counts, &$floats): void {
-            if (is_float($value)) {
+            if (\is_float($value)) {
                 $floats[$key = (string) $value] = $value;
             } else {
                 $key = $value;
@@ -153,7 +153,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
         $highestValue = $sorted->last();
 
         return $sorted->filter(fn ($value): bool => $value == $highestValue)
-            ->sort()->keys()->map(fn ($key) => is_string($key) ? $floats[$key] ?? $key : $key)->all();
+            ->sort()->keys()->map(fn ($key) => \is_string($key) ? $floats[$key] ?? $key : $key)->all();
     }
 
     /**
@@ -182,7 +182,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
         foreach ($this->items as $values) {
             if ($values instanceof Enumerable) {
                 $values = $values->all();
-            } elseif (! is_array($values)) {
+            } elseif (! \is_array($values)) {
                 continue;
             }
 
@@ -206,15 +206,15 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function contains($key, $operator = null, $value = null)
     {
-        if (func_num_args() === 1) {
+        if (\func_num_args() === 1) {
             if ($this->useAsCallable($key)) {
                 return array_any($this->items, $key);
             }
 
-            return in_array($key, $this->items);
+            return \in_array($key, $this->items);
         }
 
-        return $this->contains($this->operatorForWhere(...func_get_args()));
+        return $this->contains($this->operatorForWhere(...\func_get_args()));
     }
 
     /**
@@ -226,7 +226,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function containsStrict($key, $value = null)
     {
-        if (func_num_args() === 2) {
+        if (\func_num_args() === 2) {
             return $this->contains(fn ($item): bool => data_get($item, $key) === $value);
         }
 
@@ -234,7 +234,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
             return array_any($this->items, $key);
         }
 
-        return in_array($key, $this->items, true);
+        return \in_array($key, $this->items, true);
     }
 
     /**
@@ -247,7 +247,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function doesntContain($key, $operator = null, $value = null)
     {
-        return ! $this->contains(...func_get_args());
+        return ! $this->contains(...\func_get_args());
     }
 
     /**
@@ -260,7 +260,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function doesntContainStrict($key, $operator = null, $value = null)
     {
-        return ! $this->containsStrict(...func_get_args());
+        return ! $this->containsStrict(...\func_get_args());
     }
 
     /**
@@ -414,14 +414,14 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function except($keys)
     {
-        if (is_null($keys)) {
+        if (\is_null($keys)) {
             return $this->newInstance($this->items);
         }
 
         if ($keys instanceof Enumerable) {
             $keys = $keys->all();
-        } elseif (! is_array($keys)) {
-            $keys = func_get_args();
+        } elseif (! \is_array($keys)) {
+            $keys = \func_get_args();
         }
 
         return $this->newInstance(Arr::except($this->items, $keys));
@@ -505,7 +505,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
     {
         $key ??= '';
 
-        if (array_key_exists($key, $this->items)) {
+        if (\array_key_exists($key, $this->items)) {
             return $this->items[$key];
         }
 
@@ -525,7 +525,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function getOrPut($key, $value)
     {
-        if (array_key_exists($key ?? '', $this->items)) {
+        if (\array_key_exists($key ?? '', $this->items)) {
             return $this->items[$key ?? ''];
         }
 
@@ -540,7 +540,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
     #[\Override]
     public function groupBy($groupBy, $preserveKeys = false)
     {
-        if (! $this->useAsCallable($groupBy) && is_array($groupBy)) {
+        if (! $this->useAsCallable($groupBy) && \is_array($groupBy)) {
             $nextGroups = $groupBy;
 
             $groupBy = array_shift($nextGroups);
@@ -553,19 +553,19 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
         foreach ($this->items as $key => $value) {
             $groupKeys = $groupBy($value, $key);
 
-            if (! is_array($groupKeys)) {
+            if (! \is_array($groupKeys)) {
                 $groupKeys = [$groupKeys];
             }
 
             foreach ($groupKeys as $groupKey) {
                 $groupKey = match (true) {
-                    is_bool($groupKey) => (int) $groupKey,
+                    \is_bool($groupKey) => (int) $groupKey,
                     $groupKey instanceof \UnitEnum => enum_value($groupKey),
-                    $groupKey instanceof \Stringable, is_null($groupKey) => (string) $groupKey,
+                    $groupKey instanceof \Stringable, \is_null($groupKey) => (string) $groupKey,
                     default => $groupKey,
                 };
 
-                if (! array_key_exists($groupKey, $results)) {
+                if (! \array_key_exists($groupKey, $results)) {
                     $results[$groupKey] = $this->newInstance();
                 }
 
@@ -599,11 +599,11 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
                 $resolvedKey = enum_value($resolvedKey);
             }
 
-            if (is_object($resolvedKey)) {
+            if (\is_object($resolvedKey)) {
                 $resolvedKey = (string) $resolvedKey;
             }
 
-            if (is_null($resolvedKey)) {
+            if (\is_null($resolvedKey)) {
                 $resolvedKey = (string) $resolvedKey;
             }
 
@@ -621,9 +621,9 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function has($key)
     {
-        $keys = is_array($key) ? $key : func_get_args();
+        $keys = \is_array($key) ? $key : \func_get_args();
 
-        return array_all($keys, fn ($key) => array_key_exists($key ?? '', $this->items));
+        return array_all($keys, fn ($key) => \array_key_exists($key ?? '', $this->items));
     }
 
     /**
@@ -638,9 +638,9 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
             return false;
         }
 
-        $keys = is_array($key) ? $key : func_get_args();
+        $keys = \is_array($key) ? $key : \func_get_args();
 
-        return array_any($keys, fn ($key) => array_key_exists($key ?? '', $this->items));
+        return array_any($keys, fn ($key) => \array_key_exists($key ?? '', $this->items));
     }
 
     /**
@@ -658,7 +658,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
 
         $first = $this->first();
 
-        if (is_array($first) || (is_object($first) && ! $first instanceof Stringable)) {
+        if (\is_array($first) || (\is_object($first) && ! $first instanceof Stringable)) {
             return implode($glue ?? '', $this->pluck($value)->all());
         }
 
@@ -993,7 +993,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function only($keys)
     {
-        if (is_null($keys)) {
+        if (\is_null($keys)) {
             return $this->newInstance($this->items);
         }
 
@@ -1001,7 +1001,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
             $keys = $keys->all();
         }
 
-        $keys = is_array($keys) ? $keys : func_get_args();
+        $keys = \is_array($keys) ? $keys : \func_get_args();
 
         return $this->newInstance(Arr::only($this->items, $keys));
     }
@@ -1014,7 +1014,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function select($keys)
     {
-        if (is_null($keys)) {
+        if (\is_null($keys)) {
             return $this->newInstance($this->items);
         }
 
@@ -1022,7 +1022,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
             $keys = $keys->all();
         }
 
-        $keys = is_array($keys) ? $keys : func_get_args();
+        $keys = \is_array($keys) ? $keys : \func_get_args();
 
         return $this->newInstance(Arr::select($this->items, $keys));
     }
@@ -1069,7 +1069,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function prepend($value, $key = null)
     {
-        $this->items = Arr::prepend($this->items, ...(func_num_args() > 1 ? func_get_args() : [$value]));
+        $this->items = Arr::prepend($this->items, ...(\func_num_args() > 1 ? \func_get_args() : [$value]));
 
         return $this;
     }
@@ -1169,7 +1169,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function random($number = null, $preserveKeys = false)
     {
-        if (is_null($number)) {
+        if (\is_null($number)) {
             return Arr::random($this->items);
         }
 
@@ -1387,7 +1387,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function slice($offset, $length = null)
     {
-        return $this->newInstance(array_slice($this->items, $offset, $length, true));
+        return $this->newInstance(\array_slice($this->items, $offset, $length, true));
     }
 
     /**
@@ -1424,7 +1424,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
             }
 
             if ($size) {
-                $groups->push($this->newInstance(array_slice($this->items, $start, $size)));
+                $groups->push($this->newInstance(\array_slice($this->items, $start, $size)));
 
                 $start += $size;
             }
@@ -1463,8 +1463,8 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function sole($key = null, $operator = null, $value = null)
     {
-        $filter = func_num_args() > 1
-            ? $this->operatorForWhere(...func_get_args())
+        $filter = \func_num_args() > 1
+            ? $this->operatorForWhere(...\func_get_args())
             : $key;
 
         $items = $this->unless($filter == null)->filter($filter);
@@ -1491,8 +1491,8 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function hasSole($key = null, $operator = null, $value = null): bool
     {
-        $filter = func_num_args() > 1
-            ? $this->operatorForWhere(...func_get_args())
+        $filter = \func_num_args() > 1
+            ? $this->operatorForWhere(...\func_get_args())
             : $key;
 
         return $this
@@ -1513,8 +1513,8 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function firstOrFail($key = null, $operator = null, $value = null)
     {
-        $filter = func_num_args() > 1
-            ? $this->operatorForWhere(...func_get_args())
+        $filter = \func_num_args() > 1
+            ? $this->operatorForWhere(...\func_get_args())
             : $key;
 
         $placeholder = new stdClass();
@@ -1573,7 +1573,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
     {
         $items = $this->items;
 
-        $callback && is_callable($callback)
+        $callback && \is_callable($callback)
             ? uasort($items, $callback)
             : asort($items, $callback ?? SORT_REGULAR);
 
@@ -1605,7 +1605,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function sortBy($callback, $options = SORT_REGULAR, $descending = false)
     {
-        if (is_array($callback) && ! is_callable($callback)) {
+        if (\is_array($callback) && ! \is_callable($callback)) {
             return $this->sortByMany($callback, $options);
         }
 
@@ -1661,7 +1661,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
                     default => SortDirection::Descending, // for backwards compatibility
                 };
 
-                if (! is_string($prop) && is_callable($prop)) {
+                if (! \is_string($prop) && \is_callable($prop)) {
                     $result = $prop($a, $b);
                 } else {
                     $values = [data_get($a, $prop), data_get($b, $prop)];
@@ -1709,7 +1709,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function sortByDesc($callback, $options = SORT_REGULAR)
     {
-        if (is_array($callback) && ! is_callable($callback)) {
+        if (\is_array($callback) && ! \is_callable($callback)) {
             foreach ($callback as $index => $key) {
                 $comparison = Arr::wrap($key);
 
@@ -1777,7 +1777,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function splice($offset, $length = null, $replacement = [])
     {
-        if (func_num_args() === 1) {
+        if (\func_num_args() === 1) {
             return $this->newInstance(array_splice($this->items, $offset));
         }
 
@@ -1868,7 +1868,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function unique($key = null, $strict = false)
     {
-        if (is_null($key) && $strict === false) {
+        if (\is_null($key) && $strict === false) {
             return $this->newInstance(array_unique($this->items, SORT_REGULAR));
         }
 
@@ -1877,7 +1877,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
         $exists = [];
 
         return $this->reject(function ($item, $key) use ($callback, $strict, &$exists) {
-            if (in_array($id = $callback($item, $key), $exists, $strict)) {
+            if (\in_array($id = $callback($item, $key), $exists, $strict)) {
                 return true;
             }
 
@@ -1908,9 +1908,9 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function zip($items)
     {
-        $arrayableItems = array_map(fn ($items) => $this->getArrayableItems($items), func_get_args());
+        $arrayableItems = array_map(fn ($items) => $this->getArrayableItems($items), \func_get_args());
 
-        $params = array_merge([fn () => $this->newInstance(func_get_args()), $this->items], $arrayableItems);
+        $params = array_merge([fn () => $this->newInstance(\func_get_args()), $this->items], $arrayableItems);
 
         return $this->newInstance(array_map(...$params));
     }
@@ -1946,7 +1946,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function count(): int
     {
-        return count($this->items);
+        return \count($this->items);
     }
 
     /**
@@ -2012,7 +2012,7 @@ class Collection implements ArrayAccess, CanBeEscapedWhenCastToString, Enumerabl
      */
     public function offsetSet($offset, $value): void
     {
-        if (is_null($offset)) {
+        if (\is_null($offset)) {
             $this->items[] = $value;
         } else {
             $this->items[$offset] = $value;

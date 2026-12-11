@@ -59,7 +59,7 @@ class AuthenticationException extends Exception
         }
 
         if (static::$redirectToCallback) {
-            return call_user_func(static::$redirectToCallback, $request);
+            return \call_user_func(static::$redirectToCallback, $request);
         }
     }
 

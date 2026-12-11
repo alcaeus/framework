@@ -124,7 +124,7 @@ class TranslatorTest extends TestCase
     #[DataProvider('greetingChoiceDataProvider')]
     public function testItCanHandleChoice(int $count, string $expected, ?string $locale = null)
     {
-        if (! is_null($locale)) {
+        if (! \is_null($locale)) {
             $this->app->setLocale($locale);
         }
 
@@ -139,7 +139,7 @@ class TranslatorTest extends TestCase
     #[DataProvider('greetingChoiceDataProvider')]
     public function testItCanHandleChoiceWithChoiceSeparatorInReplaceString(int $count, string $expected, ?string $locale = null)
     {
-        if (! is_null($locale)) {
+        if (! \is_null($locale)) {
             $this->app->setLocale($locale);
         }
 

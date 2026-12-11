@@ -37,7 +37,7 @@ class FoundationApplicationBuilderTest extends TestCase
     {
         $app = Application::configure()->create();
 
-        $this->assertSame(dirname(__DIR__, 2), $app->basePath());
+        $this->assertSame(\dirname(__DIR__, 2), $app->basePath());
     }
 
     public function testStoragePathWithGlobalEnvVariable()

@@ -917,13 +917,13 @@ class ContainerTest extends TestCase
     public function testChecksForMoreSpecificEnvironmentBeforeFallingBackToDefault(): void
     {
         $container = new Container;
-        $container->resolveEnvironmentUsing(fn ($env) => in_array('prod', $env));
+        $container->resolveEnvironmentUsing(fn ($env) => \in_array('prod', $env));
 
         $instance = $container->make(WildcardAndProdInterface::class);
 
         $this->assertInstanceOf(ProdConcrete::class, $instance);
         $container->flush();
-        $container->resolveEnvironmentUsing(fn ($env) => in_array('some_string', $env));
+        $container->resolveEnvironmentUsing(fn ($env) => \in_array('some_string', $env));
         $instance = $container->make(WildcardAndProdInterface::class);
         $this->assertInstanceOf(FallbackConcrete::class, $instance);
     }
@@ -931,7 +931,7 @@ class ContainerTest extends TestCase
     public function testCanPassAStringForEnvironmentEnvironment(): void
     {
         $container = new Container;
-        $container->resolveEnvironmentUsing(fn ($env) => in_array('cli', $env));
+        $container->resolveEnvironmentUsing(fn ($env) => \in_array('cli', $env));
 
         $instance = $container->make(CliOnlyInterface::class);
 
@@ -960,13 +960,13 @@ class ContainerTest extends TestCase
     public function testFlushResetsEnvironmentResolverAndCheckedBindings(): void
     {
         $container = new Container;
-        $container->resolveEnvironmentUsing(fn ($environments) => in_array('prod', $environments));
+        $container->resolveEnvironmentUsing(fn ($environments) => \in_array('prod', $environments));
 
         $first = $container->make(MultiEnvInterface::class);
         $this->assertInstanceOf(ProdConcrete::class, $first);
 
         $container->flush();
-        $container->resolveEnvironmentUsing(fn (array $environments) => in_array('dev', $environments));
+        $container->resolveEnvironmentUsing(fn (array $environments) => \in_array('dev', $environments));
 
         $second = $container->make(MultiEnvInterface::class);
         $this->assertInstanceOf(DevConcrete::class, $second);
@@ -1047,7 +1047,7 @@ class ContainerTest extends TestCase
     public function testBindAndBindWhenResolveInDeclarationOrder(): void
     {
         $container = new Container;
-        $container->resolveEnvironmentUsing(fn ($environments) => in_array('foobar', (array) $environments));
+        $container->resolveEnvironmentUsing(fn ($environments) => \in_array('foobar', (array) $environments));
 
         $instance = $container->make(BindBeforeBindWhenInterface::class);
 

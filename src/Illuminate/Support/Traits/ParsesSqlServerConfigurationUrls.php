@@ -58,7 +58,7 @@ trait ParsesSqlServerConfigurationUrls
             'database' => $options['database'] ?? null,
             'host' => $host,
             'port' => $port,
-        ], fn ($value): bool => ! is_null($value)));
+        ], fn ($value): bool => ! \is_null($value)));
     }
 
     /**
@@ -72,13 +72,13 @@ trait ParsesSqlServerConfigurationUrls
         $configuration = [];
 
         foreach (static::$sqlServerDsnOptionAliases as $option => $alias) {
-            if (array_key_exists($option, $options)) {
+            if (\array_key_exists($option, $options)) {
                 $configuration[$alias] = $options[$option];
             }
         }
 
         foreach (['connectionpooling', 'multipleactiveresultsets'] as $option) {
-            if (array_key_exists($option, $options)) {
+            if (\array_key_exists($option, $options)) {
                 $configuration[static::$sqlServerDsnOptionAliases[$option]] = filter_var($options[$option], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? $options[$option];
             }
         }
@@ -100,7 +100,7 @@ trait ParsesSqlServerConfigurationUrls
     {
         preg_match_all(
             '#(?:^|;)\s*([^=;]+?)\s*=\s*(\{(?:[^}]|}})*\}|[^;]*)#',
-            substr($dsn, strlen('sqlsrv:')),
+            substr($dsn, \strlen('sqlsrv:')),
             $matches,
             PREG_SET_ORDER
         );
@@ -128,7 +128,7 @@ trait ParsesSqlServerConfigurationUrls
      */
     protected function parseSqlServerDsnServer($server)
     {
-        if (is_null($server)) {
+        if (\is_null($server)) {
             return [null, null];
         }
 

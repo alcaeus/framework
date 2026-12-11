@@ -69,7 +69,7 @@ class CursorPaginator extends AbstractCursorPaginator implements Arrayable, Arra
 
         $this->items = $this->items->slice(0, $this->perPage);
 
-        if (! is_null($this->cursor) && $this->cursor->pointsToPreviousItems()) {
+        if (! \is_null($this->cursor) && $this->cursor->pointsToPreviousItems()) {
             $this->items = $this->items->reverse();
         }
 
@@ -109,9 +109,9 @@ class CursorPaginator extends AbstractCursorPaginator implements Arrayable, Arra
      */
     public function hasMorePages()
     {
-        return (is_null($this->cursor) && $this->hasMore) ||
-            (! is_null($this->cursor) && $this->cursor->pointsToNextItems() && $this->hasMore) ||
-            (! is_null($this->cursor) && $this->cursor->pointsToPreviousItems());
+        return (\is_null($this->cursor) && $this->hasMore) ||
+            (! \is_null($this->cursor) && $this->cursor->pointsToNextItems() && $this->hasMore) ||
+            (! \is_null($this->cursor) && $this->cursor->pointsToPreviousItems());
     }
 
     /**
@@ -131,7 +131,7 @@ class CursorPaginator extends AbstractCursorPaginator implements Arrayable, Arra
      */
     public function onFirstPage()
     {
-        return is_null($this->cursor) || ($this->cursor->pointsToPreviousItems() && ! $this->hasMore);
+        return \is_null($this->cursor) || ($this->cursor->pointsToPreviousItems() && ! $this->hasMore);
     }
 
     /**

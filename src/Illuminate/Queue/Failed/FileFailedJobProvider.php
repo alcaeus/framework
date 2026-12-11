@@ -71,7 +71,7 @@ class FileFailedJobProvider implements CountableFailedJobProvider, FailedJobProv
                 'failed_at_timestamp' => $failedAt->getTimestamp(),
             ]);
 
-            $this->write(array_slice($jobs, 0, $this->limit));
+            $this->write(\array_slice($jobs, 0, $this->limit));
 
             return $id;
         });
@@ -86,7 +86,7 @@ class FileFailedJobProvider implements CountableFailedJobProvider, FailedJobProv
     public function ids($queue = null)
     {
         return (new Collection($this->all()))
-            ->when(! is_null($queue), fn ($collect) => $collect->where('queue', $queue))
+            ->when(! \is_null($queue), fn ($collect) => $collect->where('queue', $queue))
             ->pluck('id')
             ->all();
     }
@@ -127,7 +127,7 @@ class FileFailedJobProvider implements CountableFailedJobProvider, FailedJobProv
                 ->values()
                 ->all());
 
-            return count($jobs) !== count($pruned);
+            return \count($jobs) !== \count($pruned);
         });
     }
 
@@ -145,7 +145,7 @@ class FileFailedJobProvider implements CountableFailedJobProvider, FailedJobProv
         $this->lock(function () use ($before, $queue): void {
             $this->write((new Collection($this->read()))
                 ->reject(fn ($job): bool => $job->failed_at_timestamp <= $before
-                    && (is_null($queue) || $job->queue === $queue))
+                    && (\is_null($queue) || $job->queue === $queue))
                 ->values()
                 ->all()
             );
@@ -168,7 +168,7 @@ class FileFailedJobProvider implements CountableFailedJobProvider, FailedJobProv
                 ->all()
             );
 
-            return count($jobs) - count($prunedJobs);
+            return \count($jobs) - \count($prunedJobs);
         });
     }
 
@@ -212,7 +212,7 @@ class FileFailedJobProvider implements CountableFailedJobProvider, FailedJobProv
 
         $content = json_decode($content);
 
-        return is_array($content) ? $content : [];
+        return \is_array($content) ? $content : [];
     }
 
     /**
@@ -238,7 +238,7 @@ class FileFailedJobProvider implements CountableFailedJobProvider, FailedJobProv
     public function count($connection = null, $queue = null)
     {
         if (($connection ?? $queue) === null) {
-            return count($this->read());
+            return \count($this->read());
         }
 
         return (new Collection($this->read()))

@@ -67,7 +67,7 @@ class SoftDeletedInDatabase extends Constraint
      */
     public function failureDescription($table): string
     {
-        return sprintf(
+        return \sprintf(
             "any soft deleted row in the table [%s] matches the attributes %s.\n\n%s",
             $table, $this->toString(), $this->getAdditionalInfo($table)
         );
@@ -92,7 +92,7 @@ class SoftDeletedInDatabase extends Constraint
         $description = 'Found: '.json_encode($results, JSON_PRETTY_PRINT);
 
         if ($query->count() > $this->show) {
-            $description .= sprintf(' and %s others', $query->count() - $this->show);
+            $description .= \sprintf(' and %s others', $query->count() - $this->show);
         }
 
         return $description;

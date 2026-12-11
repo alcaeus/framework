@@ -91,7 +91,7 @@ class ArgonHasher extends AbstractHasher implements HasherContract
      */
     public function check(#[\SensitiveParameter] $value, $hashedValue, array $options = [])
     {
-        if (is_null($hashedValue) || (string) $hashedValue === '') {
+        if (\is_null($hashedValue) || (string) $hashedValue === '') {
             return false;
         }
 
@@ -149,9 +149,9 @@ class ArgonHasher extends AbstractHasher implements HasherContract
         ['options' => $options] = $this->info($hashedValue);
 
         if (
-            ! is_int($options['memory_cost'] ?? null) ||
-            ! is_int($options['time_cost'] ?? null) ||
-            ! is_int($options['threads'] ?? null)
+            ! \is_int($options['memory_cost'] ?? null) ||
+            ! \is_int($options['time_cost'] ?? null) ||
+            ! \is_int($options['threads'] ?? null)
         ) {
             return false;
         }
@@ -230,7 +230,7 @@ class ArgonHasher extends AbstractHasher implements HasherContract
      */
     protected function threads(array $options)
     {
-        if (defined('PASSWORD_ARGON2_PROVIDER') && PASSWORD_ARGON2_PROVIDER === 'sodium') {
+        if (\defined('PASSWORD_ARGON2_PROVIDER') && PASSWORD_ARGON2_PROVIDER === 'sodium') {
             return 1;
         }
 

@@ -14,7 +14,7 @@ this is a comment
 --}}';
         $this->assertEmpty($this->compiler->compileString($string));
 
-        $string = sprintf('{{-- this is an %s long comment --}}', str_repeat('extremely ', 1000));
+        $string = \sprintf('{{-- this is an %s long comment --}}', str_repeat('extremely ', 1000));
         $this->assertEmpty($this->compiler->compileString($string));
     }
 

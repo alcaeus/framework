@@ -274,7 +274,7 @@ class ReadThroughFilesystemAdapter implements FilesystemAdapter
         try {
             $this->primary->writeStream($destination, $stream, $config->toArray());
         } finally {
-            if (is_resource($stream)) {
+            if (\is_resource($stream)) {
                 fclose($stream);
             }
         }

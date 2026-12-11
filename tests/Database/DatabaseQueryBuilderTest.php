@@ -4248,7 +4248,7 @@ class DatabaseQueryBuilderTest extends TestCase
         $builder->expects('first')->times(3)->resolves(function ($requested) use (&$columns, $data) {
             $columns[] = $requested;
 
-            return count($columns) === 3 ? null : $data;
+            return \count($columns) === 3 ? null : $data;
         });
 
         $this->assertSame($data, $builder->findOr(1, fn (): string => 'callback result'));

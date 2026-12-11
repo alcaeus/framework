@@ -190,7 +190,7 @@ class FailoverQueue extends Queue implements QueueContract
      */
     public function push($job, $data = '', $queue = null)
     {
-        return $this->attemptOnAllConnections(__FUNCTION__, func_get_args(), $job);
+        return $this->attemptOnAllConnections(__FUNCTION__, \func_get_args(), $job);
     }
 
     /**
@@ -202,7 +202,7 @@ class FailoverQueue extends Queue implements QueueContract
      */
     public function pushRaw($payload, $queue = null, array $options = [])
     {
-        return $this->attemptOnAllConnections(__FUNCTION__, func_get_args());
+        return $this->attemptOnAllConnections(__FUNCTION__, \func_get_args());
     }
 
     /**
@@ -216,7 +216,7 @@ class FailoverQueue extends Queue implements QueueContract
      */
     public function later($delay, $job, $data = '', $queue = null)
     {
-        return $this->attemptOnAllConnections(__FUNCTION__, func_get_args(), $job);
+        return $this->attemptOnAllConnections(__FUNCTION__, \func_get_args(), $job);
     }
 
     /**
@@ -230,7 +230,7 @@ class FailoverQueue extends Queue implements QueueContract
     public function bulk($jobs, $data = '', $queue = null)
     {
         foreach ((array) $jobs as $job) {
-            $delay = is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
+            $delay = \is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
 
             if (isset($delay)) {
                 $this->later($delay, $job, $data, $queue);
@@ -272,7 +272,7 @@ class FailoverQueue extends Queue implements QueueContract
 
                     $failedQueues[] = $connection;
 
-                    if ($job !== null && ! in_array($connection, $this->failingQueues)) {
+                    if ($job !== null && ! \in_array($connection, $this->failingQueues)) {
                         $this->events->dispatch(new QueueFailedOver($connection, $job, $e));
                     }
                 }

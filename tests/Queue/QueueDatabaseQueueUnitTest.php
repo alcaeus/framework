@@ -52,7 +52,7 @@ class QueueDatabaseQueueUnitTest extends TestCase
         $class = new ReflectionClass(DatabaseQueue::class);
         $record = $class->getMethod('buildDatabaseRecord')->invoke($queue, 'queue', 'any_payload', 0);
         $this->assertArrayHasKey('payload', $record);
-        $this->assertArrayHasKey('payload', array_slice($record, -1, 1, true));
+        $this->assertArrayHasKey('payload', \array_slice($record, -1, 1, true));
     }
 
     public function testGetLockForPoppingIsCached()

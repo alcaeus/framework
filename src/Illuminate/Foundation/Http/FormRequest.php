@@ -252,7 +252,7 @@ class FormRequest extends Request implements ValidatesWhenResolved
         foreach ($input as $key => $value) {
             $key = $prefix.str_replace('.', '\.', (string) $key);
 
-            if (is_array($value) && $value !== []) {
+            if (\is_array($value) && $value !== []) {
                 $keys = array_merge($keys, $this->dotInputKeys($value, $key.'.'));
             } else {
                 $keys[] = $key;
@@ -362,7 +362,7 @@ class FormRequest extends Request implements ValidatesWhenResolved
      */
     public function safe(?array $keys = null)
     {
-        return is_array($keys)
+        return \is_array($keys)
             ? $this->validator->safe()->only($keys)
             : $this->validator->safe();
     }

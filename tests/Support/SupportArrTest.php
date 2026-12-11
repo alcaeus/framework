@@ -913,23 +913,23 @@ class SupportArrTest extends TestCase
 
     public function testEvery()
     {
-        $this->assertFalse(Arr::every([1, 2], fn ($value, $key) => is_string($value)));
-        $this->assertFalse(Arr::every(['foo', 2], fn ($value, $key) => is_string($value)));
-        $this->assertTrue(Arr::every(['foo', 'bar'], fn ($value, $key) => is_string($value)));
+        $this->assertFalse(Arr::every([1, 2], fn ($value, $key) => \is_string($value)));
+        $this->assertFalse(Arr::every(['foo', 2], fn ($value, $key) => \is_string($value)));
+        $this->assertTrue(Arr::every(['foo', 'bar'], fn ($value, $key) => \is_string($value)));
     }
 
     public function testEveryAcceptsIterables()
     {
         $items = new ArrayIterator(['first' => 1, 'second' => 2]);
 
-        $this->assertTrue(Arr::every($items, fn ($value, $key): bool => is_string($key) && $value > 0));
+        $this->assertTrue(Arr::every($items, fn ($value, $key): bool => \is_string($key) && $value > 0));
     }
 
     public function testSome()
     {
-        $this->assertFalse(Arr::some([1, 2], fn ($value, $key) => is_string($value)));
-        $this->assertTrue(Arr::some(['foo', 2], fn ($value, $key) => is_string($value)));
-        $this->assertTrue(Arr::some(['foo', 'bar'], fn ($value, $key) => is_string($value)));
+        $this->assertFalse(Arr::some([1, 2], fn ($value, $key) => \is_string($value)));
+        $this->assertTrue(Arr::some(['foo', 2], fn ($value, $key) => \is_string($value)));
+        $this->assertTrue(Arr::some(['foo', 'bar'], fn ($value, $key) => \is_string($value)));
     }
 
     public function testSomeAcceptsIterables()
@@ -1693,7 +1693,7 @@ class SupportArrTest extends TestCase
         $array = [100, '200', 300, '400', 500];
 
         $array = Arr::where($array, function ($value, $key): bool {
-            return is_string($value);
+            return \is_string($value);
         });
 
         $this->assertEquals([1 => '200', 3 => '400'], $array);

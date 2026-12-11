@@ -71,7 +71,7 @@ class ClearCommand extends Command
         $count = $queues->reduce(fn ($carry, $name) => $carry + $queue->clear($name), 0);
 
         $this->components->info(
-            sprintf('Cleared %s %s from the [%s] %s', $count, Str::plural('job', $count), $queues->implode(', '), Str::plural('queue', $queues->count()))
+            \sprintf('Cleared %s %s from the [%s] %s', $count, Str::plural('job', $count), $queues->implode(', '), Str::plural('queue', $queues->count()))
         );
 
         return self::SUCCESS;

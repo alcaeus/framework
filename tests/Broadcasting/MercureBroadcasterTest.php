@@ -295,7 +295,7 @@ class MercureBroadcasterTest extends TestCase
     public function testBroadcastOmitsTheSocketKeyFromTheEnvelopeWhenAbsent()
     {
         $this->hub->expects('publish')->with(Argument::satisfies(function (Update $update): bool {
-            return ! array_key_exists('socket', json_decode($update->getData(), true));
+            return ! \array_key_exists('socket', json_decode($update->getData(), true));
         }));
 
         $this->broadcaster->broadcast(['news'], 'Tick', ['time' => 'now']);
@@ -729,7 +729,7 @@ class MercureBroadcasterTest extends TestCase
             'channel_names' => $channelNames,
         ]);
 
-        $request->setUserResolver(fn (): ?GenericBroadcastingTestUser => is_null($userId) ? null : new GenericBroadcastingTestUser($userId));
+        $request->setUserResolver(fn (): ?GenericBroadcastingTestUser => \is_null($userId) ? null : new GenericBroadcastingTestUser($userId));
 
         return $request;
     }
@@ -753,7 +753,7 @@ class MercureBroadcasterTest extends TestCase
 
         return json_decode(base64_decode(str_pad(
             strtr($payload, '-_', '+/'),
-            strlen($payload) + (4 - strlen($payload) % 4) % 4,
+            \strlen($payload) + (4 - \strlen($payload) % 4) % 4,
             '='
         )), true);
     }

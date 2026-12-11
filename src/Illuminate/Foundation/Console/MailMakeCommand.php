@@ -91,14 +91,14 @@ class MailMakeCommand extends GeneratorCommand
         );
 
         if ($this->files->exists($path)) {
-            return $this->components->error(sprintf('%s [%s] already exists.', 'Markdown view', $path));
+            return $this->components->error(\sprintf('%s [%s] already exists.', 'Markdown view', $path));
         }
 
-        $this->files->ensureDirectoryExists(dirname($path));
+        $this->files->ensureDirectoryExists(\dirname($path));
 
         $this->files->put($path, file_get_contents(__DIR__.'/stubs/markdown.stub'));
 
-        $this->components->info(sprintf('%s [%s] created successfully.', 'Markdown view', $path));
+        $this->components->info(\sprintf('%s [%s] created successfully.', 'Markdown view', $path));
     }
 
     /**
@@ -119,10 +119,10 @@ class MailMakeCommand extends GeneratorCommand
         );
 
         if ($this->files->exists($path)) {
-            return $this->components->error(sprintf('%s [%s] already exists.', 'View', $path));
+            return $this->components->error(\sprintf('%s [%s] already exists.', 'View', $path));
         }
 
-        $this->files->ensureDirectoryExists(dirname($path));
+        $this->files->ensureDirectoryExists(\dirname($path));
 
         $stub = str_replace(
             '{{ quote }}',
@@ -132,7 +132,7 @@ class MailMakeCommand extends GeneratorCommand
 
         $this->files->put($path, $stub);
 
-        $this->components->info(sprintf('%s [%s] created successfully.', 'View', $path));
+        $this->components->info(\sprintf('%s [%s] created successfully.', 'View', $path));
     }
 
     /**

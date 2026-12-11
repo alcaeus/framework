@@ -42,7 +42,7 @@ class LazyPromise implements PromiseInterface
             throw new RuntimeException('Promise already built');
         }
 
-        $this->guzzlePromise = call_user_func($this->promiseBuilder);
+        $this->guzzlePromise = \call_user_func($this->promiseBuilder);
 
         foreach ($this->pending as $pendingCallback) {
             $pendingCallback($this->guzzlePromise);

@@ -236,7 +236,7 @@ class UncheckedRecallerSessionGuard extends SessionGuard
 
         $this->recallAttempted = true;
 
-        $this->viaRemember = ! is_null($user = $this->provider->retrieveByToken(
+        $this->viaRemember = ! \is_null($user = $this->provider->retrieveByToken(
             $recaller->id(), $recaller->token()
         ));
 

@@ -86,7 +86,7 @@ class FilesystemTest extends TestCase
 
     public function testSharedGetReadsEntireStreamEvenWhenReadIsPartial(): void
     {
-        if (! in_array('partialread', stream_get_wrappers(), true)) {
+        if (! \in_array('partialread', stream_get_wrappers(), true)) {
             stream_wrapper_register('partialread', PartialReadStreamWrapper::class);
         }
 
@@ -97,13 +97,13 @@ class FilesystemTest extends TestCase
 
         $contents = $fs->sharedGet('partialread://test');
 
-        $this->assertSame(strlen($payload), strlen($contents));
+        $this->assertSame(\strlen($payload), \strlen($contents));
         $this->assertSame($payload, $contents);
     }
 
     protected function tearDown(): void
     {
-        if (in_array('partialread', stream_get_wrappers(), true)) {
+        if (\in_array('partialread', stream_get_wrappers(), true)) {
             @stream_wrapper_unregister('partialread');
         }
 
@@ -138,24 +138,24 @@ class PartialReadStreamWrapper
         $count = min($count, 8192);
 
         $chunk = substr(self::$data, $this->pos, $count);
-        $this->pos += strlen($chunk);
+        $this->pos += \strlen($chunk);
 
         return $chunk;
     }
 
     public function stream_eof(): bool
     {
-        return $this->pos >= strlen(self::$data);
+        return $this->pos >= \strlen(self::$data);
     }
 
     public function stream_stat(): array
     {
-        return ['size' => strlen(self::$data)];
+        return ['size' => \strlen(self::$data)];
     }
 
     public function url_stat($path, $flags): array
     {
-        return ['size' => strlen(self::$data)];
+        return ['size' => \strlen(self::$data)];
     }
 
     /**

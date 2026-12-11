@@ -49,7 +49,7 @@ class FakeRedisCluster
 
     public function _masters()
     {
-        $index = min($this->mastersRequested++, count($this->masters) - 1);
+        $index = min($this->mastersRequested++, \count($this->masters) - 1);
 
         return $this->masters[$index];
     }

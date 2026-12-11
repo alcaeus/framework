@@ -62,13 +62,13 @@ trait HasGlobalScopes
      */
     public static function addGlobalScope($scope, $implementation = null)
     {
-        if (is_string($scope) && ($implementation instanceof Closure || $implementation instanceof Scope)) {
+        if (\is_string($scope) && ($implementation instanceof Closure || $implementation instanceof Scope)) {
             return static::$globalScopes[static::class][$scope] = $implementation;
         } elseif ($scope instanceof Closure) {
             return static::$globalScopes[static::class][spl_object_id($scope)] = $scope;
         } elseif ($scope instanceof Scope) {
             return static::$globalScopes[static::class][$scope::class] = $scope;
-        } elseif (is_string($scope) && class_exists($scope) && is_subclass_of($scope, Scope::class)) {
+        } elseif (\is_string($scope) && class_exists($scope) && is_subclass_of($scope, Scope::class)) {
             return static::$globalScopes[static::class][$scope] = new $scope;
         }
 
@@ -83,7 +83,7 @@ trait HasGlobalScopes
     public static function addGlobalScopes(array $scopes)
     {
         foreach ($scopes as $key => $scope) {
-            if (is_string($key)) {
+            if (\is_string($key)) {
                 static::addGlobalScope($key, $scope);
             } else {
                 static::addGlobalScope($scope);
@@ -99,7 +99,7 @@ trait HasGlobalScopes
      */
     public static function hasGlobalScope($scope)
     {
-        return ! is_null(static::getGlobalScope($scope));
+        return ! \is_null(static::getGlobalScope($scope));
     }
 
     /**
@@ -110,7 +110,7 @@ trait HasGlobalScopes
      */
     public static function getGlobalScope($scope)
     {
-        if (is_string($scope)) {
+        if (\is_string($scope)) {
             return Arr::get(static::$globalScopes, static::class.'.'.$scope);
         }
 

@@ -204,7 +204,7 @@ trait EnumeratesValues
         $callback = $this->valueRetriever($callback);
 
         $reduced = $this->reduce(static function (&$reduce, $value) use ($callback) {
-            if (! is_null($resolved = $callback($value))) {
+            if (! \is_null($resolved = $callback($value))) {
                 $reduce[0] += $resolved;
                 $reduce[1]++;
             }
@@ -236,7 +236,7 @@ trait EnumeratesValues
      */
     public function some($key, $operator = null, $value = null)
     {
-        return $this->contains(...func_get_args());
+        return $this->contains(...\func_get_args());
     }
 
     /**
@@ -305,7 +305,7 @@ trait EnumeratesValues
      */
     public function every($key, $operator = null, $value = null)
     {
-        if (func_num_args() === 1) {
+        if (\func_num_args() === 1) {
             $callback = $this->valueRetriever($key);
 
             foreach ($this as $k => $v) {
@@ -317,7 +317,7 @@ trait EnumeratesValues
             return true;
         }
 
-        return $this->every($this->operatorForWhere(...func_get_args()));
+        return $this->every($this->operatorForWhere(...\func_get_args()));
     }
 
     /**
@@ -330,7 +330,7 @@ trait EnumeratesValues
      */
     public function firstWhere($key, $operator = null, $value = null)
     {
-        return $this->first($this->operatorForWhere(...func_get_args()));
+        return $this->first($this->operatorForWhere(...\func_get_args()));
     }
 
     /**
@@ -342,8 +342,8 @@ trait EnumeratesValues
      */
     public function hasMany($key = null, $operator = null, $value = null): bool
     {
-        $filter = func_num_args() > 1
-            ? $this->operatorForWhere(...func_get_args())
+        $filter = \func_num_args() > 1
+            ? $this->operatorForWhere(...\func_get_args())
             : $key;
 
         return $this
@@ -383,7 +383,7 @@ trait EnumeratesValues
      */
     public function ensure($type)
     {
-        $allowedTypes = is_array($type) ? $type : [$type];
+        $allowedTypes = \is_array($type) ? $type : [$type];
 
         return $this->each(function ($item, $index) use ($allowedTypes): bool {
             $itemType = get_debug_type($item);
@@ -395,7 +395,7 @@ trait EnumeratesValues
             }
 
             throw new UnexpectedValueException(
-                sprintf("Collection should only include [%s] items, but '%s' found at position %d.", implode(', ', $allowedTypes), $itemType, $index)
+                \sprintf("Collection should only include [%s] items, but '%s' found at position %d.", implode(', ', $allowedTypes), $itemType, $index)
             );
         });
     }
@@ -495,8 +495,8 @@ trait EnumeratesValues
         $callback = $this->valueRetriever($callback);
 
         return $this->map(fn ($value) => $callback($value))
-            ->reject(fn ($value) => is_null($value))
-            ->reduce(fn ($result, $value) => is_null($result) || $value < $result ? $value : $result);
+            ->reject(fn ($value) => \is_null($value))
+            ->reduce(fn ($result, $value) => \is_null($result) || $value < $result ? $value : $result);
     }
 
     /**
@@ -511,10 +511,10 @@ trait EnumeratesValues
     {
         $callback = $this->valueRetriever($callback);
 
-        return $this->reject(fn ($value) => is_null($value))->reduce(function ($result, $item) use ($callback) {
+        return $this->reject(fn ($value) => \is_null($value))->reduce(function ($result, $item) use ($callback) {
             $value = $callback($item);
 
-            return is_null($result) || $value > $result ? $value : $result;
+            return \is_null($result) || $value > $result ? $value : $result;
         });
     }
 
@@ -542,9 +542,9 @@ trait EnumeratesValues
      */
     public function partition($key, $operator = null, $value = null)
     {
-        $callback = func_num_args() === 1
+        $callback = \func_num_args() === 1
             ? $this->valueRetriever($key)
-            : $this->operatorForWhere(...func_get_args());
+            : $this->operatorForWhere(...\func_get_args());
 
         [$passed, $failed] = Arr::partition($this->getIterator(), $callback);
 
@@ -579,7 +579,7 @@ trait EnumeratesValues
      */
     public function sum($callback = null)
     {
-        $callback = is_null($callback)
+        $callback = \is_null($callback)
             ? $this->identity()
             : $this->valueRetriever($callback);
 
@@ -652,7 +652,7 @@ trait EnumeratesValues
      */
     public function where($key, $operator = null, $value = null)
     {
-        return $this->filter($this->operatorForWhere(...func_get_args()));
+        return $this->filter($this->operatorForWhere(...\func_get_args()));
     }
 
     /**
@@ -701,7 +701,7 @@ trait EnumeratesValues
     {
         $values = $this->getArrayableItems($values);
 
-        return $this->filter(fn ($item) => in_array(data_get($item, $key), $values, $strict));
+        return $this->filter(fn ($item) => \in_array(data_get($item, $key), $values, $strict));
     }
 
     /**
@@ -758,7 +758,7 @@ trait EnumeratesValues
     {
         $values = $this->getArrayableItems($values);
 
-        return $this->reject(fn ($item) => in_array(data_get($item, $key), $values, $strict));
+        return $this->reject(fn ($item) => \in_array(data_get($item, $key), $values, $strict));
     }
 
     /**
@@ -784,7 +784,7 @@ trait EnumeratesValues
     public function whereInstanceOf($type)
     {
         return $this->filter(function ($value) use ($type) {
-            if (is_array($type)) {
+            if (\is_array($type)) {
                 return array_any($type, fn ($classType): bool => $value instanceof $classType);
             }
 
@@ -884,12 +884,12 @@ trait EnumeratesValues
         $result = $initial;
 
         foreach ($this as $key => $value) {
-            $result = call_user_func_array($callback, array_merge($result, [$value, $key]));
+            $result = \call_user_func_array($callback, array_merge($result, [$value, $key]));
 
-            if (! is_array($result)) {
-                throw new UnexpectedValueException(sprintf(
+            if (! \is_array($result)) {
+                throw new UnexpectedValueException(\sprintf(
                     "%s::reduceSpread expects reducer to return an array, but got a '%s' instead.",
-                    class_basename(static::class), gettype($result)
+                    class_basename(static::class), \gettype($result)
                 ));
             }
         }
@@ -971,7 +971,7 @@ trait EnumeratesValues
         $exists = [];
 
         return $this->reject(function ($item, $key) use ($callback, $strict, &$exists) {
-            if (in_array($id = $callback($item, $key), $exists, $strict)) {
+            if (\in_array($id = $callback($item, $key), $exists, $strict)) {
                 return true;
             }
 
@@ -1105,7 +1105,7 @@ trait EnumeratesValues
      */
     public function __get($key)
     {
-        if (! in_array($key, static::$proxies)) {
+        if (! \in_array($key, static::$proxies)) {
             throw new Exception("Property [{$key}] does not exist on this collection instance.");
         }
 
@@ -1120,7 +1120,7 @@ trait EnumeratesValues
      */
     protected function getArrayableItems($items)
     {
-        return is_null($items) || is_scalar($items) || $items instanceof UnitEnum
+        return \is_null($items) || \is_scalar($items) || $items instanceof UnitEnum
             ? Arr::wrap($items)
             : Arr::from($items);
     }
@@ -1139,13 +1139,13 @@ trait EnumeratesValues
             return $key;
         }
 
-        if (func_num_args() === 1) {
+        if (\func_num_args() === 1) {
             $value = true;
 
             $operator = '=';
         }
 
-        if (func_num_args() === 2) {
+        if (\func_num_args() === 2) {
             $value = $operator;
 
             $operator = '=';
@@ -1157,14 +1157,14 @@ trait EnumeratesValues
 
             $strings = array_filter([$retrieved, $value], function ($value) {
                 return match (true) {
-                    is_string($value) => true,
+                    \is_string($value) => true,
                     $value instanceof \Stringable => true,
                     default => false,
                 };
             });
 
-            if (count($strings) < 2 && count(array_filter([$retrieved, $value], 'is_object')) == 1) {
-                return in_array($operator, ['!=', '<>', '!==']);
+            if (\count($strings) < 2 && \count(array_filter([$retrieved, $value], 'is_object')) == 1) {
+                return \in_array($operator, ['!=', '<>', '!==']);
             }
 
             switch ($operator) {
@@ -1192,7 +1192,7 @@ trait EnumeratesValues
      */
     protected function useAsCallable($value)
     {
-        return ! is_string($value) && is_callable($value);
+        return ! \is_string($value) && \is_callable($value);
     }
 
     /**

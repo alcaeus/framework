@@ -111,7 +111,7 @@ class AwsCredentialCache
                 $credentials = $repository()->get($key);
 
                 if ($credentials instanceof CredentialsInterface &&
-                    (is_null($credentials->getExpiration()) ||
+                    (\is_null($credentials->getExpiration()) ||
                         $credentials->getExpiration() - time() > static::REFRESH_WINDOW)) {
                     return $credentials;
                 }
@@ -141,7 +141,7 @@ class AwsCredentialCache
             function (CredentialsInterface $credentials) use ($key, $lock) {
                 $expiration = $credentials->getExpiration();
 
-                if (is_null($expiration)) {
+                if (\is_null($expiration)) {
                     $this->put($key, $credentials);
                 } elseif (($ttl = $expiration - time() - static::REFRESH_WINDOW) > 0) {
                     $this->put($key, $credentials, $ttl);

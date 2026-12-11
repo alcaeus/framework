@@ -227,7 +227,7 @@ class MigratorTest extends TestCase
             // method DB::withoutPretending() would not exists,
             // because nothing is executed in pretend mode.
             foreach ($tablesList as $table) {
-                if (in_array($table->name, ['sqlite_sequence', 'migrations'])) {
+                if (\in_array($table->name, ['sqlite_sequence', 'migrations'])) {
                     continue;
                 }
 

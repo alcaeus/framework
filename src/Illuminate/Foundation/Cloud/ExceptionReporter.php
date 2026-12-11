@@ -383,7 +383,7 @@ class ExceptionReporter
 
         [$scheme, $remainder] = explode(' ', $value, 2);
 
-        if (in_array(strtolower($scheme), [
+        if (\in_array(strtolower($scheme), [
             'basic',
             'bearer',
             'concealed',
@@ -499,7 +499,7 @@ class ExceptionReporter
     protected function redactRequestPayload(array $payload): array
     {
         return Arr::map($payload, function ($value, $key) {
-            if (is_array($value)) {
+            if (\is_array($value)) {
                 return $this->redactRequestPayload($value);
             }
 
@@ -514,8 +514,8 @@ class ExceptionReporter
      */
     protected function shouldRedactRequestPayloadField(string $field, mixed $value): bool
     {
-        return in_array($field, $this->config['redact_request_payload_fields'])
-            && is_scalar($value);
+        return \in_array($field, $this->config['redact_request_payload_fields'])
+            && \is_scalar($value);
     }
 
     /**
@@ -547,7 +547,7 @@ class ExceptionReporter
     protected function parseRequestFiles(array $files): array
     {
         return array_map(function ($file) {
-            if (is_array($file)) {
+            if (\is_array($file)) {
                 return $this->parseRequestFiles($file);
             }
 
@@ -654,7 +654,7 @@ class ExceptionReporter
 
             foreach ($this->currentConsoleInput()->getRawArguments() as $name => $value) {
                 // Skip the initial argument, which is the command name. We have already captured that above...
-                if ($name === 'command' || is_int($name)) {
+                if ($name === 'command' || \is_int($name)) {
                     continue;
                 }
 
@@ -697,8 +697,8 @@ class ExceptionReporter
     protected function consoleOptionTransformer(string $name): callable
     {
         return fn ($value) => match (true) {
-            is_bool($value) => $value ? "--{$name}" : "--no-{$name}",
-            is_null($value) => "--{$name}",
+            \is_bool($value) => $value ? "--{$name}" : "--no-{$name}",
+            \is_null($value) => "--{$name}",
             $this->shouldRedactConsoleInputValue($name) => "--{$name}={$this->redactValue($value)}",
             default => "--{$name}={$this->currentConsoleInput()->escapeToken($value)}",
         };
@@ -720,7 +720,7 @@ class ExceptionReporter
      */
     protected function shouldRedactConsoleInputValue(string $name): bool
     {
-        return in_array($name, $this->config['redact_command_input_fields']);
+        return \in_array($name, $this->config['redact_command_input_fields']);
     }
 
     /**
@@ -853,14 +853,14 @@ class ExceptionReporter
     {
         $name = $this->currentlyRunningScheduledTask->getSummaryForDisplay();
 
-        if (! in_array($name, ['Closure', 'Callback'])) {
+        if (! \in_array($name, ['Closure', 'Callback'])) {
             return $name;
         }
 
         return match (true) {
             $this->scheduledTaskCallback() instanceof Closure => $this->scheduledClosureTaskName($this->scheduledTaskCallback()),
-            is_string($this->scheduledTaskCallback()) => $this->scheduledTaskCallback(),
-            is_array($this->scheduledTaskCallback()) => is_string($this->scheduledTaskCallback()[0])
+            \is_string($this->scheduledTaskCallback()) => $this->scheduledTaskCallback(),
+            \is_array($this->scheduledTaskCallback()) => \is_string($this->scheduledTaskCallback()[0])
                 ? $this->scheduledTaskCallback()[0]
                 : $this->scheduledTaskCallback()[0]::class,
             default => $this->scheduledTaskCallback()::class,
@@ -874,7 +874,7 @@ class ExceptionReporter
     {
         $function = new ReflectionFunction($callback);
 
-        return sprintf(
+        return \sprintf(
             'Closure at: %s:%s',
             $this->normalizeBasePath($function->getFileName() ?: ''),
             $function->getStartLine(),
@@ -898,7 +898,7 @@ class ExceptionReporter
             }
 
             $command = Artisan::findCommand(
-                explode(' ', substr($this->scheduledTaskName(), strlen($prefix)))[0]
+                explode(' ', substr($this->scheduledTaskName(), \strlen($prefix)))[0]
             );
 
             return $command === null
@@ -915,11 +915,11 @@ class ExceptionReporter
     protected function scheduledCallbackTaskClass(): ?string
     {
         return match (true) {
-            is_object($this->scheduledTaskCallback()) => $this->scheduledTaskCallback()::class,
-            is_array($this->scheduledTaskCallback()) => is_string($this->scheduledTaskCallback()[0])
+            \is_object($this->scheduledTaskCallback()) => $this->scheduledTaskCallback()::class,
+            \is_array($this->scheduledTaskCallback()) => \is_string($this->scheduledTaskCallback()[0])
                 ? $this->scheduledTaskCallback()[0]
                 : $this->scheduledTaskCallback()[0]::class,
-            is_string($this->scheduledTaskCallback()) => class_exists($class = explode('@', $this->scheduledTaskCallback())[0])
+            \is_string($this->scheduledTaskCallback()) => class_exists($class = explode('@', $this->scheduledTaskCallback())[0])
                 ? $class
                 : null,
             default => null,
@@ -1219,7 +1219,7 @@ class ExceptionReporter
 
             $frame = $this->normalizeFrameFileAndLine($frame);
 
-            if (is_array($args = $frame['args'] ?? null)) {
+            if (\is_array($args = $frame['args'] ?? null)) {
                 $frame['args'] = [
                     'types' => array_map($this->argType(...), $args, array_keys($args)),
                 ];
@@ -1238,7 +1238,7 @@ class ExceptionReporter
      */
     protected function argType(mixed $argument, string|int $name): string|array
     {
-        $type = match (gettype($argument)) {
+        $type = match (\gettype($argument)) {
             'NULL' => 'null',
             'string' => 'string',
             'boolean' => 'bool',
@@ -1251,7 +1251,7 @@ class ExceptionReporter
             default => '[unknown]',
         };
 
-        return is_int($name) ? $type : [$name, $type];
+        return \is_int($name) ? $type : [$name, $type];
     }
 
     /**
@@ -1262,7 +1262,7 @@ class ExceptionReporter
      */
     protected function normalizeFrameFileAndLine(array $frame): array
     {
-        if (! is_string($frame['file'] ?? null)) {
+        if (! \is_string($frame['file'] ?? null)) {
             return $frame;
         }
 
@@ -1316,7 +1316,7 @@ class ExceptionReporter
      */
     protected function redactValue(string $value): string
     {
-        $length = strlen($value);
+        $length = \strlen($value);
 
         $bytes = $length === 1 ? 'byte' : 'bytes';
 
@@ -1332,7 +1332,7 @@ class ExceptionReporter
             return $path;
         }
 
-        return str_replace('\\', '/', substr($path, strlen($this->basePath)));
+        return str_replace('\\', '/', substr($path, \strlen($this->basePath)));
     }
 
     /**
@@ -1343,7 +1343,7 @@ class ExceptionReporter
         try {
             $microtime = match (true) {
                 $this->octaneRequestReceivedAt !== null => $this->octaneRequestReceivedAt,
-                defined('LARAVEL_START') => LARAVEL_START,
+                \defined('LARAVEL_START') => LARAVEL_START,
                 default => $_SERVER['REQUEST_TIME_FLOAT'],
             };
 

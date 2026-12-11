@@ -107,7 +107,7 @@ class CacheRedisTaggedCacheReadTest extends TestCase
                 ->getMock();
 
             $index = 0;
-            $pipeline->expects($this->exactly(count($keys)))->method('__call')
+            $pipeline->expects($this->exactly(\count($keys)))->method('__call')
                 ->willReturnCallback(function ($command, $arguments) use ($keys, &$index): void {
                     $this->assertSame('get', $command);
                     $this->assertSame([$keys[$index++]], $arguments);

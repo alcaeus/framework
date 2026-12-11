@@ -19,6 +19,6 @@ class Touches
      */
     public function __construct(array|string ...$relations)
     {
-        $this->relations = is_array($relations[0]) ? $relations[0] : $relations;
+        $this->relations = \is_array($relations[0]) ? $relations[0] : $relations;
     }
 }

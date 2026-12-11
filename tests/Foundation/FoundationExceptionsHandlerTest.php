@@ -960,7 +960,7 @@ class FoundationExceptionsHandlerTest extends TestCase
             {
                 $this->attempted++;
 
-                return parent::attempt(...func_get_args());
+                return parent::attempt(...\func_get_args());
             }
         });
         Carbon::setTestNow(Carbon::today());
@@ -1007,7 +1007,7 @@ class FoundationExceptionsHandlerTest extends TestCase
             {
                 $this->attempted++;
 
-                return parent::attempt(...func_get_args());
+                return parent::attempt(...\func_get_args());
             }
         });
 
@@ -1101,7 +1101,7 @@ class FakeErrorViewFactory implements ViewFactory
 
     public function exists($view)
     {
-        return in_array($view, $this->views, true);
+        return \in_array($view, $this->views, true);
     }
 
     public function make($view, $data = [], $mergeData = [])

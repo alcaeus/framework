@@ -21,7 +21,7 @@ class DistinctArrayItems implements ValidationRule
         );
 
         foreach ($items as $index => $item) {
-            if (in_array($item, array_slice($items, $index + 1), true)) {
+            if (\in_array($item, \array_slice($items, $index + 1), true)) {
                 $fail('validation.distinct')->translate();
 
                 return;
@@ -34,7 +34,7 @@ class DistinctArrayItems implements ValidationRule
      */
     public static function normalize(mixed $value): mixed
     {
-        if (! is_array($value)) {
+        if (! \is_array($value)) {
             return $value;
         }
 

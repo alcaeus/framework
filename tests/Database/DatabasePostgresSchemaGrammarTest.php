@@ -968,7 +968,7 @@ class DatabasePostgresSchemaGrammarTest extends TestCase
         $blueprint = new Blueprint($this->getConnection(), 'users');
         $blueprint->{$method}('created_at', $userPrecision);
         $statements = $blueprint->toSql();
-        $type = is_null($expected) ? $type : "{$type}({$expected})";
+        $type = \is_null($expected) ? $type : "{$type}({$expected})";
         $with = str_contains($method, 'Tz') ? 'with' : 'without';
         $this->assertCount(1, $statements);
         $this->assertSame("alter table \"users\" add column \"created_at\" {$type} {$with} time zone not null", $statements[0]);

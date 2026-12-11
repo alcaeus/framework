@@ -469,7 +469,7 @@ class PendingCommand
                 $this->expectedExitCode, $exitCode,
                 "Expected status code {$this->expectedExitCode} but received {$exitCode}."
             );
-        } elseif (! is_null($this->unexpectedExitCode)) {
+        } elseif (! \is_null($this->unexpectedExitCode)) {
             $this->test->assertNotEquals(
                 $this->unexpectedExitCode, $exitCode,
                 "Unexpected status code {$this->unexpectedExitCode} was received."
@@ -539,12 +539,12 @@ class PendingCommand
      */
     protected function mockConsoleOutput()
     {
-        $this->expectationCount = count($this->test->expectedOutput)
-            + count($this->test->expectedOutputSubstrings)
-            + count($this->test->unexpectedOutput)
-            + count($this->test->unexpectedOutputSubstrings)
-            + count($this->test->expectedQuestions)
-            + (int) ! is_null($this->test->expectsOutput);
+        $this->expectationCount = \count($this->test->expectedOutput)
+            + \count($this->test->expectedOutputSubstrings)
+            + \count($this->test->unexpectedOutput)
+            + \count($this->test->unexpectedOutputSubstrings)
+            + \count($this->test->expectedQuestions)
+            + (int) ! \is_null($this->test->expectsOutput);
 
         $output = new FakeOutputStyle(
             new ArrayInput($this->parameters),

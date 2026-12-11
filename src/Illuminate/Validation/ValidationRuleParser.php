@@ -90,11 +90,11 @@ class ValidationRuleParser
      */
     protected function explodeExplicitRule($rule, $attribute)
     {
-        if (is_string($rule)) {
+        if (\is_string($rule)) {
             return explode('|', $rule);
         }
 
-        if (is_object($rule)) {
+        if (\is_object($rule)) {
             if ($rule instanceof ArrayRule || $rule instanceof Date || $rule instanceof Numeric || $rule instanceof StringRule) {
                 return explode('|', (string) $rule);
             }
@@ -132,7 +132,7 @@ class ValidationRuleParser
             $rule = InvokableValidationRule::make($rule);
         }
 
-        if (! is_object($rule) ||
+        if (! \is_object($rule) ||
             $rule instanceof RuleContract ||
             $rule instanceof ParameterizedRule ||
             ($rule instanceof Exists && $rule->queryConditions()) ||
@@ -202,7 +202,7 @@ class ValidationRuleParser
      */
     public function mergeRules($results, $attribute, $rules = [])
     {
-        if (is_array($attribute)) {
+        if (\is_array($attribute)) {
             foreach ((array) $attribute as $innerAttribute => $innerRules) {
                 $results = $this->mergeRulesForAttribute($results, $innerAttribute, $innerRules);
             }
@@ -262,7 +262,7 @@ class ValidationRuleParser
             return [$rule, []];
         }
 
-        if (is_array($rule)) {
+        if (\is_array($rule)) {
             $rule = static::parseArrayRule($rule);
         } else {
             $rule = static::parseStringRule($rule);
@@ -280,7 +280,7 @@ class ValidationRuleParser
      */
     protected static function parseArrayRule(array $rule)
     {
-        return [Str::studly(trim(Arr::get($rule, 0, ''))), array_slice($rule, 1)];
+        return [Str::studly(trim(Arr::get($rule, 0, ''))), \array_slice($rule, 1)];
     }
 
     /**
@@ -325,7 +325,7 @@ class ValidationRuleParser
      */
     protected static function ruleIsRegex($rule)
     {
-        return in_array(strtolower($rule), ['regex', 'not_regex', 'notregex'], true);
+        return \in_array(strtolower($rule), ['regex', 'not_regex', 'notregex'], true);
     }
 
     /**
@@ -352,7 +352,7 @@ class ValidationRuleParser
     public static function filterConditionalRules($rules, array $data = [])
     {
         return (new Collection($rules))->mapWithKeys(function ($attributeRules, $attribute) use ($data): array {
-            if (! is_array($attributeRules) &&
+            if (! \is_array($attributeRules) &&
                 ! $attributeRules instanceof ConditionalRules) {
                 return [$attribute => $attributeRules];
             }

@@ -85,7 +85,7 @@ class Factory
     {
         $this->recording = true;
 
-        if (is_null($callback)) {
+        if (\is_null($callback)) {
             $this->fakeHandlers = ['*' => fn (): FakeProcessResult => new FakeProcessResult];
 
             return $this;
@@ -216,7 +216,7 @@ class Factory
      */
     public function assertRanInOrder(array $callbacks)
     {
-        $this->assertRanCount(count($callbacks));
+        $this->assertRanCount(\count($callbacks));
 
         foreach ($callbacks as $index => $callback) {
             $callback = $callback instanceof Closure
@@ -307,7 +307,7 @@ class Factory
      */
     public function pipe(callable|array $callback, ?callable $output = null)
     {
-        return is_array($callback)
+        return \is_array($callback)
             ? (new Pipe($this, fn ($pipe) => (new Collection($callback))->each(
                 fn ($command) => $pipe->command($command)
             )))->run(output: $output)

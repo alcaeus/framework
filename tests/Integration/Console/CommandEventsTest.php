@@ -36,7 +36,7 @@ class CommandEventsTest extends TestCase
     {
         $this->afterApplicationCreated(function (): void {
             $this->files = new Filesystem;
-            $this->logfile = storage_path(sprintf('logs/command_events_test_%s.log', (string) Str::random()));
+            $this->logfile = storage_path(\sprintf('logs/command_events_test_%s.log', (string) Str::random()));
         });
 
         $this->beforeApplicationDestroyed(function (): void {

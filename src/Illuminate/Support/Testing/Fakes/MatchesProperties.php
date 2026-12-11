@@ -13,7 +13,7 @@ trait MatchesProperties
      */
     protected function resolveTruthTest($callback)
     {
-        if (! is_array($callback) || is_callable($callback)) {
+        if (! \is_array($callback) || \is_callable($callback)) {
             return $callback;
         }
 

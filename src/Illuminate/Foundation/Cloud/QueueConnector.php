@@ -106,7 +106,7 @@ class QueueConnector implements ConnectorInterface
         Worker::$timedOutExitCode = 124;
 
         Worker::killUsing(function (int $status): void {
-            if (function_exists('pcntl_exec')) {
+            if (\function_exists('pcntl_exec')) {
                 @pcntl_exec('/bin/sh', ['-c', 'exit '.$status]);
             }
         });
@@ -127,7 +127,7 @@ class QueueConnector implements ConnectorInterface
         register_shutdown_function(function () use ($queue): void {
             static::$reservedMemory = null;
 
-            if (! is_null($error = error_get_last()) && in_array($error['type'], [E_COMPILE_ERROR, E_CORE_ERROR, E_ERROR, E_PARSE])) {
+            if (! \is_null($error = error_get_last()) && \in_array($error['type'], [E_COMPILE_ERROR, E_CORE_ERROR, E_ERROR, E_PARSE])) {
                 $queue->finishProcessingJob(default: 'released');
             }
         });

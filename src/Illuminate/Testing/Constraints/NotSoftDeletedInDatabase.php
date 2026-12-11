@@ -65,7 +65,7 @@ class NotSoftDeletedInDatabase extends Constraint
      */
     public function failureDescription($table): string
     {
-        return sprintf(
+        return \sprintf(
             "any existing row in the table [%s] matches the attributes %s.\n\n%s",
             $table, $this->toString(), $this->getAdditionalInfo($table)
         );
@@ -90,7 +90,7 @@ class NotSoftDeletedInDatabase extends Constraint
         $description = 'Found: '.json_encode($results, JSON_PRETTY_PRINT);
 
         if ($query->count() > $this->show) {
-            $description .= sprintf(' and %s others', $query->count() - $this->show);
+            $description .= \sprintf(' and %s others', $query->count() - $this->show);
         }
 
         return $description;

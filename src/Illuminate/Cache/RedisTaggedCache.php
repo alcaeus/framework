@@ -25,7 +25,7 @@ class RedisTaggedCache extends TaggedCache
     public function many(array $keys)
     {
         $defaults = (new Collection($keys))
-            ->mapWithKeys(fn ($value, $key): array => [is_string($key) ? $key : enum_value($value) => is_string($key) ? $value : null])
+            ->mapWithKeys(fn ($value, $key): array => [\is_string($key) ? $key : enum_value($value) => \is_string($key) ? $value : null])
             ->all();
 
         $taggedKeys = [];
@@ -89,7 +89,7 @@ class RedisTaggedCache extends TaggedCache
     {
         $key = enum_value($key);
 
-        if (is_null($ttl)) {
+        if (\is_null($ttl)) {
             return $this->forever($key, $value);
         }
 
@@ -238,7 +238,7 @@ class RedisTaggedCache extends TaggedCache
             foreach ($entries as $keysToBeDeleted) {
                 $connection->eval(
                     $script,
-                    count($keysToBeDeleted),
+                    \count($keysToBeDeleted),
                     ...$keysToBeDeleted,
                     ...[str_replace('-', '%-', $cachePrefix), $cachePrefix.$this->tags->tagId($name)]
                 );

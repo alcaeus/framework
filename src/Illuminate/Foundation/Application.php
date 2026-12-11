@@ -241,7 +241,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
     public static function configure(?string $basePath = null)
     {
         $basePath = match (true) {
-            is_string($basePath) => $basePath,
+            \is_string($basePath) => $basePath,
             default => static::inferBasePath(),
         };
 
@@ -262,7 +262,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
         return match (true) {
             isset($_ENV['APP_BASE_PATH']) => $_ENV['APP_BASE_PATH'],
             isset($_SERVER['APP_BASE_PATH']) => $_SERVER['APP_BASE_PATH'],
-            default => dirname(array_values(array_filter(
+            default => \dirname(array_values(array_filter(
                 array_keys(ClassLoader::getRegisteredLoaders()),
                 fn ($path): bool => ! str_starts_with($path, 'phar://'),
             ))[0]),
@@ -753,7 +753,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
     public function environment(...$environments)
     {
         if ($environments !== []) {
-            $patterns = is_array($environments[0]) ? $environments[0] : $environments;
+            $patterns = \is_array($environments[0]) ? $environments[0] : $environments;
 
             return Str::is(array_map(enum_value(...), $patterns), $this['env']);
         }
@@ -819,9 +819,9 @@ class Application extends Container implements ApplicationContract, CachesConfig
             return false;
         }
 
-        return in_array(
+        return \in_array(
             $_SERVER['argv'][1] ?? null,
-            is_array($commands[0]) ? $commands[0] : $commands
+            \is_array($commands[0]) ? $commands[0] : $commands
         );
     }
 
@@ -890,7 +890,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
         // If the given "provider" is a string, we will resolve it, passing in the
         // application instance automatically for the developer. This is simply
         // a more convenient way of specifying your service provider classes.
-        if (is_string($provider)) {
+        if (\is_string($provider)) {
             $provider = $this->resolveProvider($provider);
         }
 
@@ -907,7 +907,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
 
         if (property_exists($provider, 'singletons')) {
             foreach ($provider->singletons as $key => $value) {
-                $key = is_int($key) ? $value : $key;
+                $key = \is_int($key) ? $value : $key;
 
                 $this->singleton($key, $value);
             }
@@ -933,7 +933,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
      */
     public function getProvider($provider)
     {
-        $name = is_string($provider) ? $provider : $provider::class;
+        $name = \is_string($provider) ? $provider : $provider::class;
 
         return $this->serviceProviders[$name] ?? null;
     }
@@ -946,7 +946,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
      */
     public function getProviders($provider)
     {
-        $name = is_string($provider) ? $provider : $provider::class;
+        $name = \is_string($provider) ? $provider : $provider::class;
 
         return Arr::where($this->serviceProviders, fn ($value): bool => $value instanceof $name);
     }
@@ -1189,7 +1189,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
     {
         $index = 0;
 
-        while ($index < count($callbacks)) {
+        while ($index < \count($callbacks)) {
             $callbacks[$index]($this);
 
             $index++;
@@ -1375,7 +1375,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
      */
     protected function normalizeCachePath($key, $default)
     {
-        if (is_null($env = Env::get($key))) {
+        if (\is_null($env = Env::get($key))) {
             return $this->bootstrapPath($default);
         }
 
@@ -1458,7 +1458,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
     {
         $index = 0;
 
-        while ($index < count($this->terminatingCallbacks)) {
+        while ($index < \count($this->terminatingCallbacks)) {
             $this->call($this->terminatingCallbacks[$index]);
 
             $index++;
@@ -1709,7 +1709,7 @@ class Application extends Container implements ApplicationContract, CachesConfig
      */
     public function getNamespace()
     {
-        if (! is_null($this->namespace)) {
+        if (! \is_null($this->namespace)) {
             return $this->namespace;
         }
 

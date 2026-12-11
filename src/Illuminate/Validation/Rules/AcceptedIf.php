@@ -22,7 +22,7 @@ class AcceptedIf implements ParameterizedRule
     public function __construct(string $anotherField, string|int|float|bool|null|array $values)
     {
         $this->anotherField = $anotherField;
-        $this->values = is_array($values) ? $values : array_slice(func_get_args(), 1);
+        $this->values = \is_array($values) ? $values : \array_slice(\func_get_args(), 1);
     }
 
     /**
@@ -31,7 +31,7 @@ class AcceptedIf implements ParameterizedRule
     public function toArray(): array
     {
         $values = array_map(
-            static fn ($value) => is_string($value) ? $value : json_encode($value),
+            static fn ($value) => \is_string($value) ? $value : json_encode($value),
             $this->values,
         );
 

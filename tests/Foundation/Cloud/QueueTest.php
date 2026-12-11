@@ -773,7 +773,7 @@ class QueueTest extends TestCase
         $queue->pop();
 
         $this->assertSame(1001, mb_strlen($eventsFake->emitted[1]['exception_preview']));
-        $this->assertSame('RuntimeException: '.str_repeat('a', 1001 - strlen('RuntimeException: ')), $eventsFake->emitted[1]['exception_preview']);
+        $this->assertSame('RuntimeException: '.str_repeat('a', 1001 - \strlen('RuntimeException: ')), $eventsFake->emitted[1]['exception_preview']);
     }
 
     public function testItTruncatesExceptionPreviewsByWidthNotByteCountForMultibyteMessages()
@@ -795,7 +795,7 @@ class QueueTest extends TestCase
         $queue->pop();
 
         $this->assertSame(1001, mb_strlen($eventsFake->emitted[1]['exception_preview']));
-        $this->assertSame('RuntimeException: '.str_repeat('😎', 4).str_repeat('a', 1001 - 4 - strlen('RuntimeException: ')), $eventsFake->emitted[1]['exception_preview']);
+        $this->assertSame('RuntimeException: '.str_repeat('😎', 4).str_repeat('a', 1001 - 4 - \strlen('RuntimeException: ')), $eventsFake->emitted[1]['exception_preview']);
     }
 
     public function testItSanitizesInvalidUtf8InTheExceptionField()

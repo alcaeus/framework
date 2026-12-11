@@ -44,7 +44,7 @@ class ArrayFilesystem extends Filesystem
 
     public function exists($path)
     {
-        return array_key_exists($path, $this->files);
+        return \array_key_exists($path, $this->files);
     }
 
     public function get($path, $lock = false)
@@ -67,7 +67,7 @@ class ArrayFilesystem extends Filesystem
         $this->writes[] = $path;
         $this->files[$path] = $contents;
 
-        return strlen($contents);
+        return \strlen($contents);
     }
 
     public function delete($paths)

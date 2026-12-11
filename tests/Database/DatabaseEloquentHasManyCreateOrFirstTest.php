@@ -320,7 +320,7 @@ class DatabaseEloquentHasManyCreateOrFirstTest extends TestCase
     {
         $attributes += ['created_at' => '2023-01-01 00:00:00', 'updated_at' => '2023-01-01 00:00:00'];
 
-        DB::connection('replicated')->getReadPdo()->exec(sprintf(
+        DB::connection('replicated')->getReadPdo()->exec(\sprintf(
             'insert into "child_table" (%s) values (%s)',
             implode(', ', array_map(fn ($column): string => "\"{$column}\"", array_keys($attributes))),
             implode(', ', array_map(fn ($value): string => "'{$value}'", $attributes))

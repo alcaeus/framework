@@ -85,7 +85,7 @@ class ScheduleListCommand extends Command
     protected function displayJson(Collection $events, DateTimeZone $timezone)
     {
         $this->output->writeln($events->flatMap(function ($event) use ($timezone) {
-            $timezone = is_null($this->option('timezone')) ? $this->getTimezoneForEvent($event) : $timezone;
+            $timezone = \is_null($this->option('timezone')) ? $this->getTimezoneForEvent($event) : $timezone;
 
             $nextDueDate = $this->getNextDueDateForEvent($event, $timezone);
 
@@ -98,7 +98,7 @@ class ScheduleListCommand extends Command
             if ($event instanceof CallbackEvent) {
                 $command = $event->getSummaryForDisplay();
 
-                if (in_array($command, ['Closure', 'Callback'])) {
+                if (\in_array($command, ['Closure', 'Callback'])) {
                     $command = 'Closure at: '.$this->getClosureLocation($event);
                 }
             }
@@ -195,7 +195,7 @@ class ScheduleListCommand extends Command
         if ($event instanceof CallbackEvent) {
             $command = $event->getSummaryForDisplay();
 
-            if (in_array($command, ['Closure', 'Callback'])) {
+            if (\in_array($command, ['Closure', 'Callback'])) {
                 $command = 'Closure at: '.$this->getClosureLocation($event);
             }
         }
@@ -219,7 +219,7 @@ class ScheduleListCommand extends Command
         // Highlight the parameters...
         $command = preg_replace("#(php artisan [\w\-:]+) (.+)#", '$1 <fg=yellow;options=bold>$2</>', $command);
 
-        return [sprintf(
+        return [\sprintf(
             '  <fg=yellow>%s</> <fg=#6C7280>%s</> %s<fg=#6C7280>%s %s%s %s</>',
             $expression,
             $repeatExpression,
@@ -228,7 +228,7 @@ class ScheduleListCommand extends Command
             $hasMutex,
             $nextDueDateLabel,
             $nextDueDate,
-        ), $this->output->isVerbose() && mb_strlen($description) > 1 ? sprintf(
+        ), $this->output->isVerbose() && mb_strlen($description) > 1 ? \sprintf(
             '  <fg=#6C7280>%s%s %s</>',
             str_repeat(' ', mb_strlen($expression) + 2),
             '⇁',
@@ -340,24 +340,24 @@ class ScheduleListCommand extends Command
         if ($callback instanceof Closure) {
             $function = new ReflectionFunction($callback);
 
-            return sprintf(
+            return \sprintf(
                 '%s:%s',
                 str_replace($this->laravel->basePath().DIRECTORY_SEPARATOR, '', $function->getFileName() ?: ''),
                 $function->getStartLine(),
             );
         }
 
-        if (is_string($callback)) {
+        if (\is_string($callback)) {
             return $callback;
         }
 
-        if (is_array($callback)) {
-            $className = is_string($callback[0]) ? $callback[0] : $callback[0]::class;
+        if (\is_array($callback)) {
+            $className = \is_string($callback[0]) ? $callback[0] : $callback[0]::class;
 
-            return sprintf('%s::%s', $className, $callback[1]);
+            return \sprintf('%s::%s', $className, $callback[1]);
         }
 
-        return sprintf('%s::__invoke', $callback::class);
+        return \sprintf('%s::__invoke', $callback::class);
     }
 
     /**
@@ -367,9 +367,9 @@ class ScheduleListCommand extends Command
      */
     public static function getTerminalWidth()
     {
-        return is_null(static::$terminalWidthResolver)
+        return \is_null(static::$terminalWidthResolver)
             ? (new Terminal)->getWidth()
-            : call_user_func(static::$terminalWidthResolver);
+            : \call_user_func(static::$terminalWidthResolver);
     }
 
     /**

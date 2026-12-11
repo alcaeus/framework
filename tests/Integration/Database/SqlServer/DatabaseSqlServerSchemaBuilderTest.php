@@ -31,7 +31,7 @@ class DatabaseSqlServerSchemaBuilderTest extends SqlServerTestCase
 
         $rows = Schema::getTables();
 
-        $this->assertGreaterThanOrEqual(2, count($rows));
+        $this->assertGreaterThanOrEqual(2, \count($rows));
         $this->assertTrue(
             collect($rows)->contains('name', 'migrations'),
             'Failed asserting that table "migrations" was returned.'

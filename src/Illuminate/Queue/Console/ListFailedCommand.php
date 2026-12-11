@@ -46,7 +46,7 @@ class ListFailedCommand extends Command
             return $this->displayFailedJobsAsJson($jobs);
         }
 
-        if (count($jobs) === 0) {
+        if (\count($jobs) === 0) {
             return $this->components->info('No failed jobs found.');
         }
 
@@ -103,7 +103,7 @@ class ListFailedCommand extends Command
             return $payload['job'] ?? null;
         }
 
-        if (! empty($payload['displayName']) && is_string($payload['displayName'])) {
+        if (! empty($payload['displayName']) && \is_string($payload['displayName'])) {
             return $payload['displayName'];
         }
 
@@ -132,8 +132,8 @@ class ListFailedCommand extends Command
     {
         (new Collection($jobs))->each(
             fn ($job) => $this->components->twoColumnDetail(
-                sprintf('<fg=gray>%s</> %s</>', $job[4], $job[0]),
-                sprintf('<fg=gray>%s@%s</> %s', $job[1], $job[2], $job[3])
+                \sprintf('<fg=gray>%s</> %s</>', $job[4], $job[0]),
+                \sprintf('<fg=gray>%s@%s</> %s', $job[1], $job[2], $job[3])
             ),
         );
     }

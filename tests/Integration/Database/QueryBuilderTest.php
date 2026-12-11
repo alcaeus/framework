@@ -699,7 +699,7 @@ class QueryBuilderTest extends DatabaseTestCase
     protected function defineEnvironmentWouldThrowsPDOException($app)
     {
         $this->afterApplicationCreated(function (): void {
-            if (in_array($this->driver, ['pgsql', 'sqlsrv'])) {
+            if (\in_array($this->driver, ['pgsql', 'sqlsrv'])) {
                 $this->expectException(PDOException::class);
             }
         });

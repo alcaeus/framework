@@ -19,7 +19,7 @@ trait InteractsWithModels
      */
     public function model($key, $modelClass = null, ?Closure $callback = null)
     {
-        if (is_null($id = $this->modelIdentifier($key))) {
+        if (\is_null($id = $this->modelIdentifier($key))) {
             return null;
         }
 
@@ -73,7 +73,7 @@ trait InteractsWithModels
     {
         $id = $this->input($key);
 
-        return $this->isNotFilled($key) || is_array($id) ? null : $id;
+        return $this->isNotFilled($key) || \is_array($id) ? null : $id;
     }
 
     /**
@@ -86,7 +86,7 @@ trait InteractsWithModels
     {
         return array_values(array_filter(
             $this->array($key),
-            fn ($id): bool => ! is_array($id)
+            fn ($id): bool => ! \is_array($id)
         ));
     }
 

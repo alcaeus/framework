@@ -59,7 +59,7 @@ class Env
      */
     public static function extend(Closure $callback, ?string $name = null): void
     {
-        if (! is_null($name)) {
+        if (! \is_null($name)) {
             static::$customAdapters[$name] = $callback;
         } else {
             static::$customAdapters[] = $callback;
@@ -178,7 +178,7 @@ class Env
         $shouldQuote = preg_match('/^[a-zA-Z0-9]+$/', $value) === 0;
 
         $lineToAddVariations = [
-            $key.'='.(is_string($value) ? self::prepareQuotedValue($value) : $value),
+            $key.'='.(\is_string($value) ? self::prepareQuotedValue($value) : $value),
             $key.'='.$value,
         ];
 
@@ -193,7 +193,7 @@ class Env
                 $lastPrefixIndex = $index;
             }
 
-            if (in_array($line, $lineToAddVariations)) {
+            if (\in_array($line, $lineToAddVariations)) {
                 // This exact line already exists, so we don't need to add it again.
                 return $envLines;
             }
@@ -217,7 +217,7 @@ class Env
         }
 
         if ($lastPrefixIndex === -1) {
-            if (count($envLines) && $envLines[count($envLines) - 1] !== '') {
+            if (\count($envLines) && $envLines[\count($envLines) - 1] !== '') {
                 $envLines[] = '';
             }
 
@@ -225,9 +225,9 @@ class Env
         }
 
         return array_merge(
-            array_slice($envLines, 0, $lastPrefixIndex + 1),
+            \array_slice($envLines, 0, $lastPrefixIndex + 1),
             [$lineToAdd],
-            array_slice($envLines, $lastPrefixIndex + 1)
+            \array_slice($envLines, $lastPrefixIndex + 1)
         );
     }
 

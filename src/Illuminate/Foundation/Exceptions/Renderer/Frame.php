@@ -76,7 +76,7 @@ class Frame
     public function source()
     {
         return match (true) {
-            is_string($this->class()) => $this->class(),
+            \is_string($this->class()) => $this->class(),
             default => $this->file(),
         };
     }
@@ -116,7 +116,7 @@ class Frame
     {
         return match (true) {
             ! isset($this->frame['file']) => '[internal function]',
-            ! is_string($this->frame['file']) => '[unknown file]',
+            ! \is_string($this->frame['file']) => '[unknown file]',
             default => str_replace($this->basePath.DIRECTORY_SEPARATOR, '', $this->frame['file']),
         };
     }
@@ -132,7 +132,7 @@ class Frame
             return 0;
         }
 
-        $maxLines = count(file($this->frame['file']) ?: []);
+        $maxLines = \count(file($this->frame['file']) ?: []);
 
         return $this->frame['line'] > $maxLines ? 1 : $this->frame['line'];
     }
@@ -167,7 +167,7 @@ class Frame
      */
     public function args()
     {
-        if (! isset($this->frame['args']) || ! is_array($this->frame['args']) || $this->frame['args'] === []) {
+        if (! isset($this->frame['args']) || ! \is_array($this->frame['args']) || $this->frame['args'] === []) {
             return [];
         }
 
@@ -198,7 +198,7 @@ class Frame
 
         $length = 8 * 2 + 1;
 
-        return implode('', array_slice($contents, $start, $length));
+        return implode('', \array_slice($contents, $start, $length));
     }
 
     /**

@@ -16,15 +16,15 @@ class InvalidArgumentException extends Exception
         $function = $stack[1]['function'];
 
         if (isset($stack[1]['class'])) {
-            $function = sprintf('%s::%s', $stack[1]['class'], $stack[1]['function']);
+            $function = \sprintf('%s::%s', $stack[1]['class'], $stack[1]['function']);
         }
 
         return new static(
-            sprintf(
+            \sprintf(
                 'Argument #%d of %s() must be %s %s',
                 $argument,
                 $function,
-                in_array(lcfirst($type)[0], ['a', 'e', 'i', 'o', 'u'], true) ? 'an' : 'a',
+                \in_array(lcfirst($type)[0], ['a', 'e', 'i', 'o', 'u'], true) ? 'an' : 'a',
                 $type
             )
         );

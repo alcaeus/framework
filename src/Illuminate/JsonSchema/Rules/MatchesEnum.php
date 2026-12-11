@@ -35,14 +35,14 @@ class MatchesEnum implements ValidationRule
      */
     protected function matches(mixed $value): bool
     {
-        if (! is_array($value)) {
-            return in_array($value, array_filter($this->values, fn (mixed $allowed): bool => ! is_array($allowed)), true);
+        if (! \is_array($value)) {
+            return \in_array($value, array_filter($this->values, fn (mixed $allowed): bool => ! \is_array($allowed)), true);
         }
 
         $value = DistinctArrayItems::normalize($value);
 
         foreach ($this->values as $allowed) {
-            if (is_array($allowed) && DistinctArrayItems::normalize($allowed) === $value) {
+            if (\is_array($allowed) && DistinctArrayItems::normalize($allowed) === $value) {
                 return true;
             }
         }

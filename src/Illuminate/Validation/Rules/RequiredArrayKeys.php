@@ -16,7 +16,7 @@ class RequiredArrayKeys implements ParameterizedRule
      */
     public function __construct(array|string $keys)
     {
-        $this->keys = is_array($keys) ? $keys : func_get_args();
+        $this->keys = \is_array($keys) ? $keys : \func_get_args();
     }
 
     /**

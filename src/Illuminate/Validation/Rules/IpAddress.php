@@ -26,8 +26,8 @@ class IpAddress implements Stringable
      */
     public function version(int $version): static
     {
-        if (! in_array($version, $this->allowedVersions)) {
-            throw new InvalidArgumentException(sprintf(
+        if (! \in_array($version, $this->allowedVersions)) {
+            throw new InvalidArgumentException(\sprintf(
                 'The provided IP version %d is invalid. Please use one of these: %s',
                 $version,
                 implode(', ', $this->allowedVersions),

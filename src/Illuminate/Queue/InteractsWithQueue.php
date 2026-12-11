@@ -54,11 +54,11 @@ trait InteractsWithQueue
      */
     public function fail($exception = null)
     {
-        if (is_string($exception)) {
+        if (\is_string($exception)) {
             $exception = new ManuallyFailedException($exception);
         }
 
-        if ($exception instanceof Throwable || is_null($exception)) {
+        if ($exception instanceof Throwable || \is_null($exception)) {
             if ($this->job) {
                 return $this->job->fail($exception);
             }
@@ -97,7 +97,7 @@ trait InteractsWithQueue
 
         $backoff = method_exists($this->job, 'backoff') ? $this->job->backoff() : null;
 
-        if (is_null($backoff)) {
+        if (\is_null($backoff)) {
             return $this->release();
         }
 
@@ -179,7 +179,7 @@ trait InteractsWithQueue
     {
         $this->assertFailed();
 
-        if (is_string($exception) && class_exists($exception)) {
+        if (\is_string($exception) && class_exists($exception)) {
             PHPUnit::assertInstanceOf(
                 $exception,
                 $this->job->failedWith,
@@ -189,7 +189,7 @@ trait InteractsWithQueue
             return $this;
         }
 
-        if (is_string($exception)) {
+        if (\is_string($exception)) {
             $exception = new ManuallyFailedException($exception);
         }
 
@@ -251,7 +251,7 @@ trait InteractsWithQueue
             'Job was expected to be released, but was not.'
         );
 
-        if (! is_null($delay)) {
+        if (! \is_null($delay)) {
             PHPUnit::assertSame(
                 $delay,
                 $this->job->releaseDelay,

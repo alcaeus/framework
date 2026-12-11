@@ -86,7 +86,7 @@ class ComponentSlot implements Htmlable, Stringable
      */
     public function hasActualContent(callable|string|null $callable = null)
     {
-        if (is_string($callable) && ! function_exists($callable)) {
+        if (\is_string($callable) && ! \function_exists($callable)) {
             throw new InvalidArgumentException('Callable does not exist.');
         }
 

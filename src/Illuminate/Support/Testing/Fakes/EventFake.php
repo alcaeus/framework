@@ -89,10 +89,10 @@ class EventFake implements Dispatcher, Fake
 
             $normalizedListener = $expectedListener;
 
-            if (is_string($actualListener) && Str::contains($actualListener, '@')) {
+            if (\is_string($actualListener) && Str::contains($actualListener, '@')) {
                 $actualListener = Str::parseCallback($actualListener);
 
-                if (is_string($expectedListener)) {
+                if (\is_string($expectedListener)) {
                     if (Str::contains($expectedListener, '@')) {
                         $normalizedListener = Str::parseCallback($expectedListener);
                     } else {
@@ -115,7 +115,7 @@ class EventFake implements Dispatcher, Fake
 
         PHPUnit::assertTrue(
             false,
-            sprintf(
+            \sprintf(
                 'Event [%s] does not have the [%s] listener attached to it',
                 $expectedEvent,
                 print_r($expectedListener, true)
@@ -136,7 +136,7 @@ class EventFake implements Dispatcher, Fake
             [$event, $callback] = [$this->firstClosureParameterType($event), $event];
         }
 
-        if (is_int($callback)) {
+        if (\is_int($callback)) {
             return $this->assertDispatchedTimes($event, $callback);
         }
 
@@ -170,7 +170,7 @@ class EventFake implements Dispatcher, Fake
 
         PHPUnit::assertSame(
             $times, $count,
-            sprintf(
+            \sprintf(
                 "The expected [{$event}] event was dispatched {$count} %s instead of {$times} %s.",
                 Str::plural('time', $count),
                 Str::plural('time', $times)
@@ -204,14 +204,14 @@ class EventFake implements Dispatcher, Fake
      */
     public function assertNothingDispatched()
     {
-        $count = count(Arr::flatten($this->events));
+        $count = \count(Arr::flatten($this->events));
 
         $eventNames = (new Collection($this->events))
-            ->map(fn ($events, $eventName) => sprintf(
+            ->map(fn ($events, $eventName) => \sprintf(
                 '%s dispatched %s %s',
                 $eventName,
-                count($events),
-                Str::plural('time', count($events)),
+                \count($events),
+                Str::plural('time', \count($events)),
             ))
             ->join("\n- ");
 
@@ -319,10 +319,10 @@ class EventFake implements Dispatcher, Fake
      */
     public function dispatch($event, $payload = [], $halt = false)
     {
-        $name = is_object($event) ? $event::class : (string) $event;
+        $name = \is_object($event) ? $event::class : (string) $event;
 
         if ($this->shouldFakeEvent($name, $payload)) {
-            $this->fakeEvent($event, $name, func_get_args());
+            $this->fakeEvent($event, $name, \func_get_args());
         } else {
             return $this->dispatcher->dispatch($event, $payload, $halt);
         }

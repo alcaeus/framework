@@ -125,7 +125,7 @@ class WorkCommand extends Command
 
         if (! $this->outputUsingJson() && Terminal::hasSttyAvailable()) {
             $this->components->info(
-                sprintf('Processing jobs from the [%s] %s.', $queue, (new Stringable('queue'))->plural(explode(',', $queue)))
+                \sprintf('Processing jobs from the [%s] %s.', $queue, (new Stringable('queue'))->plural(explode(',', $queue)))
             );
         }
 
@@ -265,7 +265,7 @@ class WorkCommand extends Command
             return;
         }
 
-        $this->output->writeln(sprintf(
+        $this->output->writeln(\sprintf(
             '  <fg=gray>%s</> Queue <fg=blue>%s</> %s',
             $this->now()->format('Y-m-d H:i:s'),
             $queue,
@@ -282,7 +282,7 @@ class WorkCommand extends Command
      */
     protected function writeStopReason(WorkerStopping $event)
     {
-        if ($this->output->isQuiet() || $this->output->isSilent() || is_null($event->reason)) {
+        if ($this->output->isQuiet() || $this->output->isSilent() || \is_null($event->reason)) {
             return;
         }
 
@@ -295,14 +295,14 @@ class WorkCommand extends Command
                 'reason' => $event->reason->value,
                 'exit_code' => $event->status,
                 'jobs_processed' => $event->jobsProcessed,
-                'memory' => is_null($event->memoryUsage) ? null : round($event->memoryUsage, 1),
+                'memory' => \is_null($event->memoryUsage) ? null : round($event->memoryUsage, 1),
                 'timestamp' => $this->now()->format('Y-m-d\TH:i:s.uP'),
             ]));
 
             return;
         }
 
-        $this->output->writeln(sprintf(
+        $this->output->writeln(\sprintf(
             '  <fg=gray>%s</> Worker <fg=yellow;options=bold>STOPPED</> <fg=gray>%s</>',
             $this->now()->format('Y-m-d H:i:s'),
             $event->reason->description(),
@@ -319,12 +319,12 @@ class WorkCommand extends Command
     {
         $isVerbose = $this->output->isVerbose();
 
-        $this->output->write(rtrim(sprintf(
+        $this->output->write(rtrim(\sprintf(
             '  <fg=gray>%s</> %s %s',
             $this->now()->format('Y-m-d H:i:s'),
             $job->resolveName(),
             $isVerbose
-                ? sprintf('<fg=gray>%s</> <fg=blue>%s</> <fg=blue>%s</>', $job->getJobId(), $job->getConnectionName(), $job->getQueue())
+                ? \sprintf('<fg=gray>%s</> <fg=blue>%s</> <fg=blue>%s</>', $job->getJobId(), $job->getConnectionName(), $job->getQueue())
                 : ''
         )));
 

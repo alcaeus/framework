@@ -53,7 +53,7 @@ class RedirectIfAuthenticated
     protected function redirectTo(Request $request): ?string
     {
         return static::$redirectToCallback
-            ? call_user_func(static::$redirectToCallback, $request)
+            ? \call_user_func(static::$redirectToCallback, $request)
             : $this->defaultRedirectUri();
     }
 

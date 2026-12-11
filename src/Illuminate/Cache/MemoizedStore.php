@@ -46,7 +46,7 @@ class MemoizedStore implements CanFlushLocks, LockProvider, Store
     {
         $prefixedKey = $this->prefix($key);
 
-        if (array_key_exists($prefixedKey, $this->cache)) {
+        if (\array_key_exists($prefixedKey, $this->cache)) {
             return $this->cache[$prefixedKey];
         }
 
@@ -67,7 +67,7 @@ class MemoizedStore implements CanFlushLocks, LockProvider, Store
         foreach ($keys as $key) {
             $prefixedKey = $this->prefix($key);
 
-            if (array_key_exists($prefixedKey, $this->cache)) {
+            if (\array_key_exists($prefixedKey, $this->cache)) {
                 $memoized[$key] = $this->cache[$prefixedKey];
             } else {
                 $missing[] = $key;
@@ -85,7 +85,7 @@ class MemoizedStore implements CanFlushLocks, LockProvider, Store
         $result = [];
 
         foreach ($keys as $key) {
-            if (array_key_exists($key, $memoized)) {
+            if (\array_key_exists($key, $memoized)) {
                 $result[$key] = $memoized[$key];
             } else {
                 $result[$key] = $retrieved[$key];
@@ -183,7 +183,7 @@ class MemoizedStore implements CanFlushLocks, LockProvider, Store
             throw new BadMethodCallException('This cache store does not support locks.');
         }
 
-        return $this->repository->getStore()->lock(...func_get_args());
+        return $this->repository->getStore()->lock(...\func_get_args());
     }
 
     /**
@@ -201,7 +201,7 @@ class MemoizedStore implements CanFlushLocks, LockProvider, Store
             throw new BadMethodCallException('This cache store does not support locks.');
         }
 
-        return $this->repository->getStore()->restoreLock(...func_get_args());
+        return $this->repository->getStore()->restoreLock(...\func_get_args());
     }
 
     /**
@@ -254,7 +254,7 @@ class MemoizedStore implements CanFlushLocks, LockProvider, Store
      */
     public function tags($names)
     {
-        $names = is_array($names) ? $names : func_get_args();
+        $names = \is_array($names) ? $names : \func_get_args();
 
         $key = serialize($names);
 

@@ -341,7 +341,7 @@ class QueuedEventsTest extends TestCase
         $fakeQueue->assertPushed(CallQueuedListener::class, function ($job): bool {
             $this->assertInstanceOf(SerializableClosure::class, $job->deduplicator);
 
-            return is_callable($job->deduplicator) && call_user_func($job->deduplicator, '', null) === 'deduplication-id-method';
+            return \is_callable($job->deduplicator) && \call_user_func($job->deduplicator, '', null) === 'deduplication-id-method';
         });
     }
 
@@ -361,7 +361,7 @@ class QueuedEventsTest extends TestCase
         $fakeQueue->assertPushed(CallQueuedListener::class, function ($job): bool {
             $this->assertInstanceOf(SerializableClosure::class, $job->deduplicator);
 
-            return is_callable($job->deduplicator) && call_user_func($job->deduplicator, '', null) === 'deduplicator-method';
+            return \is_callable($job->deduplicator) && \call_user_func($job->deduplicator, '', null) === 'deduplicator-method';
         });
     }
 
@@ -379,7 +379,7 @@ class QueuedEventsTest extends TestCase
         $d->dispatch('some.event', ['foo', 'bar']);
 
         $fakeQueue->assertPushed(CallQueuedListener::class, function ($job): bool {
-            return count($job->middleware) === 1
+            return \count($job->middleware) === 1
                 && $job->middleware[0] instanceof TestMiddleware
                 && $job->middleware[0]->a === 'foo'
                 && $job->middleware[0]->b === 'bar';
@@ -690,7 +690,7 @@ class QueuedEventsTest extends TestCase
 
         $fakeQueue->assertPushed(CallQueuedListener::class, function ($job) use ($cache, $expectedKey): bool {
             return $job->debounceId() === 'event-123'
-                && is_string($job->debounceOwner)
+                && \is_string($job->debounceOwner)
                 && $job->debounceOwner !== ''
                 && $cache->get($expectedKey) === $job->debounceOwner;
         });

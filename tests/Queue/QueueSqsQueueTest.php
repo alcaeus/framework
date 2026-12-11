@@ -140,7 +140,7 @@ class QueueSqsQueueTest extends TestCase
 
                 $arguments = array_filter($command->toArray(), fn ($key): bool => ! str_starts_with($key, '@'), ARRAY_FILTER_USE_KEY);
 
-                if (is_array($parameters)) {
+                if (\is_array($parameters)) {
                     foreach ($parameters as $key => $expected) {
                         if ($expected instanceof Closure) {
                             $this->assertTrue($expected($arguments[$key] ?? null), "Unexpected [{$key}] for the [{$name}] command.");
@@ -149,11 +149,11 @@ class QueueSqsQueueTest extends TestCase
                     }
 
                     $this->assertEquals($parameters, $arguments);
-                } elseif (is_callable($parameters)) {
+                } elseif (\is_callable($parameters)) {
                     $this->assertNotFalse($parameters($arguments), "Unexpected parameters for the [{$name}] command.");
                 }
 
-                if (is_callable($result)) {
+                if (\is_callable($result)) {
                     $result = $result($arguments);
                 }
 
@@ -690,7 +690,7 @@ class QueueSqsQueueTest extends TestCase
         $fifoQueueName = $this->fifoQueueName;
 
         $job = (new FakeSqsJobWithDeduplication)->onGroup($this->mockedMessageGroupId)->withDeduplicator(
-            static fn ($payload, $queue) => $queue === $fifoQueueName && is_string($payload) ? $deduplicationId : 'unexpected'
+            static fn ($payload, $queue) => $queue === $fifoQueueName && \is_string($payload) ? $deduplicationId : 'unexpected'
         );
 
         $queue = new SqsQueue($this->sqs, $this->fifoQueueName, $this->prefix);
@@ -774,7 +774,7 @@ class QueueSqsQueueTest extends TestCase
         $fifoQueueName = $this->fifoQueueName;
 
         $pendingDispatch = FakeSqsJobWithDeduplication::dispatch()->onGroup($this->mockedMessageGroupId)->withDeduplicator(
-            static fn ($payload, $queue) => $queue === $fifoQueueName && is_string($payload) ? $deduplicationId : 'unexpected'
+            static fn ($payload, $queue) => $queue === $fifoQueueName && \is_string($payload) ? $deduplicationId : 'unexpected'
         );
 
         $queue = new SqsQueue($this->sqs, $this->fifoQueueName, $this->prefix);
@@ -1155,7 +1155,7 @@ class QueueSqsQueueTest extends TestCase
         $batchSizes = [];
 
         $this->expectSqsCommand('sendMessageBatch', function ($args) use (&$batchSizes): bool {
-            $batchSizes[] = count($args['Entries']);
+            $batchSizes[] = \count($args['Entries']);
 
             return true;
         }, new Result(['Successful' => [], 'Failed' => []]), 2);
@@ -1175,7 +1175,7 @@ class QueueSqsQueueTest extends TestCase
         $batchSizes = [];
 
         $this->expectSqsCommand('sendMessageBatch', function ($args) use (&$batchSizes): bool {
-            $batchSizes[] = count($args['Entries']);
+            $batchSizes[] = \count($args['Entries']);
 
             return true;
         }, new Result(['Successful' => [], 'Failed' => []]), 2);
@@ -1330,7 +1330,7 @@ class QueueSqsQueueTest extends TestCase
 
         $queue->bulk(range(1, 15), 'data', $this->fifoQueueName);
 
-        $this->assertSame([10, 5], array_map(fn ($args) => count($args['Entries']), $captured));
+        $this->assertSame([10, 5], array_map(fn ($args) => \count($args['Entries']), $captured));
         $this->assertSame($this->fifoQueueUrl, $captured[0]['QueueUrl']);
         $this->assertSame($this->fifoQueueName, $captured[0]['Entries'][0]['MessageGroupId']);
         $this->assertNotEmpty($captured[0]['Entries'][0]['MessageDeduplicationId']);

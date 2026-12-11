@@ -20,7 +20,7 @@ trait RetrievesMultipleKeys
         $return = [];
 
         $keys = (new Collection($keys))
-            ->mapWithKeys(fn ($value, $key): array => [is_string($key) ? $key : enum_value($value) => is_string($key) ? $value : null])
+            ->mapWithKeys(fn ($value, $key): array => [\is_string($key) ? $key : enum_value($value) => \is_string($key) ? $value : null])
             ->all();
 
         foreach ($keys as $key => $default) {
@@ -44,7 +44,7 @@ trait RetrievesMultipleKeys
         foreach ($values as $key => $value) {
             $result = $this->put($key, $value, $seconds);
 
-            $manyResult = is_null($manyResult) ? $result : $result && $manyResult;
+            $manyResult = \is_null($manyResult) ? $result : $result && $manyResult;
         }
 
         return $manyResult ?: false;

@@ -287,17 +287,17 @@ class QueueRetryCommandTest extends TestCase
 
         $queue->expects('pushRaw')->with($this->retriedPayload(id: 'job-1'), 'default', []);
         $failer->expects('forget')->with('job-1')->resolves(function () use (&$unresolvedCounts, &$pendingJobs): void {
-            $unresolvedCounts[] = count($pendingJobs);
+            $unresolvedCounts[] = \count($pendingJobs);
         });
 
         $queue->expects('pushRaw')->with($this->retriedPayload(id: 'job-2'), 'default', []);
         $failer->expects('forget')->with('job-2')->resolves(function () use (&$unresolvedCounts, &$pendingJobs): void {
-            $unresolvedCounts[] = count($pendingJobs);
+            $unresolvedCounts[] = \count($pendingJobs);
         });
 
         $queue->expects('pushRaw')->with($this->retriedPayload(id: 'job-3'), 'default', []);
         $failer->expects('forget')->with('job-3')->resolves(function () use (&$unresolvedCounts, &$pendingJobs): void {
-            $unresolvedCounts[] = count($pendingJobs);
+            $unresolvedCounts[] = \count($pendingJobs);
         });
 
         $this->runRetryCommand(['id' => ['batch']], $failer, ['database' => $queue]);
@@ -734,7 +734,7 @@ class QueueRetryCommandTest extends TestCase
 
         $container->instance('queue', $manager);
 
-        if (is_null($events)) {
+        if (\is_null($events)) {
             $events = Double::for(Dispatcher::class);
             $events->allows('dispatch');
         }

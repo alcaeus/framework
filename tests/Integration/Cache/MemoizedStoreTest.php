@@ -440,57 +440,57 @@ class MemoizedStoreTest extends TestCase
         {
             public function get($key)
             {
-                return Cache::get(...func_get_args());
+                return Cache::get(...\func_get_args());
             }
 
             public function many(array $keys)
             {
-                return Cache::many(...func_get_args());
+                return Cache::many(...\func_get_args());
             }
 
             public function put($key, $value, $seconds)
             {
-                return Cache::put(...func_get_args());
+                return Cache::put(...\func_get_args());
             }
 
             public function putMany(array $values, $seconds)
             {
-                return Cache::putMany(...func_get_args());
+                return Cache::putMany(...\func_get_args());
             }
 
             public function increment($key, $value = 1)
             {
-                return Cache::increment(...func_get_args());
+                return Cache::increment(...\func_get_args());
             }
 
             public function decrement($key, $value = 1)
             {
-                return Cache::decrement(...func_get_args());
+                return Cache::decrement(...\func_get_args());
             }
 
             public function forever($key, $value)
             {
-                return Cache::forever(...func_get_args());
+                return Cache::forever(...\func_get_args());
             }
 
             public function forget($key)
             {
-                return Cache::forget(...func_get_args());
+                return Cache::forget(...\func_get_args());
             }
 
             public function touch($key, $seconds)
             {
-                return Cache::touch(...func_get_args());
+                return Cache::touch(...\func_get_args());
             }
 
             public function flush()
             {
-                return Cache::flush(...func_get_args());
+                return Cache::flush(...\func_get_args());
             }
 
             public function getPrefix()
             {
-                return Cache::getPrefix(...func_get_args());
+                return Cache::getPrefix(...\func_get_args());
             }
         }));
         Cache::flexible('key', [10, 20], 'value-1');

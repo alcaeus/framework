@@ -30,7 +30,7 @@ trait ConfiguresPrompts
     {
         Prompt::setOutput($this->output);
 
-        Prompt::interactive(($input->isInteractive() && defined('STDIN') && stream_isatty(STDIN)) || $this->laravel->runningUnitTests());
+        Prompt::interactive(($input->isInteractive() && \defined('STDIN') && stream_isatty(STDIN)) || $this->laravel->runningUnitTests());
 
         Prompt::validateUsing(fn (Prompt $prompt) => $this->validatePrompt($prompt->value(), $prompt->validate));
 
@@ -147,7 +147,7 @@ trait ConfiguresPrompts
             $result = $prompt();
 
             if ($required && ($result === '' || $result === [] || $result === false)) {
-                $this->components->error(is_string($required) ? $required : 'Required.');
+                $this->components->error(\is_string($required) ? $required : 'Required.');
 
                 if ($this->laravel->runningUnitTests()) {
                     throw new PromptValidationException;
@@ -156,9 +156,9 @@ trait ConfiguresPrompts
                 }
             }
 
-            $error = is_callable($validate) ? $validate($result) : $this->validatePrompt($result, $validate);
+            $error = \is_callable($validate) ? $validate($result) : $this->validatePrompt($result, $validate);
 
-            if (is_string($error) && $error !== '') {
+            if (\is_string($error) && $error !== '') {
                 $this->components->error($error);
 
                 if ($this->laravel->runningUnitTests()) {
@@ -193,7 +193,7 @@ trait ConfiguresPrompts
 
         $field = 'answer';
 
-        if (is_array($rules) && ! array_is_list($rules)) {
+        if (\is_array($rules) && ! array_is_list($rules)) {
             [$field, $rules] = [key($rules), current($rules)];
         }
 

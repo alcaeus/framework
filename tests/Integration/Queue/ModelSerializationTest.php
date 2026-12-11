@@ -651,7 +651,7 @@ class ModelSerializationTestQueueableUser extends ModelSerializationTestUser
 
     public function newQueryForRestoration($ids)
     {
-        return is_array($ids)
+        return \is_array($ids)
             ? $this->newQueryWithoutScopes()->whereIn('ulid', $ids)
             : $this->newQueryWithoutScopes()->where('ulid', $ids);
     }

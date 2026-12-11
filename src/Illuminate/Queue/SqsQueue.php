@@ -388,7 +388,7 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
     {
         return (new Collection($jobs))
             ->map(function ($job) use ($data, $queue): array {
-                $delay = is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
+                $delay = \is_object($job) ? $this->getAttributeValue($job, Delay::class, 'delay') : null;
 
                 return [
                     'job' => $job,
@@ -444,10 +444,10 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
                 $failure = $result['Failed'][0];
 
                 throw new SqsException(
-                    sprintf(
+                    \sprintf(
                         'SQS SendMessageBatch rejected [%d] of [%d] messages. First failure [%s]: %s',
-                        count($result['Failed']),
-                        count($chunk),
+                        \count($result['Failed']),
+                        \count($chunk),
                         $failure['Code'] ?? 'Unknown',
                         $failure['Message'] ?? '',
                     ),
@@ -493,9 +493,9 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
         [$chunks, $currentChunk, $currentBytes] = [[], [], 0];
 
         foreach ($entries as $item) {
-            $bytes = strlen($item['MessageBody']);
+            $bytes = \strlen($item['MessageBody']);
 
-            $wouldExceedCount = count($currentChunk) >= static::MAX_MESSAGES_PER_BATCH;
+            $wouldExceedCount = \count($currentChunk) >= static::MAX_MESSAGES_PER_BATCH;
             $wouldExceedBytes = $currentBytes + $bytes > static::MAX_SQS_PAYLOAD_SIZE;
 
             if (! empty($currentChunk) && ($wouldExceedCount || $wouldExceedBytes)) {
@@ -528,7 +528,7 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
         }
 
         return Arr::get($this->overflowStorage, 'always', false)
-            || strlen($payload) >= static::MAX_SQS_PAYLOAD_SIZE;
+            || \strlen($payload) >= static::MAX_SQS_PAYLOAD_SIZE;
     }
 
     /**
@@ -541,7 +541,7 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
     {
         $decoded = json_decode($payload);
 
-        $uuid = is_object($decoded) && isset($decoded->uuid)
+        $uuid = \is_object($decoded) && isset($decoded->uuid)
             ? $decoded->uuid
             : (string) Str::uuid();
 
@@ -568,7 +568,7 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
         // Make sure we have a queue name to properly determine if it's a FIFO queue...
         $queue = $this->resolveQueue(enum_value($queue) ?? $this->default);
 
-        $isObject = is_object($job);
+        $isObject = \is_object($job);
         $isFifo = str_ends_with((string) $queue, '.fifo');
 
         $options = [];
@@ -594,7 +594,7 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
             $messageGroupId = transform($job->messageGroup ?? (method_exists($job, 'messageGroup') ? $job->messageGroup() : null), $transformToString);
         }
 
-        if ($isFifo && is_null($messageGroupId)) {
+        if ($isFifo && \is_null($messageGroupId)) {
             $messageGroupId = transform($queue, $transformToString);
         }
 
@@ -607,8 +607,8 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
 
         if ($isFifo) {
             $messageDeduplicationId = match (true) {
-                $isObject && isset($job->deduplicator) && is_callable($job->deduplicator) => transform(
-                    call_user_func($job->deduplicator, $payload, $queue), $transformToString
+                $isObject && isset($job->deduplicator) && \is_callable($job->deduplicator) => transform(
+                    \call_user_func($job->deduplicator, $payload, $queue), $transformToString
                 ),
                 $isObject && method_exists($job, 'deduplicationId') => transform(
                     $job->deduplicationId($payload, $queue), $transformToString
@@ -635,7 +635,7 @@ class SqsQueue extends Queue implements QueueContract, ClearableQueue
             'AttributeNames' => ['ApproximateReceiveCount'],
         ]);
 
-        if (! is_null($response['Messages']) && count($response['Messages']) > 0) {
+        if (! \is_null($response['Messages']) && \count($response['Messages']) > 0) {
             return new SqsJob(
                 $this->container, $this->sqs, $response['Messages'][0],
                 $this->connectionName, $queue, $this->overflowStorage

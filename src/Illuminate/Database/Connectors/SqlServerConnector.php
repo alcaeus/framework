@@ -68,7 +68,7 @@ class SqlServerConnector extends Connector implements ConnectorInterface
             return $this->getOdbcDsn($config);
         }
 
-        if (in_array('sqlsrv', $this->getAvailableDrivers())) {
+        if (\in_array('sqlsrv', $this->getAvailableDrivers())) {
             return $this->getSqlSrvDsn($config);
         } else {
             return $this->getDblibDsn($config);
@@ -82,7 +82,7 @@ class SqlServerConnector extends Connector implements ConnectorInterface
      */
     protected function prefersOdbc(array $config)
     {
-        return in_array('odbc', $this->getAvailableDrivers()) &&
+        return \in_array('odbc', $this->getAvailableDrivers()) &&
                ($config['odbc'] ?? null) === true;
     }
 
@@ -194,7 +194,7 @@ class SqlServerConnector extends Connector implements ConnectorInterface
     protected function buildConnectString($driver, array $arguments)
     {
         return $driver.':'.implode(';', array_map(function ($key) use ($arguments) {
-            return sprintf('%s=%s', $key, $arguments[$key]);
+            return \sprintf('%s=%s', $key, $arguments[$key]);
         }, array_keys($arguments)));
     }
 
@@ -221,7 +221,7 @@ class SqlServerConnector extends Connector implements ConnectorInterface
      */
     protected function escapeSqlSrvDsnValue($value)
     {
-        if (! is_string($value) || (! str_contains($value, ';') && ! str_contains($value, '}') && ! preg_match('/^\s|\s$/', $value))) {
+        if (! \is_string($value) || (! str_contains($value, ';') && ! str_contains($value, '}') && ! preg_match('/^\s|\s$/', $value))) {
             return $value;
         }
 

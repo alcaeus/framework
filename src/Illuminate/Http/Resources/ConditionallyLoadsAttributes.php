@@ -29,7 +29,7 @@ trait ConditionallyLoadsAttributes
         foreach ($data as $key => $value) {
             $index++;
 
-            if (is_array($value)) {
+            if (\is_array($value)) {
                 $data[$key] = $this->filter($value);
 
                 continue;
@@ -42,7 +42,7 @@ trait ConditionallyLoadsAttributes
                 );
             }
 
-            if ($value instanceof self && is_null($value->resource)) {
+            if ($value instanceof self && \is_null($value->resource)) {
                 $data[$key] = null;
             }
         }
@@ -63,14 +63,14 @@ trait ConditionallyLoadsAttributes
     {
         if ($numericKeys) {
             return $this->removeMissingValues(array_merge(
-                array_merge(array_slice($data, 0, $index, true), $merge),
-                $this->filter(array_values(array_slice($data, $index + 1, null, true)))
+                array_merge(\array_slice($data, 0, $index, true), $merge),
+                $this->filter(array_values(\array_slice($data, $index + 1, null, true)))
             ));
         }
 
-        return $this->removeMissingValues(array_slice($data, 0, $index, true) +
+        return $this->removeMissingValues(\array_slice($data, 0, $index, true) +
                 $merge +
-                $this->filter(array_slice($data, $index + 1, null, true)));
+                $this->filter(\array_slice($data, $index + 1, null, true)));
     }
 
     /**
@@ -94,7 +94,7 @@ trait ConditionallyLoadsAttributes
             }
         }
 
-        if (! array_key_exists(static::class, static::$cachedPreserveKeysAttributes)) {
+        if (! \array_key_exists(static::class, static::$cachedPreserveKeysAttributes)) {
             static::$cachedPreserveKeysAttributes[static::class] = (new ReflectionClass($this))->getAttributes(PreserveKeys::class) !== [];
         }
 
@@ -123,7 +123,7 @@ trait ConditionallyLoadsAttributes
             return value($value);
         }
 
-        return func_num_args() === 3 ? value($default) : $default;
+        return \func_num_args() === 3 ? value($default) : $default;
     }
 
     /**
@@ -136,7 +136,7 @@ trait ConditionallyLoadsAttributes
      */
     public function unless($condition, $value, $default = new MissingValue)
     {
-        $arguments = func_num_args() === 2 ? [$value] : [$value, $default];
+        $arguments = \func_num_args() === 2 ? [$value] : [$value, $default];
 
         return $this->when(! $condition, ...$arguments);
     }
@@ -166,7 +166,7 @@ trait ConditionallyLoadsAttributes
             return new MergeValue(value($value));
         }
 
-        return func_num_args() === 3 ? new MergeValue(value($default)) : $default;
+        return \func_num_args() === 3 ? new MergeValue(value($default)) : $default;
     }
 
     /**
@@ -179,7 +179,7 @@ trait ConditionallyLoadsAttributes
      */
     protected function mergeUnless($condition, $value, $default = new MissingValue)
     {
-        $arguments = func_num_args() === 2 ? [$value] : [$value, $default];
+        $arguments = \func_num_args() === 2 ? [$value] : [$value, $default];
 
         return $this->mergeWhen(! $condition, ...$arguments);
     }
@@ -207,11 +207,11 @@ trait ConditionallyLoadsAttributes
      */
     public function whenHas($attribute, $value = null, $default = new MissingValue)
     {
-        if (! array_key_exists($attribute, $this->resource->getAttributes())) {
+        if (! \array_key_exists($attribute, $this->resource->getAttributes())) {
             return value($default);
         }
 
-        return func_num_args() === 1
+        return \func_num_args() === 1
             ? $this->resource->{$attribute}
             : value($value, $this->resource->{$attribute});
     }
@@ -225,9 +225,9 @@ trait ConditionallyLoadsAttributes
      */
     protected function whenNull($value, $default = new MissingValue)
     {
-        $arguments = func_num_args() === 1 ? [$value] : [$value, $default];
+        $arguments = \func_num_args() === 1 ? [$value] : [$value, $default];
 
-        return $this->when(is_null($value), ...$arguments);
+        return $this->when(\is_null($value), ...$arguments);
     }
 
     /**
@@ -239,9 +239,9 @@ trait ConditionallyLoadsAttributes
      */
     protected function whenNotNull($value, $default = new MissingValue)
     {
-        $arguments = func_num_args() === 1 ? [$value] : [$value, $default];
+        $arguments = \func_num_args() === 1 ? [$value] : [$value, $default];
 
-        return $this->when(! is_null($value), ...$arguments);
+        return $this->when(! \is_null($value), ...$arguments);
     }
 
     /**
@@ -255,10 +255,10 @@ trait ConditionallyLoadsAttributes
     protected function whenAppended($attribute, $value = null, $default = new MissingValue)
     {
         if ($this->resource->hasAppended($attribute)) {
-            return func_num_args() >= 2 ? value($value) : $this->resource->$attribute;
+            return \func_num_args() >= 2 ? value($value) : $this->resource->$attribute;
         }
 
-        return func_num_args() === 3 ? value($default) : $default;
+        return \func_num_args() === 3 ? value($default) : $default;
     }
 
     /**
@@ -277,7 +277,7 @@ trait ConditionallyLoadsAttributes
 
         $loadedValue = $this->resource->{$relationship};
 
-        if (func_num_args() === 1) {
+        if (\func_num_args() === 1) {
             return $loadedValue;
         }
 
@@ -302,11 +302,11 @@ trait ConditionallyLoadsAttributes
     {
         $attribute = (new Stringable($relationship))->snake()->finish('_count')->value();
 
-        if (! array_key_exists($attribute, $this->resource->getAttributes())) {
+        if (! \array_key_exists($attribute, $this->resource->getAttributes())) {
             return value($default);
         }
 
-        if (func_num_args() === 1) {
+        if (\func_num_args() === 1) {
             return $this->resource->{$attribute};
         }
 
@@ -333,11 +333,11 @@ trait ConditionallyLoadsAttributes
     {
         $attribute = (new Stringable($relationship))->snake()->append('_')->append($aggregate)->append('_')->finish($column)->value();
 
-        if (! array_key_exists($attribute, $this->resource->getAttributes())) {
+        if (! \array_key_exists($attribute, $this->resource->getAttributes())) {
             return value($default);
         }
 
-        if (func_num_args() === 3) {
+        if (\func_num_args() === 3) {
             return $this->resource->{$attribute};
         }
 
@@ -362,11 +362,11 @@ trait ConditionallyLoadsAttributes
     {
         $attribute = (new Stringable($relationship))->snake()->finish('_exists')->value();
 
-        if (! array_key_exists($attribute, $this->resource->getAttributes())) {
+        if (! \array_key_exists($attribute, $this->resource->getAttributes())) {
             return value($default);
         }
 
-        if (func_num_args() === 1) {
+        if (\func_num_args() === 1) {
             return $this->resource->{$attribute};
         }
 
@@ -387,7 +387,7 @@ trait ConditionallyLoadsAttributes
      */
     protected function whenPivotLoaded($table, $value, $default = new MissingValue)
     {
-        return $this->whenPivotLoadedAs('pivot', ...func_get_args());
+        return $this->whenPivotLoadedAs('pivot', ...\func_get_args());
     }
 
     /**

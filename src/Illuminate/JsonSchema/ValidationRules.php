@@ -46,12 +46,12 @@ class ValidationRules
         foreach ($schema['properties'] ?? [] as $name => $property) {
             $attribute = str_replace('.', '\\.', (string) $name);
 
-            if (! is_null($prefix)) {
+            if (! \is_null($prefix)) {
                 $attribute = "{$prefix}.{$attribute}";
             }
 
             $rules += $this->rules(
-                $property, $attribute, in_array((string) $name, $required, true), ! is_null($prefix),
+                $property, $attribute, \in_array((string) $name, $required, true), ! \is_null($prefix),
             );
         }
 
@@ -80,7 +80,7 @@ class ValidationRules
 
         $types = $this->types($schema);
 
-        if (count($types) > 1) {
+        if (\count($types) > 1) {
             $branches = array_map(fn (string $type): array => [...$schema, 'type' => $type], $types);
 
             return [$attribute => [...$rules, $this->anyOf($branches)]];
@@ -271,7 +271,7 @@ class ValidationRules
             return [];
         }
 
-        return Arr::some($schema['enum'], fn (mixed $value) => is_array($value))
+        return Arr::some($schema['enum'], fn (mixed $value) => \is_array($value))
             ? [new MatchesEnum($schema['enum'])]
             : [Rule::in($schema['enum'])];
     }
@@ -329,8 +329,8 @@ class ValidationRules
      */
     protected function isNullable(array $schema): bool
     {
-        return in_array('null', Arr::wrap($schema['type'] ?? null), true)
-            || in_array('null', array_column($schema['anyOf'] ?? [], 'type'), true);
+        return \in_array('null', Arr::wrap($schema['type'] ?? null), true)
+            || \in_array('null', array_column($schema['anyOf'] ?? [], 'type'), true);
     }
 
     /**

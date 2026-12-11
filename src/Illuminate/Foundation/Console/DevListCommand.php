@@ -85,7 +85,7 @@ class DevListCommand extends Command
             }
 
             $this->line(
-                sprintf(
+                \sprintf(
                     '  <fg=%s>%s</> %s <fg=#6C7280>%s%s</>',
                     $devCommand['color'],
                     $label,
@@ -96,7 +96,7 @@ class DevListCommand extends Command
             );
         }
 
-        $countText = 'Showing ['.count($devCommands).'] dev '.(count($devCommands) === 1 ? 'command' : 'commands').' ';
+        $countText = 'Showing ['.\count($devCommands).'] dev '.(\count($devCommands) === 1 ? 'command' : 'commands').' ';
 
         $countSpaces = max(0, $columns - mb_strwidth($countText) - 1);
         $spaces = str_repeat(' ', $countSpaces);

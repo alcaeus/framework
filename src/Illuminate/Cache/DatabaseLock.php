@@ -100,7 +100,7 @@ class DatabaseLock extends Lock
             $acquired = $updated >= 1;
         }
 
-        if (count($this->lottery ?? []) === 2 && random_int(1, $this->lottery[1]) <= $this->lottery[0]) {
+        if (\count($this->lottery ?? []) === 2 && random_int(1, $this->lottery[1]) <= $this->lottery[0]) {
             $this->pruneExpiredLocks();
         }
 

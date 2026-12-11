@@ -30,13 +30,13 @@ trait ConfiguresPooledConnections
             'read', 'write', 'direct', 'pooled', 'connect_via_database', 'connect_via_port',
         ]);
 
-        if (! isset($direct['options']) || ! is_array($direct['options'])) {
+        if (! isset($direct['options']) || ! \is_array($direct['options'])) {
             $direct['options'] = [];
         }
 
         $directEmulatePreparesConfigured = isset($merge['options']) &&
-            is_array($merge['options']) &&
-            array_key_exists(PDO::ATTR_EMULATE_PREPARES, $merge['options']);
+            \is_array($merge['options']) &&
+            \array_key_exists(PDO::ATTR_EMULATE_PREPARES, $merge['options']);
 
         if (! $directEmulatePreparesConfigured) {
             $direct['options'][PDO::ATTR_EMULATE_PREPARES] = false;
@@ -97,11 +97,11 @@ trait ConfiguresPooledConnections
      */
     protected function withEmulatedPrepares(array $config)
     {
-        if (! isset($config['options']) || ! is_array($config['options'])) {
+        if (! isset($config['options']) || ! \is_array($config['options'])) {
             $config['options'] = [];
         }
 
-        if (! array_key_exists(PDO::ATTR_EMULATE_PREPARES, $config['options'] ?? [])) {
+        if (! \array_key_exists(PDO::ATTR_EMULATE_PREPARES, $config['options'] ?? [])) {
             $config['options'][PDO::ATTR_EMULATE_PREPARES] = true;
         }
 

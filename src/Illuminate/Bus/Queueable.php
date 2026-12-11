@@ -336,7 +336,7 @@ trait Queueable
      */
     public function dispatchNextJobInChain()
     {
-        if (is_array($this->chained) && ! empty($this->chained)) {
+        if (\is_array($this->chained) && ! empty($this->chained)) {
             dispatch(tap(unserialize(array_shift($this->chained)), function ($next): void {
                 $next->chained = $this->chained;
 
@@ -376,10 +376,10 @@ trait Queueable
             'The expected chain can not be empty.'
         );
 
-        if ((new Collection($expectedChain))->contains(fn ($job) => is_object($job))) {
+        if ((new Collection($expectedChain))->contains(fn ($job) => \is_object($job))) {
             $expectedChain = (new Collection($expectedChain))->map(fn ($job) => serialize($job))->all();
         } else {
-            $chain = (new Collection($this->chained))->map(fn ($job) => get_class(unserialize($job)))->all();
+            $chain = (new Collection($this->chained))->map(fn ($job) => \get_class(unserialize($job)))->all();
         }
 
         PHPUnit::assertTrue(

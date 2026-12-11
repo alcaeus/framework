@@ -220,7 +220,7 @@ class Dispatcher implements QueueingDispatcher
      */
     public function hasCommandHandler($command)
     {
-        return array_key_exists($command::class, $this->handlers);
+        return \array_key_exists($command::class, $this->handlers);
     }
 
     /**

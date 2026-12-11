@@ -1024,7 +1024,7 @@ class SupportHelpersTest extends TestCase
     public function testOptionalIsMacroable()
     {
         Optional::macro('present', function () {
-            if (is_object($this->value)) {
+            if (\is_object($this->value)) {
                 return $this->value->present();
             }
 
@@ -2212,7 +2212,7 @@ trait SupportTestTraitArrayAccess
 
     public function offsetExists($offset): bool
     {
-        return array_key_exists($offset ?? '', $this->items);
+        return \array_key_exists($offset ?? '', $this->items);
     }
 
     public function offsetGet($offset): mixed

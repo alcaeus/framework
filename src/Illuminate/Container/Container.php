@@ -291,7 +291,7 @@ class Container implements ArrayAccess, ContainerContract
         }
 
         if ($scopedType === 'scoped') {
-            if (! in_array($abstract, $this->scopedInstances, true)) {
+            if (! \in_array($abstract, $this->scopedInstances, true)) {
                 $this->scopedInstances[] = $abstract;
             }
         }
@@ -311,7 +311,7 @@ class Container implements ArrayAccess, ContainerContract
             ? $reflection->getName()
             : $reflection;
 
-        if (array_key_exists($className, $this->checkedForSingletonOrScopedAttributes)) {
+        if (\array_key_exists($className, $this->checkedForSingletonOrScopedAttributes)) {
             return $this->checkedForSingletonOrScopedAttributes[$className];
         }
 
@@ -375,7 +375,7 @@ class Container implements ArrayAccess, ContainerContract
         // bound into this container to the abstract type and we will just wrap it
         // up inside its own Closure to give us more convenience when extending.
         if (! $concrete instanceof Closure) {
-            if (! is_string($concrete)) {
+            if (! \is_string($concrete)) {
                 throw new TypeError(self::class.'::bind(): Argument #2 ($concrete) must be of type Closure|string|null');
             }
 
@@ -443,7 +443,7 @@ class Container implements ArrayAccess, ContainerContract
      */
     protected function parseBindMethod($method)
     {
-        if (is_array($method)) {
+        if (\is_array($method)) {
             return $method[0].'@'.$method[1];
         }
 
@@ -459,7 +459,7 @@ class Container implements ArrayAccess, ContainerContract
      */
     public function callMethodBinding($method, $instance)
     {
-        return call_user_func($this->methodBindings[$method], $instance, $this);
+        return \call_user_func($this->methodBindings[$method], $instance, $this);
     }
 
     /**
@@ -525,7 +525,7 @@ class Container implements ArrayAccess, ContainerContract
      */
     public function scoped($abstract, $concrete = null)
     {
-        if (! in_array($abstract, $this->scopedInstances, true)) {
+        if (! \in_array($abstract, $this->scopedInstances, true)) {
             $this->scopedInstances[] = $abstract;
         }
 
@@ -649,7 +649,7 @@ class Container implements ArrayAccess, ContainerContract
      */
     public function tag($abstracts, $tags)
     {
-        $tags = is_array($tags) ? $tags : array_slice(func_get_args(), 1);
+        $tags = \is_array($tags) ? $tags : \array_slice(\func_get_args(), 1);
 
         foreach ($tags as $tag) {
             $this->tags[$tag] ??= [];
@@ -676,7 +676,7 @@ class Container implements ArrayAccess, ContainerContract
             foreach ($this->tags[$tag] as $abstract) {
                 yield $this->make($abstract);
             }
-        }, count($this->tags[$tag]));
+        }, \count($this->tags[$tag]));
     }
 
     /**
@@ -785,7 +785,7 @@ class Container implements ArrayAccess, ContainerContract
     {
         $pushedToBuildStack = false;
 
-        if (($className = $this->getClassForCallable($callback)) && ! in_array(
+        if (($className = $this->getClassForCallable($callback)) && ! \in_array(
             $className,
             $this->buildStack,
             true
@@ -812,7 +812,7 @@ class Container implements ArrayAccess, ContainerContract
      */
     protected function getClassForCallable($callback)
     {
-        if (is_callable($callback) &&
+        if (\is_callable($callback) &&
             ! ($reflector = new ReflectionFunction($callback(...)))->isAnonymous()) {
             return $reflector->getClosureScopeClass()->name ?? false;
         }
@@ -883,7 +883,7 @@ class Container implements ArrayAccess, ContainerContract
                 throw $e;
             }
 
-            throw new EntryNotFoundException($id, is_int($e->getCode()) ? $e->getCode() : 0, $e);
+            throw new EntryNotFoundException($id, \is_int($e->getCode()) ? $e->getCode() : 0, $e);
         }
     }
 
@@ -913,7 +913,7 @@ class Container implements ArrayAccess, ContainerContract
 
         $concrete = $this->getContextualConcrete($abstract);
 
-        $needsContextualBuild = ! empty($parameters) || ! is_null($concrete);
+        $needsContextualBuild = ! empty($parameters) || ! \is_null($concrete);
 
         // If an instance of the type is currently being managed as a singleton we'll
         // just return an existing instance instead of instantiating new instances
@@ -978,7 +978,7 @@ class Container implements ArrayAccess, ContainerContract
             return $this->bindings[$abstract]['concrete'];
         }
 
-        if (($this->checkedForAttributeBindings[$abstract] ?? false) || ! is_string($abstract)) {
+        if (($this->checkedForAttributeBindings[$abstract] ?? false) || ! \is_string($abstract)) {
             return $abstract;
         }
 
@@ -1074,7 +1074,7 @@ class Container implements ArrayAccess, ContainerContract
             return null;
         }
 
-        if (! is_null($binding = $this->findInContextualBindings($abstract))) {
+        if (! \is_null($binding = $this->findInContextualBindings($abstract))) {
             return $binding;
         }
 
@@ -1086,7 +1086,7 @@ class Container implements ArrayAccess, ContainerContract
         }
 
         foreach ($this->abstractAliases[$abstract] as $alias) {
-            if (! is_null($binding = $this->findInContextualBindings($alias))) {
+            if (! \is_null($binding = $this->findInContextualBindings($alias))) {
                 return $binding;
             }
         }
@@ -1155,7 +1155,7 @@ class Container implements ArrayAccess, ContainerContract
         }
 
         if (is_a($concrete, SelfBuilding::class, true) &&
-            ! in_array($concrete, $this->buildStack, true)) {
+            ! \in_array($concrete, $this->buildStack, true)) {
             return $this->buildSelfBuildingInstance($concrete, $reflector);
         }
 
@@ -1166,7 +1166,7 @@ class Container implements ArrayAccess, ContainerContract
         // If there are no constructors, that means there are no dependencies then
         // we can just resolve the instances of the objects right away, without
         // resolving any other types or dependencies out of these containers.
-        if (is_null($constructor)) {
+        if (\is_null($constructor)) {
             array_pop($this->buildStack);
 
             $this->fireAfterResolvingAttributeCallbacks(
@@ -1250,14 +1250,14 @@ class Container implements ArrayAccess, ContainerContract
 
             $result = null;
 
-            if (! is_null($attribute = Util::getContextualAttributeFromDependency($dependency))) {
+            if (! \is_null($attribute = Util::getContextualAttributeFromDependency($dependency))) {
                 $result = $this->resolveFromAttribute($attribute, $dependency);
             }
 
             // If the class is null, it means the dependency is a string or some other
             // primitive type which we can not resolve since it is not a class and
             // we will just bomb out with an error since we have no-where to go.
-            $result ??= is_null($className = Util::getParameterClassName($dependency))
+            $result ??= \is_null($className = Util::getParameterClassName($dependency))
                 ? $this->resolvePrimitive($dependency)
                 : $this->resolveClass($dependency, $className);
 
@@ -1281,7 +1281,7 @@ class Container implements ArrayAccess, ContainerContract
      */
     protected function hasParameterOverride($dependency)
     {
-        return array_key_exists(
+        return \array_key_exists(
             $dependency->name, $this->getLastParameterOverride()
         );
     }
@@ -1304,7 +1304,7 @@ class Container implements ArrayAccess, ContainerContract
      */
     protected function getLastParameterOverride()
     {
-        return count($this->with) ? array_last($this->with) : [];
+        return \count($this->with) ? array_last($this->with) : [];
     }
 
     /**
@@ -1316,7 +1316,7 @@ class Container implements ArrayAccess, ContainerContract
      */
     protected function resolvePrimitive(ReflectionParameter $parameter)
     {
-        if (! is_null($concrete = $this->getContextualConcrete('$'.$parameter->getName()))) {
+        if (! \is_null($concrete = $this->getContextualConcrete('$'.$parameter->getName()))) {
             return Util::unwrapIfClosure($concrete, $this);
         }
 
@@ -1386,7 +1386,7 @@ class Container implements ArrayAccess, ContainerContract
 
         $abstract = $this->getAlias($className);
 
-        if (! is_array($concrete = $this->getContextualConcrete($abstract))) {
+        if (! \is_array($concrete = $this->getContextualConcrete($abstract))) {
             return $this->make($className);
         }
 
@@ -1406,11 +1406,11 @@ class Container implements ArrayAccess, ContainerContract
 
         $instance = $attribute->newInstance();
 
-        if (is_null($handler) && method_exists($instance, 'resolve')) {
+        if (\is_null($handler) && method_exists($instance, 'resolve')) {
             $handler = $instance->resolve(...);
         }
 
-        if (is_null($handler)) {
+        if (\is_null($handler)) {
             throw new BindingResolutionException("Contextual binding attribute [{$attribute->getName()}] has no registered handler.");
         }
 
@@ -1460,11 +1460,11 @@ class Container implements ArrayAccess, ContainerContract
      */
     public function beforeResolving($abstract, ?Closure $callback = null)
     {
-        if (is_string($abstract)) {
+        if (\is_string($abstract)) {
             $abstract = $this->getAlias($abstract);
         }
 
-        if ($abstract instanceof Closure && is_null($callback)) {
+        if ($abstract instanceof Closure && \is_null($callback)) {
             $this->globalBeforeResolvingCallbacks[] = $abstract;
         } else {
             $this->beforeResolvingCallbacks[$abstract][] = $callback;
@@ -1479,11 +1479,11 @@ class Container implements ArrayAccess, ContainerContract
      */
     public function resolving($abstract, ?Closure $callback = null)
     {
-        if (is_string($abstract)) {
+        if (\is_string($abstract)) {
             $abstract = $this->getAlias($abstract);
         }
 
-        if (is_null($callback) && $abstract instanceof Closure) {
+        if (\is_null($callback) && $abstract instanceof Closure) {
             $this->globalResolvingCallbacks[] = $abstract;
         } else {
             $this->resolvingCallbacks[$abstract][] = $callback;
@@ -1498,11 +1498,11 @@ class Container implements ArrayAccess, ContainerContract
      */
     public function afterResolving($abstract, ?Closure $callback = null)
     {
-        if (is_string($abstract)) {
+        if (\is_string($abstract)) {
             $abstract = $this->getAlias($abstract);
         }
 
-        if ($abstract instanceof Closure && is_null($callback)) {
+        if ($abstract instanceof Closure && \is_null($callback)) {
             $this->globalAfterResolvingCallbacks[] = $abstract;
         } else {
             $this->afterResolvingCallbacks[$abstract][] = $callback;
@@ -1784,7 +1784,7 @@ class Container implements ArrayAccess, ContainerContract
     {
         return $this->environmentResolver === null
             ? false
-            : call_user_func($this->environmentResolver, $environments);
+            : \call_user_func($this->environmentResolver, $environments);
     }
 
     /**

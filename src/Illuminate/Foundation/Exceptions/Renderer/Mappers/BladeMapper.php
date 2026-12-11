@@ -199,7 +199,7 @@ class BladeMapper
 
         foreach ($echoPairs as $pair) {
             // Matches {{ $value }}, {!! $value !!} and  {{{ $value }}} depending on $pair
-            $pattern = sprintf('/(@)?%s\s*(.+?)\s*%s(\r?\n)?/s', $pair[0], $pair[1]);
+            $pattern = \sprintf('/(@)?%s\s*(.+?)\s*%s(\r?\n)?/s', $pair[0], $pair[1]);
 
             if (preg_match_all($pattern, $value, $matches, PREG_OFFSET_CAPTURE)) {
                 foreach (array_reverse($matches[0]) as $match) {
@@ -272,7 +272,7 @@ class BladeMapper
     {
         $before = mb_substr($value, 0, $position);
 
-        $lineNumber = count(explode("\n", $before));
+        $lineNumber = \count(explode("\n", $before));
 
         return mb_substr($value, 0, $position)."|---LINE:{$lineNumber}---|".mb_substr($value, $position);
     }
@@ -306,7 +306,7 @@ class BladeMapper
 
         while (true) {
             if ($lineNumberToCheck < $compiledLineNumber - $maxDistance) {
-                return min($compiledLineNumber, count($map));
+                return min($compiledLineNumber, \count($map));
             }
 
             if (preg_match($pattern, $map[$lineNumberToCheck] ?? '', $matches)) {

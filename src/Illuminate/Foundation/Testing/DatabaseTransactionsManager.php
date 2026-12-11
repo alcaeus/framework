@@ -46,7 +46,7 @@ class DatabaseTransactionsManager extends BaseManager
      */
     public function callbackApplicableTransactions()
     {
-        return $this->pendingTransactions->skip(count($this->connectionsTransacting))->values();
+        return $this->pendingTransactions->skip(\count($this->connectionsTransacting))->values();
     }
 
     /**

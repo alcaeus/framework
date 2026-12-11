@@ -207,7 +207,7 @@ trait GuardsAttributes
         // If the key is in the "fillable" array, we can of course assume that it's
         // a fillable attribute. Otherwise, we will check the guarded array when
         // we need to determine if the attribute is black-listed on the model.
-        if (in_array($key, $this->getFillable())) {
+        if (\in_array($key, $this->getFillable())) {
             return true;
         }
 
@@ -280,7 +280,7 @@ trait GuardsAttributes
             static::$guardableColumns[$this::class] = $columns;
         }
 
-        return in_array($key, static::$guardableColumns[$this::class]);
+        return \in_array($key, static::$guardableColumns[$this::class]);
     }
 
     /**
@@ -290,7 +290,7 @@ trait GuardsAttributes
      */
     public function totallyGuarded()
     {
-        return count($this->getFillable()) === 0 && $this->getGuarded() == ['*'];
+        return \count($this->getFillable()) === 0 && $this->getGuarded() == ['*'];
     }
 
     /**
@@ -301,7 +301,7 @@ trait GuardsAttributes
      */
     protected function fillableFromArray(array $attributes)
     {
-        if (count($this->getFillable()) > 0 && ! static::$unguarded) {
+        if (\count($this->getFillable()) > 0 && ! static::$unguarded) {
             return array_intersect_key($attributes, array_flip($this->getFillable()));
         }
 

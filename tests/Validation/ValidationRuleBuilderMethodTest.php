@@ -314,7 +314,7 @@ class ValidationRuleBuilderMethodTest extends TestCase
             $data = ['field' => $value];
 
             $this->assertTrue((new Validator($translator, $data, ['field' => [Rule::boolean()]]))->passes());
-            $this->assertSame(is_bool($value), (new Validator($translator, $data, ['field' => [Rule::boolean(true)]]))->passes());
+            $this->assertSame(\is_bool($value), (new Validator($translator, $data, ['field' => [Rule::boolean(true)]]))->passes());
         }
     }
 }

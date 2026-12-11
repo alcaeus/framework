@@ -16,7 +16,7 @@ class PresentWithAll implements ParameterizedRule
      */
     public function __construct(array|string $fields)
     {
-        $this->fields = is_array($fields) ? $fields : func_get_args();
+        $this->fields = \is_array($fields) ? $fields : \func_get_args();
     }
 
     /**

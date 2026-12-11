@@ -84,7 +84,7 @@ class DatabaseEloquentBelongsToManySyncReturnValueTypeTest extends TestCase
         $changes = $user->articles()->sync($articleIDs);
 
         collect($changes['attached'])->map(function ($id): void {
-            $this->assertSame(gettype($id), (new BelongsToManySyncTestTestArticle)->getKeyType());
+            $this->assertSame(\gettype($id), (new BelongsToManySyncTestTestArticle)->getKeyType());
         });
 
         $user->articles->each(function (BelongsToManySyncTestTestArticle $article): void {
@@ -102,7 +102,7 @@ class DatabaseEloquentBelongsToManySyncReturnValueTypeTest extends TestCase
         $changes = $user->articles()->syncWithPivotValues($articleIDs, ['visible' => true]);
 
         collect($changes['attached'])->each(function ($id): void {
-            $this->assertSame(gettype($id), (new BelongsToManySyncTestTestArticle)->getKeyType());
+            $this->assertSame(\gettype($id), (new BelongsToManySyncTestTestArticle)->getKeyType());
         });
 
         $user->articles->each(function (BelongsToManySyncTestTestArticle $article): void {
